@@ -1,5 +1,5 @@
 /* Buvard · çevrimdışı çalışma. site/ içinde bir dosya değişince VERSION artırılır. */
-const VERSION="buvard-v1";
+const VERSION="buvard-v2";
 const CORE=["./","index.html","gizlilik.html","hakkinda.html","manifest.webmanifest","favicon.svg","css/buvard.css",
   "fonts/BricolageGrotesque-Variable.ttf","fonts/Literata-Variable.ttf","fonts/Literata-Italic-Variable.ttf",
   "js/data/unit1.js","js/data/unit2.js","js/data/unit3.js","js/data/units.js","js/data/bank.js","js/data/reading.js","js/app.js","js/pwa.js",
