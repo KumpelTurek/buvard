@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buvard</title>
+<meta name="description" content="Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri. Ücretsiz, reklamsız, internetsiz de çalışır.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1323">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Buvard">
+<meta property="og:description" content="Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.">
+<link rel="preload" href="fonts/BricolageGrotesque-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Literata-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/buvard.css">
+<!-- Classic scripts (not modules) so the app also runs from file://. Order matters:
+     data first, app last. They share top-level const/let through the global scope. -->
+<script defer src="js/data/unit1.js"></script>
+<script defer src="js/data/unit2.js"></script>
+<script defer src="js/data/unit3.js"></script>
+<script defer src="js/data/units.js"></script>
+<script defer src="js/data/bank.js"></script>
+<script defer src="js/data/reading.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="js/pwa.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">buvard<span>.</span></div>
+  <div class="unit" id="unit-label">Bölüm 1</div>
+</header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs" aria-label="Bölümler">
+  <a href="#accueil">Bugün</a>
+  <a href="#kelimeler">Kelime</a>
+  <a href="#gramer">Gramer</a>
+  <a href="#okuma">Okuma</a>
+  <a href="#test">Sınav</a>
+</nav>
+<div id="sheet" role="dialog" aria-label="Çeviri">
+  <div class="in">
+    <button class="x" id="sh-close" type="button" aria-label="Kapat">×</button>
+    <div id="sh-fr"></div>
+    <div id="sh-tr"></div>
+    <div id="sh-sent"></div>
+    <div class="sayrow" id="sh-say" hidden><button class="say" id="sh-say-w" type="button">Kelimeyi dinle</button><button class="say" id="sh-say-s" type="button">Cümleyi dinle</button></div>
+    <div class="row sh-row">
+      <button class="btn" id="sh-add">Kartlarıma ekle</button>
+      <button class="btn ghost" id="sh-full">Cümlenin Türkçesi</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
