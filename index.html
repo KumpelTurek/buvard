@@ -36,11 +36,13 @@
 <script defer src="js/pwa.js"></script>
 </head>
 <body>
+<a class="skip" href="#view">İçeriğe geç</a>
 <header class="top">
   <div class="brand">buvard<span>.</span></div>
-  <div class="unit" id="unit-label">Bölüm 1</div>
+  <button class="unit" id="unit-label" type="button" aria-haspopup="true" aria-expanded="false">Bölüm 1</button>
+  <div class="upick" id="upick" role="menu" aria-label="Bölüm seç" hidden></div>
 </header>
-<main><div class="wrap" id="view"></div></main>
+<main><div class="wrap" id="view" tabindex="-1"></div></main>
 <nav class="tabs" aria-label="Bölümler">
   <a href="#accueil">Bugün</a>
   <a href="#kelimeler">Kelime</a>

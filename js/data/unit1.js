@@ -86,7 +86,7 @@ const VOCAB1=[
 
 const GRAMMAR1=[
 {id:"pc",title:"Le passé composé",sub:"Geçmişte bitmiş eylem",
- html:`<p>Geçmişte olup bitmiş, zamanı belli eylemler için kullanılır. Biyografilerin, haberlerin ana zamanıdır.</p>
+ html:`<p>Geçmişte olup <b>bitmiş</b> olayları anlatır; ne zaman olduğu söylenmese de olur: <em>J'ai perdu mes clés.</em> Biyografilerin, haberlerin ana zamanıdır. Süren durum ve alışkanlıklar içinse imparfait gerekir (Bölüm 2): <em>Hier, il <b>faisait</b> froid et j'<b>ai mis</b> un manteau.</em></p>
  <div class="tw"><table><tr><th>avoir / être (présent)</th><th>+ participe passé</th></tr>
  <tr><td class="fr">Il <b>a</b></td><td class="fr">jou<b>é</b></td></tr><tr><td class="fr">Elle <b>est</b></td><td class="fr">all<b>ée</b></td></tr></table></div>
  <h3>Participe passé nasıl yapılır?</h3>

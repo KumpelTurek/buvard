@@ -333,3 +333,69 @@ details.card,details.card:first-of-type{border-top:1.5px solid var(--frame)}
   .btn:hover:not(:disabled),.opt:hover:not(:disabled),.litem:hover,.choice:hover:not(:disabled){filter:brightness(.97)}
 }
 @media print{.tabs,.top,.btn,.back,.say,body::before{display:none!important}body,main{display:block;height:auto;overflow:visible;background:none}.card{box-shadow:none;break-inside:avoid}}
+
+/* ===== günlük plan, bölüm seçici, gramer sekmeleri ===== */
+.skip{position:absolute;left:-999px;top:0;z-index:9;background:var(--card);color:var(--accent);padding:12px 16px;font-weight:700}
+.skip:focus{left:8px;top:8px}
+#view:focus{outline:none}
+.tiny{font-size:.85rem}
+.plan{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column}
+.plan li+li{border-top:1px solid var(--rule)}
+.plan button{width:100%;display:flex;align-items:center;gap:14px;background:none;border:none;text-align:left;padding:11px 0;min-height:56px}
+.plan i{width:24px;height:24px;flex:none;border:2px solid var(--line-soft);border-radius:4px;display:grid;place-items:center}
+.plan .nx i{border-color:var(--margin)}
+.plan .ok i{background:var(--ok);border-color:var(--ok)}
+.plan .ok i::after{content:"";width:6px;height:11px;border:solid var(--card);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.plan b{display:block;font-family:var(--display);font-size:1.05rem}
+.plan small{color:var(--muted);font-size:.88rem}
+.plan .ok b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.done span{color:var(--pen);font-style:italic}
+.goal{font-family:var(--read)}
+.alibi{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--facts-bg);color:var(--facts-fg);border:none;border-radius:4px;box-shadow:5px 5px 0 var(--shadow);padding:16px 18px}
+.alibi small{font-family:var(--display);font-weight:700;opacity:.85}
+.alibi strong{font-family:var(--read);font-size:1.3rem;font-weight:600}
+.foot{text-align:center}
+.reset{margin-top:18px}
+.adv summary{font-weight:500;color:var(--muted)}
+.adv{display:block}.adv .fld{margin-bottom:8px}.adv .btn{width:100%;margin-bottom:10px}
+/* bölüm seçici */
+button.unit{padding-right:30px;position:relative;min-height:36px}
+button.unit::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.top{z-index:6}
+.upick{position:absolute;right:16px;top:58px;width:min(340px,calc(100vw - 32px));background:var(--card);border:1.5px solid var(--frame);border-radius:4px;box-shadow:5px 5px 0 var(--shadow);display:flex;flex-direction:column}
+.upick button{display:flex;align-items:center;gap:12px;background:none;border:none;text-align:left;padding:11px 14px;min-height:56px}
+.upick button+button{border-top:1px solid var(--rule)}
+.upick button:hover,.upick .on{background:var(--accent-soft)}
+.upick b{font-family:var(--display);font-size:1.2rem;width:1.2rem}
+.upick span{flex:1;font-family:var(--display);font-weight:700}
+.upick small{display:block;font-family:var(--ui);font-weight:400;color:var(--muted);font-size:.82rem}
+.upick i{font-style:normal;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+/* kart düğmeleri: üçü eşit ağırlıkta */
+.grades{flex-wrap:nowrap}
+.grades .btn{background:var(--card);padding:9px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.25;min-width:0}
+.grades small{font-family:var(--ui);font-weight:400;font-size:.78rem;color:var(--muted)}
+.g0{border-color:var(--margin);color:var(--margin)}.g1{border-color:var(--frame);color:var(--ink)}.g2{border-color:var(--ok);color:var(--ok)}
+/* ipuçları gizli */
+.nohint .g:not(.on){border-bottom-color:transparent}
+.page>.say.hb{margin-left:8px}
+details.card h3{margin-top:10px}
+.doc .hb{margin:0 0 4px;align-self:flex-start}
+/* gramer: telefonda sekme, bilgisayarda yan yana */
+@media (max-width:959px){.gr[data-gt="konu"] .gex,.gr:not([data-gt="konu"]) .gles{display:none}}
+/* bölüm renkleri */
+:root{--sec:var(--ink)}
+:root[data-sec="kelimeler"]{--sec:var(--accent)}:root[data-sec="gramer"]{--sec:var(--gram)}:root[data-sec="test"],:root[data-sec="ozet"]{--sec:var(--margin)}
+.tabs a[aria-current="page"]{color:var(--sec);box-shadow:inset 0 4px 0 var(--sec)}
+:root:not([data-sec="accueil"]) #view>h1,:root[data-sec="kelimeler"] .card>h1{border-bottom:3px solid var(--sec);padding-bottom:6px;align-self:flex-start}
+@media (max-width:560px){.oz4 table,.oz4 tbody{display:block}.oz4 tr{display:grid;grid-template-columns:1fr 1fr}.oz4 th{grid-column:1/-1}}
+@media (min-width:960px){
+  .tabs a[aria-current="page"]{box-shadow:inset 4px 0 0 var(--sec),3px 3px 0 var(--shadow)}
+  .upick{left:24px;right:auto;top:118px}
+  .gnext,.gseg button:first-child{display:none}
+  .wrap.two>.gseg{grid-column:2;grid-row:1}
+  .wrap.two.gr>.back{grid-column:1;grid-row:1}
+  .wrap.two>section.card.gles{grid-column:1;grid-row:2/span 3;position:sticky;top:0;max-height:calc(100vh - 72px);overflow-y:auto}
+  .wrap.two>section.card.gex{grid-column:2;grid-row:2}
+  .wrap.two.gr>.btn{grid-column:2;grid-row:3}
+}
+.gles>*{flex-shrink:0}

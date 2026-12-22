@@ -4,7 +4,7 @@ Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
-- 6 bölüm, 375 kelime kartı: 1, 2, 4, 8 ve 16 gün sonra geri gelen aralıklı tekrar
+- 6 bölüm, 375 kelime kartı: 2, 4, 8, 16 ve 32 gün sonra geri gelen aralıklı tekrar
 - Kısa, Türkçe anlatımlı gramer dersleri ve alıştırmalar
 - Okuma: dokununca çevirisi çıkan 18 metin, 10 gündelik belge, 7 küçük dedektif vakası
 - Metni dinlerken okunan cümle işaretlenir

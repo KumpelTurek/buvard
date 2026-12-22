@@ -481,7 +481,7 @@ const OZET=[
 ["Passé composé",`<p><b>avoir / être (présent) + participe passé</b></p>
 <p><b>être alanlar:</b> <em>aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, passer, retourner, devenir</em> ve <b>bütün dönüşlü fiiller</b>.</p>
 <ul><li>être ile özneye uyum: <em>elle est allé<b>e</b>, ils sont parti<b>s</b>, elles sont né<b>es</b></em></li><li>avoir ile uyum yok: <em>elles ont joué</em>. Ama nesne zamiri öndeyse var: <em>je l'ai vu<b>e</b>, je les ai lu<b>s</b></em></li><li>Olumsuz: <em>je <b>n'</b>ai <b>pas</b> vu</em>, <em>je <b>ne</b> me suis <b>pas</b> levé</em></li><li>Ekler: <em>-er → é, -ir → i, -re / -oir → u, -indre → int</em></li></ul>
-<div class="tw"><table><tr><th colspan="4">Düzensiz participe'ler</th></tr>
+<div class="tw oz4"><table><tr><th colspan="4">Düzensiz participe'ler</th></tr>
 <tr><td class="fr">avoir → <b>eu</b></td><td class="fr">être → <b>été</b></td><td class="fr">faire → <b>fait</b></td><td class="fr">dire → <b>dit</b></td></tr>
 <tr><td class="fr">prendre → <b>pris</b></td><td class="fr">mettre → <b>mis</b></td><td class="fr">écrire → <b>écrit</b></td><td class="fr">conduire → <b>conduit</b></td></tr>
 <tr><td class="fr">ouvrir → <b>ouvert</b></td><td class="fr">offrir → <b>offert</b></td><td class="fr">découvrir → <b>découvert</b></td><td class="fr">peindre → <b>peint</b></td></tr>
