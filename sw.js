@@ -1,8 +1,8 @@
 /* Buvard · çevrimdışı çalışma. site/ içinde bir dosya değişince VERSION artırılır. */
 const VERSION="buvard-v4";
-const CORE=["./","index.html","gizlilik.html","hakkinda.html","manifest.webmanifest","favicon.svg","css/buvard.css",
+const CORE=["./","index.html","gizlilik.html","hakkinda.html","manifest.webmanifest","favicon.svg","css/buvard.css","css/belle-rive.css",
   "fonts/BricolageGrotesque.woff2","fonts/Literata.woff2","fonts/Literata-Italic.woff2",
-  "js/data/unit1.js","js/data/unit2.js","js/data/unit3.js","js/data/unit4.js","js/data/unit5.js","js/data/unit6.js","js/data/units.js","js/data/bank.js","js/data/bank2.js","js/data/reading.js","js/data/reading2.js","js/app.js","js/pwa.js",
+  "js/data/unit1.js","js/data/unit2.js","js/data/unit3.js","js/data/unit4.js","js/data/unit5.js","js/data/unit6.js","js/data/units.js","js/data/bank.js","js/data/bank2.js","js/data/reading.js","js/data/reading2.js","js/data/belle-rive.js","js/data/enquetes.js","js/data/kalem.js","js/data/verbes.js","js/enquetes.js","js/kalem.js","js/outils.js","js/app.js","js/pwa.js",
   "icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys()

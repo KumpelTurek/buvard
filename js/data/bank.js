@@ -1,6 +1,6 @@
 /* Buvard · soru bankası, ek ders içerikleri, présent tekrarı, tuzaklar, son gün özeti */
 /* ===================== SORU BANKASI (Bölüm 1 + 2) ===================== */
-const TOPICS={pc:"Passé composé",neg:"Olumsuzluk",temps:"depuis / il y a / pendant",imp:"Imparfait",yen:"y ve en",adj:"Sıfatın yeri",voc1:"Kelime · Bölüm 1",voc2:"Kelime · Bölüm 2",rel:"qui, que, où",comp:"Karşılaştırma",poss:"le mien, le tien",voc3:"Kelime · Bölüm 3",lec:"Okuma",verbe:"Fiil tanıma"};
+const TOPICS={tuzak:"Türkçe tuzakları",genre:"un / une",ordre:"Cümle kurma",dictee:"Dinleme",pc:"Passé composé",neg:"Olumsuzluk",temps:"depuis / il y a / pendant",imp:"Imparfait",yen:"y ve en",adj:"Sıfatın yeri",voc1:"Kelime · Bölüm 1",voc2:"Kelime · Bölüm 2",rel:"qui, que, où",comp:"Karşılaştırma",poss:"le mien, le tien",voc3:"Kelime · Bölüm 3",lec:"Okuma",verbe:"Fiil tanıma"};
 const PASS={
  p1:"Nadia est née à Lille en 1990. Quand elle était petite, elle passait toutes ses vacances chez son oncle, dans une ferme. Elle y a découvert l'équitation. En 2012, elle s'est installée à Bordeaux pour ses études. Elle n'a jamais arrêté le cheval : elle s'entraîne encore deux fois par semaine.",
  p2:"Salut Emma ! Samedi, je vais au salon du jeu vidéo avec Karim. Ça te dit de venir ? L'entrée coûte dix euros, mais c'est gratuit pour les étudiants. On se retrouve devant la gare à 13 heures. Dimanche, je ne suis pas libre : je joue un match de foot. Réponds-moi vite ! Lucas",

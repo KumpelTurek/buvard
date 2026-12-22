@@ -1,0 +1,69 @@
+/* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
+
+/* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
+const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","-tion, -té, -ette, -ance, -ure, -ie, -ée ile bitenler çoğunlukla dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","-ment, -age, -eau, -oir, -ier, -et ile bitenler çoğunlukla erildir"]];
+function genderQs(n){
+  const c=ALLV.map(v=>{const m=/^(une?|l[ae]) ([^\s/(,]+)$/.exec(v.fr);return m?{v,w:m[2],g:/^(une|la)$/.test(m[1])?1:0}:null;}).filter(Boolean),f=shuffle(c.filter(x=>x.g)),m=shuffle(c.filter(x=>!x.g)),k=Math.min(f.length,Math.ceil(n/2));
+  return shuffle(f.slice(0,k).concat(m.slice(0,n-k))).map(x=>{const a=x.g?"une":"un",r=GEND.find(q=>q[0].test(x.w));
+    return {t:"m",k:"genre",fix:1,q:"___ "+x.w,hint:x.v.tr,o:["un","une"],a:x.g,e:a+" "+x.w+". "+(r?r[1]===a?r[2]+".":r[2]+", ama bu kelime istisna.":"Bunun kuralı yok, artikeliyle birlikte ezberle.")};});
+}
+/* örnek cümleleri kelimelerine ayırır; say = önce dinlet, Türkçesini gizle */
+function orderQs(n,say){
+  return shuffle(ALLV.filter(v=>v.ex&&v.u<=Math.max(2,UN)&&!/[—–«"…:]/.test(v.ex))).map(v=>({v,w:sentWords(v.ex)})).filter(x=>x.w.length>=4&&x.w.length<=8&&new Set(x.w).size===x.w.length&&!/[.!?] /.test(x.v.ex)).slice(0,n)
+    .map(x=>({t:"b",k:say?"dictee":"ordre",q:say?"Dinle, duyduğun cümleyi kur.":"Cümleyi kur: "+x.v.exTr,say:say?x.v.ex:"",a:[x.v.ex],e:say?x.v.exTr:""}));
+}
+
+/* ---- fiil çekimleri ---- */
+let fSel="être";
+function vFiil(){
+  view.innerHTML="";const back=h("button","back","← Gramer");back.onclick=()=>{location.hash="gramer";};view.appendChild(back);view.appendChild(h("h1","","Fiil çekimleri"));
+  const l=h("div","fchips");Object.keys(VERBES).sort((a,b)=>bare(a)<bare(b)?-1:1).forEach(v=>{const b=h("button","tk"+(v===fSel?" on":""),v);b.type="button";b.lang="fr";b.setAttribute("aria-pressed",v===fSel);b.onclick=()=>{fSel=v;const y=l.scrollTop;vFiil();view.querySelector(".fchips").scrollTop=y;};l.appendChild(b);});view.appendChild(l);
+  const c=conj(fSel),v=VERBES[fSel],s=h("section","card","<h2><span class=\"fr\" lang=\"fr\">"+fSel+"</span> <small>"+v[4]+"</small></h2>"),T4=[["Présent","‑iyor"],["Passé composé","‑di"],["Imparfait","‑iyordu"],["Futur simple","‑ecek"]],g=h("div","fgrid");
+  T4.forEach((t,j)=>g.appendChild(h("div","","<h3><span class=\"fr\" lang=\"fr\">"+t[0]+"</span> <small>"+t[1]+"</small></h3><p class=\"fr\" lang=\"fr\">"+c.map((r,i)=>"<span>"+jeOf(PERS[i],r[j])+"</span><b>"+r[j]+"</b>").join("</p><p class=\"fr\" lang=\"fr\">")+"</p>")));
+  s.appendChild(g);if(v[5])s.appendChild(h("p","tiny","Passé composé’si être ile kurulur: participe özneye uyar."));view.appendChild(s);
+}
+
+/* ---- arama: kelime, ders, fiil, metin, belge, dosya ---- */
+let qStr="";
+const fold=s=>bare(s).replace(/ı/g,"i");
+function findAll(q){
+  const f=fold(q),has=(...a)=>a.some(x=>x&&fold(x).includes(f)),out=[],add=(g,r)=>{if(r.length)out.push([g,r]);},start=x=>fold(x).replace(/^(une?|les?|la|l'|se|s') ?/,"").startsWith(f)?0:1;
+  add("Kelimeler",allCards().filter(v=>has(v.fr,v.tr)).sort((a,b)=>Math.min(start(a.fr),start(a.tr))-Math.min(start(b.fr),start(b.tr))).slice(0,12).map(v=>({fr:v.fr,s:v.tr,ex:v.ex,exTr:v.exTr})));
+  add("Fiil çekimleri",Object.keys(VERBES).filter(v=>has(v,VERBES[v][4])||conj(v).flat().some(x=>fold(x).split(" ").pop()===f)).slice(0,4).map(v=>({fr:v,s:VERBES[v][4],go:()=>{fSel=v;location.hash="fiiller";}})));
+  add("Dersler",UNITS.flatMap(u=>u.grammar.map(l=>({u,l}))).filter(x=>has(x.l.title,x.l.sub,TOPICS[x.l.id])||(f.length>3&&has(x.l.html.replace(/<[^>]+>/g,"")))).slice(0,6).map(x=>({fr:x.l.title,s:"Bölüm "+x.u.n+" · "+x.l.sub,go:()=>{goTopic(x.l.id);gTab="konu";if(location.hash==="#gramer")vGrammar();}})));
+  const line=t=>{const s=f.length>2&&t.s.find(s=>fold(plainFr(s.fr)).includes(f));return s?plainFr(s.fr):"";};
+  add("Metinler",UNITS.flatMap(u=>u.texts.map((t,i)=>({u,t,i}))).filter(x=>has(x.t.title,x.t.sub)||line(x.t)).slice(0,6).map(x=>({fr:x.t.title,s:"Bölüm "+x.u.n+" · "+x.t.sub,ex:line(x.t),go:()=>{if(x.u.n!==UN){setUnit(x.u.n);save();}openRead("txt",x.i);}})));
+  add("Belgeler ve dosyalar",DOCS.map((d,i)=>({t:d,i,m:"doc",s:d.sub})).concat(DOSSIERS.map((d,i)=>({t:d,i,m:"dos",s:d.tr})),CASES.map((d,i)=>({t:d,i,m:"ali",s:d.sub}))).filter(x=>has(x.t.title,x.s)||(x.m==="doc"&&line(x.t))).slice(0,6).map(x=>({fr:x.t.title,s:x.s,go:()=>openRead(x.m,x.i)})));
+  return out;
+}
+function vAra(){
+  view.innerHTML="";view.appendChild(h("h1","","Ara"));
+  const i=h("input","fld qbox");i.type="search";i.placeholder="kelime, konu, fiil, metin";i.setAttribute("aria-label","Ara");i.autocomplete="off";i.spellcheck=false;i.value=qStr;const r=h("div","qres");r.setAttribute("aria-live","polite");
+  const run=()=>{qStr=i.value.trim();r.innerHTML="";if(qStr.length<2){r.appendChild(h("p","lead","Fransızca ya da Türkçe yaz. Aksan koymasan da bulur."));return;}
+    const a=findAll(qStr);if(!a.length)r.appendChild(h("p","lead","Bunu bulamadım. Daha kısa yazmayı dene."));
+    a.forEach(([g,l])=>{r.appendChild(h("h2","lsec",g));l.forEach(x=>{const e=h(x.go?"button":"div","litem","<strong class=\"fr\" lang=\"fr\">"+esc(x.fr)+"</strong><small>"+esc(x.s)+(x.ex?"<br><i class=\"fr\" lang=\"fr\">"+esc(x.ex)+"</i>"+(x.exTr?" "+esc(x.exTr):""):"")+"</small>");
+      if(x.go){e.type="button";e.onclick=x.go;}else if(canSpeak){const b=h("button","lsay","");b.type="button";b.setAttribute("aria-label",x.fr+" dinle");b.onclick=()=>speak(x.fr);e.insertBefore(b,e.children[1]);}r.appendChild(e);});});};
+  i.oninput=run;view.append(i,r);run();i.focus({preventScroll:true});
+}
+
+/* ---- takvim: son 28 gün, ceza yok ---- */
+function inkDots(){
+  const t=today(),d=new Set(S.days||[]),n=[...d].filter(x=>x>t-28).length;if(!n)return null;
+  const p=h("div","ink");p.setAttribute("role","img");p.setAttribute("aria-label","Son 28 günün "+n+" gününde çalıştın");
+  for(let i=27;i>=0;i--)p.appendChild(h("i",(d.has(t-i)?"on":"")+(i===0?" now":"")));
+  const w=h("div","inkw");w.append(p,h("p","tiny","Son 28 günde "+n+" gün mürekkep damladı."));return w;
+}
+/* tur sonunda ezbere övgü yerine gerçek durum */
+function dayLine(){
+  const t=today(),d=day(),tm=allCards().filter(c=>S.cards[c.fr]&&S.cards[c.fr].due===t+1).length,a=[];
+  if(d.ex)a.push(d.ex+" gramer sorusu");if(d.read)a.push(d.read+" okuma");
+  return (a.length?"Bugün ayrıca "+a.join(" ve ")+" yaptın. ":"")+(tm?"Yarın "+tm+" kartın gelecek.":"Yarına kart kalmadı.");
+}
+/* bilgisayarda sol menünün altı: tema, ayarlar, günün durumu */
+function side(){
+  const s=$("side");if(!s)return;const ps=plan(),n=ps.filter(p=>p.ok).length,dark=ROOT.getAttribute("data-theme")==="dark"||(!ROOT.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+  s.innerHTML="<p class=\"goalm\">"+ps.map((p,i)=>"<i class=\""+(i<n?"on":"")+"\"></i>").join("")+" <span>Bugün "+n+" / "+ps.length+"</span></p>";
+  const b=h("button","",dark?"Açık tema":"Koyu tema"),a=h("button","","Ayarlar");a.type=b.type="button";b.onclick=()=>{setTheme(dark?"light":"dark");side();};a.onclick=openSettings;s.append(b,a);
+}
+let wantSet=false;
+function openSettings(){const go=()=>{const d=view.querySelector("details.setts");if(d){d.open=true;d.scrollIntoView({block:"start"});d.querySelector("summary").focus({preventScroll:true});}};if((location.hash.slice(1)||"accueil")==="accueil")go();else{wantSet=true;location.hash="accueil";}}
