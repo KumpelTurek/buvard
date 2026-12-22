@@ -129,4 +129,57 @@ CASES.push(
   {fr:"[J'irai|gideceğim] chez le docteur [cet après-midi|bugün öğleden sonra].",tr:"Bugün öğleden sonra doktora gideceğim."}]}],
  why:"Bugün perşembe, yani <em>hier</em> çarşambaydı. Muayenehane çarşambaları kapalı ve doktor eve gitmiyor: Yann dün doktorla görüşmüş olamaz. Mme Girard <em>avant-hier</em> diyor, yani salı: o gün açık."}
 );
-CASES.forEach(c=>{if(c.s)return;c.s=[];[c.intro,c.facts].concat(c.sus.map(x=>x.s)).forEach(a=>a.forEach(x=>{x.i=c.s.length;c.s.push(x);}));});
+/* dosya vakası: docs = belgeler, proof = çürüten belgenin sırası, no = yanlış belge seçilince çıkan açıklama */
+CASES.push(
+{id:"violon",lv:3,proof:3,title:"Le violon de Nora",sub:"beş belge, üç ifade · saatler, geçmiş zaman",
+ intro:[
+ {fr:"Samedi soir, [un violon|bir keman] a disparu de [la loge|kulis odası] pendant [le concert d'hiver|kış konseri] de Port-Clair.",tr:"Cumartesi akşamı, Port-Clair kış konseri sırasında kulis odasından bir keman kayboldu."},
+ {fr:"Trois personnes [connaissaient|biliyordu] la loge. [L'une d'elles|İçlerinden biri] ne dit pas la vérité.",tr:"Kulis odasını üç kişi biliyordu. İçlerinden biri doğruyu söylemiyor."}],
+ facts:[],
+ docs:[
+ {kind:"sms",t:"Mesajlar",w:"Nora ve Samir",no:"Mesajlar kemanın ne zaman kaybolduğunu gösteriyor, trenden söz etmiyor.",s:[
+  {sp:"Nora · 19 h 15",fr:"Je suis [prête|hazır]. Mon violon est dans la loge, tout va bien !",tr:"Hazırım. Kemanım kulis odasında, her şey yolunda!"},
+  {sp:"Samir · 19 h 16",me:1,fr:"[Bon courage|Kolay gelsin] ! Je suis dans la salle.",tr:"Kolay gelsin! Ben salondayım."},
+  {sp:"Nora · 19 h 55",fr:"Samir, mon violon [n'est plus|artık … değil] dans la loge !!",tr:"Samir, kemanım artık kulis odasında değil!!"},
+  {sp:"Samir · 19 h 56",me:1,fr:"[Quoi ?!|Ne?!] Je suis au café, [j'arrive|geliyorum].",tr:"Ne?! Kafedeyim, geliyorum."}]},
+ {kind:"affiche",t:"Konser programı",w:"afiş",no:"Programda trenle ilgili bir bilgi yok.",s:[
+  {c:"h",fr:"Concert d'hiver",tr:"Kış konseri"},
+  {c:"b",fr:"[Salle des fêtes|Etkinlik salonu] de Port-Clair",tr:"Port-Clair etkinlik salonu"},
+  {fr:"19 h – 19 h 45 : [la chorale|koro]",tr:"19.00–19.45: koro"},
+  {fr:"19 h 45 – 20 h 15 : [pause|ara]",tr:"19.45–20.15: ara"},
+  {fr:"20 h 15 : Nora Belkacem, violon",tr:"20.15: Nora Belkacem, keman"}]},
+ {kind:"billet",t:"Tren bileti",w:"Hugo'nun",no:"Bilet yalnızca planlanan saati gösteriyor. Hugo zaten trenin geciktiğini söylüyor. Gecikmeyi nereden kontrol edersin?",s:[
+  {c:"h",fr:"Rennes → Port-Clair",tr:"Rennes → Port-Clair"},
+  {fr:"Samedi · train 4127 · [2e classe|2. sınıf]",tr:"Cumartesi · 4127 numaralı tren · 2. sınıf"},
+  {fr:"[Départ|Kalkış] : 18 h 05",tr:"Kalkış: 18.05"},
+  {fr:"[Arrivée|Varış] : 19 h 10",tr:"Varış: 19.10"}]},
+ {kind:"annonce",t:"Tren duyuruları",w:"cumartesi akşamı",s:[
+  {c:"k",fr:"[Info trafic|Sefer bilgisi] · samedi soir",tr:"Sefer bilgisi · cumartesi akşamı"},
+  {fr:"Train 4127 : [arrivé avec|… ile vardı] 10 minutes [de retard|gecikme].",tr:"4127 numaralı tren: 10 dakika gecikmeyle vardı."},
+  {fr:"Train 4131 : une heure de retard [à cause de|yüzünden] la neige.",tr:"4131 numaralı tren: kar yüzünden bir saat gecikme."},
+  {fr:"Train 4135 : [supprimé|iptal].",tr:"4135 numaralı tren: iptal."}]},
+ {kind:"billet",t:"Kafe fişi",w:"salonun karşısındaki kafe",no:"Fiş Samir'in ifadesini doğruluyor, Hugo hakkında bir şey söylemiyor.",s:[
+  {c:"h",fr:"Café de la Place",tr:"Café de la Place"},
+  {fr:"Samedi, 19 h 50 · table 4",tr:"Cumartesi, 19.50 · masa 4"},
+  {fr:"2 crêpes au citron : 9 €",tr:"2 limonlu krep: 9 €"},
+  {fr:"2 cafés : 4 €",tr:"2 kahve: 4 €"},
+  {fr:"[Payé par carte|Kartla ödendi] : S. Benali",tr:"Kartla ödendi: S. Benali"}]}],
+ sus:[
+ {n:"Samir Benali",s:[
+  {fr:"[Pendant|sırasında] la première partie, j'étais dans la salle.",tr:"İlk bölümde salondaydım."},
+  {fr:"Pendant la pause, je suis allé [au café d'en face|karşıdaki kafeye] avec ma sœur. On a mangé des crêpes.",tr:"Arada kız kardeşimle karşıdaki kafeye gittim. Krep yedik."}]},
+ {n:"Lise",s:[
+  {fr:"Moi, je chante dans la chorale. [J'étais sur scène|Sahnedeydim] [jusqu'à|-e kadar] la pause.",tr:"Ben koroda şarkı söylüyorum. Araya kadar sahnedeydim."},
+  {fr:"[Vers|-e doğru] 20 h, je suis allée voir Nora. La porte de la loge était ouverte et Nora [pleurait|ağlıyordu].",tr:"Saat 20'ye doğru Nora'nın yanına gittim. Kulis odasının kapısı açıktı, Nora ağlıyordu."}]},
+ {n:"Hugo",liar:1,key:1,s:[
+  {fr:"Je suis venu de Rennes [exprès|özellikle] pour le concert, avec le train de 18 h 05.",tr:"Rennes'den özellikle konser için geldim, 18.05 treniyle."},
+  {fr:"Mais mon train avait une heure de retard : je suis arrivé [à la gare|gara] à 20 h 10.",tr:"Ama trenim bir saat gecikti: gara 20.10'da vardım."},
+  {fr:"[À cette heure-là|O saatte], le violon n'était déjà plus dans la loge.",tr:"O saatte keman çoktan kulis odasında değildi."}]}],
+ why:"Hugo'nun bileti 4127 numaralı trene ait ve varış saati 19.10. Duyuruya göre bu tren <em>10 minutes de retard</em> ile, yani 19.20'de vardı. Bir saat geciken tren 4131, başka bir tren. Demek ki Hugo keman kaybolmadan önce Port-Clair'deydi. Tek belge yetmiyor: treni biletten, gecikmeyi duyurudan öğreniyorsun.",
+ q:[
+ DQ("Quand le violon a-t-il disparu ?","Entre 19 h 15 et 19 h 55|Avant 19 h|Entre 18 h 05 et 19 h 10|Après 20 h 15","19.15'te Nora « mon violon est dans la loge » yazıyor, 19.55'te « n'est plus dans la loge »."),
+ DQ("Que s'est-il passé en premier ?","Hugo est arrivé à la gare.|La pause a commencé.|Samir a payé au café.|Nora a cherché son violon.","Hugo 19.20'de vardı. Ara 19.45'te başladı, fiş 19.50'de kesildi, Nora 19.55'te yazdı."),
+ DQ("Quelle information n'est pas dans le dossier ?","L'endroit où est le violon maintenant|L'heure de la pause|Le prix des crêpes|La ville de départ de Hugo","Hugo'nun yalan söylediği kesin. Ama kemanı onun aldığını ya da kemanın nerede olduğunu hiçbir belge söylemiyor.")
+ ]});
+CASES.forEach(c=>{if(c.q)c.q.forEach(x=>{x.k="lec";});});
+CASES.forEach(c=>{if(c.s)return;c.s=[];[c.intro,c.facts].concat((c.docs||[]).map(d=>d.s),c.sus.map(x=>x.s)).forEach(a=>a.forEach(x=>{x.i=c.s.length;c.s.push(x);}));});
