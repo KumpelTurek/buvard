@@ -157,11 +157,11 @@ const TEXTS5=[
  s:[
  {fr:"Il y avait six personnes [avant moi|benden önce] dans [la salle d'attente|bekleme odası] du docteur Morin.",tr:"Doktor Morin'in bekleme odasında benden önce altı kişi vardı."},
  {fr:"[En face de|Karşısında] moi, un homme très grand [tenait|tutuyordu] sa main dans [un torchon|mutfak bezi].",tr:"Karşımda çok uzun boylu bir adam elini bir mutfak bezinin içinde tutuyordu."},
- {fr:"« [Je me suis coupé|Elimi kestim] avec [une boîte de sardines|bir kutu sardalya] », [m'a-t-il expliqué|diye açıkladı]. « Et je n'aime même pas les sardines. »",tr:"“Bir sardalya kutusuyla elimi kestim” diye açıkladı. “Üstelik sardalya sevmem bile.”",br:1},
- {fr:"[À côté de lui|Yanında], une petite fille [toussait|öksürüyordu] [chaque fois que|her … -dığında] sa mère la regardait.",tr:"Yanında küçük bir kız, annesi ona her baktığında öksürüyordu."},
+ {fr:"« [Je me suis coupé|Elimi kestim] avec [une boîte de sardines|bir kutu sardalya] », [m'a-t-il expliqué|diye açıkladı]. « Et je n'aime même pas les [sardines|sardalya]. »",tr:"“Bir sardalya kutusuyla elimi kestim” diye açıkladı. “Üstelik sardalya sevmem bile.”",br:1},
+ {fr:"[À côté de lui|Yanında], une petite fille [toussait|öksürüyordu] [chaque fois que|her … -dığında] sa mère [la regardait|ona bakıyordu].",tr:"Yanında küçük bir kız, annesi ona her baktığında öksürüyordu."},
  {fr:"Quand sa mère [lisait|okuyordu] son magazine, la petite [allait très bien|gayet iyiydi].",tr:"Annesi dergisini okurken ufaklık gayet iyiydi."},
- {fr:"[Je lui ai demandé|Ona sordum] : « [Tu as mal où ?|Neren ağrıyor?] » Elle a réfléchi. « À l'école », [a-t-elle répondu|diye cevap verdi].",tr:"Ona sordum: “Neren ağrıyor?” Düşündü. “Okulum” diye cevap verdi.",br:1},
- {fr:"Une vieille dame [dormait|uyuyordu]. [Personne n'osait|Kimse cesaret edemiyordu] la réveiller, et [son tour|sırası] est passé deux fois.",tr:"Yaşlı bir hanım uyuyordu. Kimse onu uyandırmaya cesaret edemiyordu ve sırası iki kez geçti."},
+ {fr:"[Je lui ai demandé|Ona sordum] : « [Tu as mal où ?|Neren ağrıyor?] » [Elle a réfléchi|düşündü]. « À l'école », [a-t-elle répondu|diye cevap verdi].",tr:"Ona sordum: “Neren ağrıyor?” Düşündü. “Okulum” diye cevap verdi.",br:1},
+ {fr:"Une vieille dame [dormait|uyuyordu]. [Personne n'osait|Kimse cesaret edemiyordu] la [réveiller|uyandırmak], et [son tour|sırası] est passé deux fois.",tr:"Yaşlı bir hanım uyuyordu. Kimse onu uyandırmaya cesaret edemiyordu ve sırası iki kez geçti."},
  {fr:"[Après deux heures|İki saat sonra], le docteur [a enfin appelé|nihayet çağırdı] mon nom. « Alors, [qu'est-ce qui ne va pas ?|neyiniz var?] »",tr:"İki saat sonra doktor nihayet adımı çağırdı. “Evet, neyiniz var?”",br:1},
  {fr:"Mon mal de tête [avait disparu|geçmişti]. [Par contre|Buna karşılık], [j'avais très mal au dos|sırtım çok ağrıyordu] : les chaises, chez le docteur Morin, sont [en bois|ahşap].",tr:"Baş ağrım geçmişti. Buna karşılık sırtım çok ağrıyordu: Doktor Morin'in sandalyeleri ahşap."}
  ],
@@ -176,12 +176,12 @@ const TEXTS5=[
 {id:"sommeil",title:"Sept nuits, une règle",sub:"Yazı · tavsiye, emir, subjonctif",
  s:[
  {fr:"[J'avais tout essayé|Her şeyi denemiştim] pour [mieux dormir|daha iyi uyumak] : [les tisanes|bitki çayları], la musique, [compter les moutons|koyun saymak].",tr:"Daha iyi uyumak için her şeyi denemiştim: bitki çayları, müzik, koyun saymak."},
- {fr:"[À la fin|Sonunda], je connaissais les moutons [par leur prénom|adlarıyla].",tr:"Sonunda koyunları adlarıyla tanıyordum."},
+ {fr:"[À la fin|Sonunda], [je connaissais|tanıyordum] les moutons [par leur prénom|adlarıyla].",tr:"Sonunda koyunları adlarıyla tanıyordum."},
  {fr:"Mon amie Ana, qui est [infirmière|hemşire], m'a dit : « [Ne cherche pas|Arama] dix solutions. [Il faut que tu en choisisses|Seçmen gerek] une seule. »",tr:"Hemşire olan arkadaşım Ana bana şöyle dedi: “On çözüm arama. Sadece birini seçmen gerek.”",br:1},
  {fr:"Sa règle est simple : [lève-toi|kalk] [à la même heure|aynı saatte] tous les jours, [même le dimanche|pazar günü bile].",tr:"Kuralı basit: her gün aynı saatte kalk, pazar günü bile."},
  {fr:"Les trois premiers jours [ont été|oldu] [affreux|berbat]. [Je m'endormais|Uyuyakalıyordum] dans le bus, [la bouche ouverte|ağzım açık].",tr:"İlk üç gün berbattı. Otobüste ağzım açık uyuyakalıyordum.",br:1},
  {fr:"Le quatrième soir, [j'ai eu sommeil|uykum geldi] à 22 h 30. Je [n'en croyais pas mes yeux|gözlerime inanamıyordum], qui [se fermaient|kapanıyordu] [d'ailleurs|zaten].",tr:"Dördüncü akşam 22.30'da uykum geldi. Gözlerime inanamıyordum, ki zaten kapanıyorlardı."},
- {fr:"Aujourd'hui, je dors sept heures par nuit. [Est-ce que ça marchera|İşe yarar mı] pour vous ? [Je n'en sais rien|Hiç bilmiyorum], je ne suis pas médecin.",tr:"Bugün gecede yedi saat uyuyorum. Sizde işe yarar mı? Hiç bilmiyorum, doktor değilim.",br:1},
+ {fr:"Aujourd'hui, [je dors|uyuyorum] sept heures par nuit. [Est-ce que ça marchera|İşe yarar mı] pour vous ? [Je n'en sais rien|Hiç bilmiyorum], je ne suis pas médecin.",tr:"Bugün gecede yedi saat uyuyorum. Sizde işe yarar mı? Hiç bilmiyorum, doktor değilim.",br:1},
  {fr:"Mais si vos problèmes [durent|sürüyorsa] [plus d'un mois|bir aydan fazla], [il vaut mieux que|-mesi daha iyi olur] vous en [parliez|konuşasınız] à un vrai docteur.",tr:"Ama sorunlarınız bir aydan fazla sürerse gerçek bir doktorla konuşmanız daha iyi olur."},
  {fr:"Et [laissez|bırakın] les moutons [tranquilles|rahat]. Eux aussi, ils ont besoin de dormir.",tr:"Koyunları da rahat bırakın. Onların da uykuya ihtiyacı var."}
  ],
@@ -195,7 +195,7 @@ const TEXTS5=[
  ]},
 {id:"course",title:"Onze kilomètres, un dimanche",sub:"Mesajlar · yasak, zorunluluk, beden",chat:1,
  s:[
- {sp:"Hakan",fr:"[Ça y est|Oldu], [je me suis inscrit|kaydoldum] à [la course|koşu] de dimanche ! Onze kilomètres.",tr:"Oldu, pazar günkü koşuya kaydoldum! On bir kilometre."},
+ {sp:"Hakan",fr:"[Ça y est|Oldu], [je me suis inscrit|kaydoldum] à [la course|koşu] de dimanche ! [Onze kilomètres|on bir kilometre].",tr:"Oldu, pazar günkü koşuya kaydoldum! On bir kilometre."},
  {sp:"Manon",fr:"Toi ? [La dernière fois que|En son … -dığında] tu as couru, c'était [pour attraper un bus|otobüse yetişmek için].",tr:"Sen mi? En son koştuğunda otobüse yetişmek içindi."},
  {sp:"Hakan",fr:"Et je l'ai eu ! [Bon|Neyse], j'ai lu [le règlement|yönetmelik]. Il est [obligatoire|zorunlu] d'avoir [un certificat|bir rapor] du médecin.",tr:"Ve yetiştim! Neyse, yönetmeliği okudum. Doktor raporu olması zorunlu."},
  {sp:"Manon",fr:"[C'est normal|Bu normal]. [Tu en as un ?|Sende var mı?]",tr:"Bu normal. Sende var mı?"},

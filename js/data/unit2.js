@@ -219,7 +219,7 @@ const TEXTS2=[
  {fr:"[On y allait|Oraya giderdik] [chaque jour|her gün] [après l'école|okuldan sonra] et il nous [donnait|verirdi] [un morceau de|bir parça] pain chaud.",tr:"Her gün okuldan sonra oraya giderdik ve bize bir parça sıcak ekmek verirdi."},
  {fr:"[En face|Karşıda], il y avait un cinéma avec [des fauteuils rouges|kırmızı koltuklar]. [Le dimanche|Pazarları], [toute la rue|bütün sokak] [s'y retrouvait|orada buluşurdu].",tr:"Karşıda kırmızı koltuklu bir sinema vardı. Pazarları bütün sokak orada buluşurdu.",br:1},
  {fr:"Les voitures [étaient rares|nadirdi] : nous [jouions|oynardık] au ballon [au milieu de|ortasında] la rue.",tr:"Arabalar nadirdi: sokağın ortasında top oynardık."},
- {fr:"Aujourd'hui, la boulangerie est [une banque|bir banka] et [l'ancien cinéma|eski sinema] est devenu [un grand supermarché|büyük bir süpermarket].",tr:"Bugün fırın bir banka, eski sinema da büyük bir süpermarket oldu.",br:1},
+ {fr:"Aujourd'hui, [la boulangerie|fırın] est [une banque|bir banka] et [l'ancien cinéma|eski sinema] est devenu [un grand supermarché|büyük bir süpermarket].",tr:"Bugün fırın bir banka, eski sinema da büyük bir süpermarket oldu.",br:1},
  {fr:"Les enfants [ne jouent plus|artık oynamıyorlar] [dehors|dışarıda].",tr:"Çocuklar artık dışarıda oynamıyor."},
  {fr:"Mais [mon propre fils|kendi oğlum] me dit : « Papa, tu es [trop|fazla] nostalgique ! Le quartier est [plus propre|daha temiz] et [plus calme|daha sakin] [maintenant|şimdi]. »",tr:"Ama kendi oğlum bana şöyle diyor: “Baba, fazla nostaljiksin! Mahalle şimdi daha temiz ve daha sakin.”",br:1},
  {fr:"[Il a peut-être raison|Belki haklı]. Mais l'odeur du pain chaud, elle, [me manque|özlüyorum].",tr:"Belki haklı. Ama sıcak ekmek kokusunu, onu özlüyorum."}

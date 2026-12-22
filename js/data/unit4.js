@@ -149,9 +149,9 @@ const TEXTS4=[
  s:[
  {fr:"Chère Zoé [de 2040|2040'taki], [j'écris|yazıyorum] cette lettre dans la classe de monsieur Vidal, et [il est interdit de|yasak] rire.",tr:"2040'taki sevgili Zoé, bu mektubu Bay Vidal'in sınıfında yazıyorum ve gülmek yasak."},
  {fr:"On va [mettre|koymak] toutes nos lettres dans [une boîte|bir kutu] et [l'enterrer|onu gömmek] sous [le vieil arbre|yaşlı ağaç] de la cour.",tr:"Bütün mektuplarımızı bir kutuya koyup avludaki yaşlı ağacın altına gömeceğiz."},
- {fr:"Aujourd'hui, j'ai douze ans. [Quand tu liras|Okuduğunda] ces lignes, [tu en auras|(o yaşta) olacaksın] vingt-six.",tr:"Bugün on iki yaşındayım. Sen bu satırları okuduğunda yirmi altı yaşında olacaksın.",br:1},
+ {fr:"Aujourd'hui, j'ai [douze ans|on iki yaş]. [Quand tu liras|Okuduğunda] ces lignes, [tu en auras|(o yaşta) olacaksın] vingt-six.",tr:"Bugün on iki yaşındayım. Sen bu satırları okuduğunda yirmi altı yaşında olacaksın.",br:1},
  {fr:"[Tu habiteras|Oturacaksın] [sûrement|büyük ihtimalle] dans une grande ville, et [tu n'auras plus peur|artık korkmayacaksın] des chiens.",tr:"Büyük ihtimalle büyük bir şehirde oturacaksın ve artık köpeklerden korkmayacaksın."},
- {fr:"[Les voitures|Arabalar] [voleront|uçacak], et personne [ne fera plus|artık yapmayacak] la vaisselle : ça, [j'en suis certaine|bundan eminim].",tr:"Arabalar uçacak ve artık kimse bulaşık yıkamayacak: işte bundan eminim."},
+ {fr:"[Les voitures|Arabalar] [voleront|uçacak], et personne [ne fera plus|artık yapmayacak] [la vaisselle|bulaşık] : ça, [j'en suis certaine|bundan eminim].",tr:"Arabalar uçacak ve artık kimse bulaşık yıkamayacak: işte bundan eminim."},
  {fr:"Mamie dit que [les choses importantes|önemli şeyler] [ne changeront pas|değişmeyecek] : [on mangera|yiyeceğiz] toujours ensemble le dimanche.",tr:"Büyükannem önemli şeylerin değişmeyeceğini söylüyor: pazar günleri yine hep birlikte yiyeceğiz.",br:1},
  {fr:"Si tu es encore [amie avec|ile arkadaş] Inès, [appelle-la|onu ara] ce soir. [Sinon|Yoksa], appelle-la [quand même|yine de].",tr:"Inès'le hâlâ arkadaşsan bu akşam onu ara. Değilsen de yine de ara."},
  {fr:"[Une dernière chose|Son bir şey] : [j'ai caché|sakladım] dix euros dans le livre de cuisine de Mamie, [page 40|40. sayfada].",tr:"Son bir şey: büyükannemin yemek kitabının 40. sayfasına on avro sakladım.",br:1},
@@ -167,16 +167,16 @@ const TEXTS4=[
  ]},
 {id:"sansportable",title:"Vingt-quatre heures sans téléphone",sub:"Günlük · geçmiş zaman, on, teknoloji",
  s:[
- {fr:"[Samedi dernier|Geçen cumartesi], ma sœur et moi, [on a fait un pari|iddiaya girdik] : une journée entière [sans portable|telefonsuz].",tr:"Geçen cumartesi kız kardeşimle iddiaya girdik: telefonsuz tam bir gün."},
+ {fr:"[Samedi dernier|Geçen cumartesi], ma sœur et moi, [on a fait un pari|iddiaya girdik] : [une journée entière|tam bir gün] [sans portable|telefonsuz].",tr:"Geçen cumartesi kız kardeşimle iddiaya girdik: telefonsuz tam bir gün."},
  {fr:"[Celui qui perd|Kaybeden] [fait la vaisselle|bulaşık yıkar] pendant un mois.",tr:"Kaybeden bir ay bulaşık yıkayacak."},
  {fr:"À 9 h, on a mis les deux téléphones dans [le congélateur|dondurucu], [à côté des|-in yanına] [petits pois|bezelyeler].",tr:"Saat 9'da iki telefonu dondurucuya, bezelyelerin yanına koyduk.",br:1},
- {fr:"À 9 h 10, [je voulais déjà|şimdiden istiyordum] [connaître|öğrenmek] la météo. [J'ai ouvert|Açtım] la fenêtre : il pleuvait.",tr:"9.10'da şimdiden hava durumunu öğrenmek istiyordum. Pencereyi açtım: yağmur yağıyordu."},
- {fr:"L'après-midi, on est allées chez notre oncle, mais on [ne connaissait pas|bilmiyorduk] [le chemin|yol] sans l'application.",tr:"Öğleden sonra amcamıza gittik ama uygulama olmadan yolu bilmiyorduk."},
- {fr:"On [a demandé|sorduk] à [un monsieur|bir bey] qui promenait son chat. [Il nous a accompagnées|Bize eşlik etti] [jusqu'à|-e kadar] la porte.",tr:"Kedisini gezdiren bir beye sorduk. Bize kapıya kadar eşlik etti.",br:1},
+ {fr:"À 9 h 10, [je voulais déjà|şimdiden istiyordum] [connaître|öğrenmek] la météo. [J'ai ouvert|Açtım] [la fenêtre|pencere] : [il pleuvait|yağmur yağıyordu].",tr:"9.10'da şimdiden hava durumunu öğrenmek istiyordum. Pencereyi açtım: yağmur yağıyordu."},
+ {fr:"L'après-midi, on est allées chez [notre oncle|amcamız], mais on [ne connaissait pas|bilmiyorduk] [le chemin|yol] sans l'application.",tr:"Öğleden sonra amcamıza gittik ama uygulama olmadan yolu bilmiyorduk."},
+ {fr:"On [a demandé|sorduk] à [un monsieur|bir bey] qui [promenait|gezdiriyordu] son chat. [Il nous a accompagnées|Bize eşlik etti] [jusqu'à|-e kadar] la porte.",tr:"Kedisini gezdiren bir beye sorduk. Bize kapıya kadar eşlik etti.",br:1},
  {fr:"Le soir, on a joué aux cartes et on a ri [comme avant|eskisi gibi].",tr:"Akşam kâğıt oynadık ve eskisi gibi güldük."},
  {fr:"[Vers|-e doğru] 22 h, [quelqu'un a sonné|biri zili çaldı] : c'était notre mère, [furieuse|öfkeli] et [inquiète|endişeli].",tr:"Saat 22'ye doğru zil çaldı: annemizdi, öfkeli ve endişeliydi.",br:1},
- {fr:"« [Je vous ai appelées|Sizi aradım] trente et une fois ! [Pourquoi|Neden] vous [ne répondez pas|cevap vermiyorsunuz] ? »",tr:"“Sizi otuz bir kez aradım! Neden cevap vermiyorsunuz?”"},
- {fr:"Personne n'a perdu le pari. [Pourtant|Yine de], c'est nous deux qui faisons la vaisselle.",tr:"İddiayı kimse kaybetmedi. Yine de bulaşığı ikimiz yıkıyoruz."}
+ {fr:"« [Je vous ai appelées|Sizi aradım] [trente et une fois|otuz bir kez] ! [Pourquoi|Neden] vous [ne répondez pas|cevap vermiyorsunuz] ? »",tr:"“Sizi otuz bir kez aradım! Neden cevap vermiyorsunuz?”"},
+ {fr:"Personne n'a perdu le pari. [Pourtant|Yine de], c'est nous deux qui [faisons la vaisselle|bulaşık yıkıyoruz].",tr:"İddiayı kimse kaybetmedi. Yine de bulaşığı ikimiz yıkıyoruz."}
  ],
  q:[
  {t:"m",q:"Où étaient les téléphones ?",o:["Dans le congélateur","Chez l'oncle","Dans la voiture"],a:0,e:"« dans le congélateur, à côté des petits pois »."},
@@ -188,15 +188,15 @@ const TEXTS4=[
  ]},
 {id:"robot",title:"Le robot qui disait merci",sub:"Haber · meslekler, si, futur",
  s:[
- {fr:"À Limoges, [un petit restaurant|küçük bir restoran] [a engagé|işe aldı] un serveur [un peu spécial|biraz özel] : il s'appelle Bip et il a [quatre roues|dört tekerlek].",tr:"Limoges'da küçük bir restoran biraz özel bir garson işe aldı: adı Bip ve dört tekerleği var."},
- {fr:"Il [porte|taşır] les assiettes, [évite|kaçınır] les chaises et dit « merci » [à tout le monde|herkese], même au [radiateur|kalorifer].",tr:"Tabakları taşıyor, sandalyelerden kaçınıyor ve herkese, kalorifere bile “teşekkürler” diyor."},
- {fr:"« Il ne [remplacera|yerini alacak] personne », [explique|açıklıyor] la patronne, Carole Lemoine.",tr:"Patron Carole Lemoine “Kimsenin yerini almayacak” diye açıklıyor.",br:1},
+ {fr:"À Limoges, [un petit restaurant|küçük bir restoran] [a engagé|işe aldı] [un serveur|garson] [un peu spécial|biraz özel] : il s'appelle Bip et il a [quatre roues|dört tekerlek].",tr:"Limoges'da küçük bir restoran biraz özel bir garson işe aldı: adı Bip ve dört tekerleği var."},
+ {fr:"Il [porte|taşır] [les assiettes|tabaklar], [évite|kaçınır] les chaises et dit « merci » [à tout le monde|herkese], même au [radiateur|kalorifer].",tr:"Tabakları taşıyor, sandalyelerden kaçınıyor ve herkese, kalorifere bile “teşekkürler” diyor."},
+ {fr:"« Il ne [remplacera|yerini alacak] personne », [explique|açıklıyor] [la patronne|patron (kadın)], Carole Lemoine.",tr:"Patron Carole Lemoine “Kimsenin yerini almayacak” diye açıklıyor.",br:1},
  {fr:"« [Je cherche|Arıyorum] un deuxième serveur [depuis|-den beri] un an, et [je ne trouve personne|kimseyi bulamıyorum]. »",tr:"“Bir yıldır ikinci bir garson arıyorum ve kimseyi bulamıyorum.”"},
- {fr:"Karim, serveur depuis quinze ans, était [méfiant|kuşkulu] au début.",tr:"On beş yıldır garson olan Karim başta kuşkuluydu.",br:1},
+ {fr:"Karim, serveur depuis [quinze ans|on beş yıl], était [méfiant|kuşkulu] au début.",tr:"On beş yıldır garson olan Karim başta kuşkuluydu.",br:1},
  {fr:"« Maintenant, [mon dos|sırtım] va mieux. Bip fait les kilomètres, et moi, [je parle avec|ile konuşuyorum] les clients. »",tr:"“Şimdi sırtım daha iyi. Kilometreleri Bip yapıyor, ben de müşterilerle konuşuyorum.”"},
  {fr:"Les clients, [eux|onlar ise], [sont partagés|ikiye bölünmüş durumda]. Certains [filment|videoya çekiyor], d'autres [refusent|reddediyor] de lui parler.",tr:"Müşteriler ise ikiye bölünmüş durumda. Bazıları videoya çekiyor, bazıları onunla konuşmayı reddediyor.",br:1},
  {fr:"Si [l'expérience|deneme] marche, la patronne [achètera|satın alacak] un deuxième robot [l'année prochaine|gelecek yıl].",tr:"Deneme işe yararsa patron gelecek yıl ikinci bir robot alacak."},
- {fr:"Mais il y a [un problème|bir sorun] que [personne n'avait prévu|kimse öngörmemişti] : les enfants laissent [des pourboires|bahşişler] à Bip, et [plus rien|artık hiçbir şey] à Karim.",tr:"Ama kimsenin öngörmediği bir sorun var: çocuklar Bip'e bahşiş bırakıyor, Karim'e artık hiçbir şey."}
+ {fr:"Mais il y a [un problème|bir sorun] que [personne n'avait prévu|kimse öngörmemişti] : les enfants [laissent|bırakıyor] [des pourboires|bahşişler] à Bip, et [plus rien|artık hiçbir şey] à Karim.",tr:"Ama kimsenin öngörmediği bir sorun var: çocuklar Bip'e bahşiş bırakıyor, Karim'e artık hiçbir şey."}
  ],
  q:[
  {t:"m",q:"Pourquoi la patronne a-t-elle pris un robot ?",o:["Elle ne trouve pas de serveur","Elle veut renvoyer Karim","Les clients l'ont demandé"],a:0,e:"« Je cherche un deuxième serveur depuis un an, et je ne trouve personne »."},

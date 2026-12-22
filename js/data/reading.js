@@ -144,7 +144,7 @@ const CASES=[
  sus:[
  {n:"Paul",liar:1,key:1,s:[
   {fr:"Samedi à 10 h, [je suis passé|geçtim] [dans cette rue|bu sokaktan].",tr:"Cumartesi 10.00'da bu sokaktan geçtim."},
-  {fr:"Je suis entré dans la boulangerie et [j'y ai acheté|oradan aldım] du pain, [comme tous les samedis|her cumartesi gibi].",tr:"Fırına girdim ve her cumartesi gibi oradan ekmek aldım."},
+  {fr:"Je suis entré dans [la boulangerie|fırın] et [j'y ai acheté|oradan aldım] du pain, [comme tous les samedis|her cumartesi gibi].",tr:"Fırına girdim ve her cumartesi gibi oradan ekmek aldım."},
   {fr:"Je [n'ai vu aucun|hiç görmedim] vélo.",tr:"Hiç bisiklet görmedim."}]},
  {n:"Julie",s:[
   {fr:"Je [ne suis pas sortie|çıkmadım] samedi matin.",tr:"Cumartesi sabahı dışarı çıkmadım."},

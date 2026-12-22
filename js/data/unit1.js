@@ -213,7 +213,7 @@ const TEXTS1=[
  ]},
 {id:"karim",title:"Karim et l'escalade",sub:"Hikâye · depuis, il y a, pendant",
  s:[
- {fr:"Karim a trente-deux ans et il habite à Grenoble [depuis|-den beri] 2018.",tr:"Karim otuz iki yaşında ve 2018'den beri Grenoble'da oturuyor."},
+ {fr:"Karim a trente-deux ans et il [habite|oturuyor] à Grenoble [depuis|-den beri] 2018.",tr:"Karim otuz iki yaşında ve 2018'den beri Grenoble'da oturuyor."},
  {fr:"[Pendant longtemps|Uzun süre boyunca], il [n'a jamais fait de sport|hiç spor yapmadı] : il [a travaillé|çalıştı] [dans un bureau|bir ofiste] [pendant huit ans|sekiz yıl boyunca], [sans bouger|hareket etmeden].",tr:"Uzun süre hiç spor yapmadı: sekiz yıl boyunca hareket etmeden bir ofiste çalıştı."},
  {fr:"[Il y a trois ans|Üç yıl önce], [un collègue|bir iş arkadaşı] [l'a invité|onu davet etti] dans [une salle d'escalade|bir tırmanış salonu].",tr:"Üç yıl önce bir iş arkadaşı onu bir tırmanış salonuna davet etti.",br:1},
  {fr:"Karim [a essayé|denedi]… et il [a adoré|bayıldı] !",tr:"Karim denedi… ve bayıldı!"},

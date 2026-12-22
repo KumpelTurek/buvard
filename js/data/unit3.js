@@ -159,9 +159,9 @@ const TEXTS3=[
  {fr:"La première est [un studio meublé|eşyalı bir stüdyo] de 18 m², [au cinquième étage|beşinci katta] [sans ascenseur|asansörsüz], près de l'université.",tr:"İlki, üniversitenin yakınında, asansörsüz beşinci katta 18 m²'lik eşyalı bir stüdyo.",br:1},
  {fr:"Il est petit mais très [lumineux|aydınlık], et [le loyer|kira] est de 480 euros.",tr:"Küçük ama çok aydınlık, kirası da 480 avro."},
  {fr:"La deuxième est une chambre [en colocation|ev paylaşımlı] dans une maison avec un jardin.",tr:"İkincisi, bahçeli bir evde paylaşımlı bir oda.",br:1},
- {fr:"Elle est [moins chère que|-den daha ucuz] le studio, 350 euros, mais [il faut|gerekiyor] quarante minutes de tram [pour aller|gitmek için] en cours.",tr:"Stüdyodan daha ucuz, 350 avro, ama derse gitmek için tramvayla kırk dakika gerekiyor."},
+ {fr:"Elle est [moins chère que|-den daha ucuz] le studio, 350 euros, mais [il faut|gerekiyor] [quarante minutes|kırk dakika] [de tram|tramvayla] [pour aller|gitmek için] en cours.",tr:"Stüdyodan daha ucuz, 350 avro, ama derse gitmek için tramvayla kırk dakika gerekiyor."},
  {fr:"La troisième est un appartement [vide|eşyasız] de deux [pièces|oda], plus grand que le studio, [en plein centre|tam merkezde].",tr:"Üçüncüsü, stüdyodan daha büyük, tam merkezde, iki odalı eşyasız bir daire.",br:1},
- {fr:"[Malheureusement|Ne yazık ki], il coûte 690 euros et la rue est très [bruyante|gürültülü] le week-end.",tr:"Ne yazık ki 690 avro ve sokak hafta sonları çok gürültülü."},
+ {fr:"[Malheureusement|Ne yazık ki], il [coûte|tutuyor (fiyat)] 690 euros et la rue est très [bruyante|gürültülü] le week-end.",tr:"Ne yazık ki 690 avro ve sokak hafta sonları çok gürültülü."},
  {fr:"Elif n'a pas de [meubles|mobilya] et elle ne veut pas [dépenser|harcamak] plus de 500 euros.",tr:"Elif'in mobilyası yok ve 500 avrodan fazla harcamak istemiyor.",br:1},
  {fr:"Elle [se lève|kalkar] tard et elle [déteste|nefret eder] les longs [trajets|yolculuklar].",tr:"Geç kalkıyor ve uzun yolculuklardan nefret ediyor."},
  {fr:"[Finalement|Sonunda], elle [a choisi|seçti] l'annonce [qui|(-en, -an)] lui [ressemble|benziyor] le plus. Et les cinq étages ? « Ça [remplace|yerini tutar] la salle de sport ! »",tr:"Sonunda ona en çok benzeyen ilanı seçti. Peki ya beş kat? “Spor salonunun yerini tutar!”"}
@@ -178,14 +178,14 @@ const TEXTS3=[
  s:[
  {fr:"[Salut|Selam] Kerem ! [Ça y est|Oldu işte], [j'ai emménagé|taşındım] samedi dans mon nouvel appartement.",tr:"Selam Kerem! Oldu işte, cumartesi yeni daireme taşındım."},
  {fr:"L'immeuble est vieux, mais les gens [qui|(-en, -an)] y habitent sont [adorables|çok tatlı].",tr:"Bina eski ama orada oturan insanlar çok tatlı."},
- {fr:"[Au rez-de-chaussée|Zemin katta], il y a madame Roche, une dame de 80 ans [qui court|koşan] tous les matins.",tr:"Zemin katta, her sabah koşan 80 yaşında bir hanım, madam Roche var.",br:1},
+ {fr:"[Au rez-de-chaussée|Zemin katta], il y a madame Roche, une dame de 80 ans [qui court|koşan] [tous les matins|her sabah].",tr:"Zemin katta, her sabah koşan 80 yaşında bir hanım, madam Roche var.",br:1},
  {fr:"Elle est [plus sportive que|-den daha sportif] moi, [ce n'est pas difficile|zor değil], je sais.",tr:"Benden daha sportif, biliyorum, zor değil."},
- {fr:"[Au-dessus|Üstte], il y a un musicien [que|(-diği)] je n'ai jamais vu, mais que j'entends tous les soirs.",tr:"Üst katta hiç görmediğim ama her akşam duyduğum bir müzisyen var."},
+ {fr:"[Au-dessus|Üstte], il y a [un musicien|bir müzisyen] [que|(-diği)] je n'ai jamais vu, mais que j'entends [tous les soirs|her akşam].",tr:"Üst katta hiç görmediğim ama her akşam duyduğum bir müzisyen var."},
  {fr:"Et [hier soir|dün akşam], [quelqu'un|biri] [a frappé|kapıyı çaldı] : c'était le voisin [d'en face|karşıdaki], avec [un colis|bir koli].",tr:"Dün akşam da biri kapıyı çaldı: elinde bir koliyle karşı komşuydu.",br:1},
- {fr:"« Ce colis est à vous ? — Non, [le mien|benimki] est [déjà arrivé|çoktan geldi]. »",tr:"“Bu koli sizin mi?” “Hayır, benimki çoktan geldi.”"},
+ {fr:"« [Ce colis|bu koli] est à vous ? — Non, [le mien|benimki] est [déjà arrivé|çoktan geldi]. »",tr:"“Bu koli sizin mi?” “Hayır, benimki çoktan geldi.”"},
  {fr:"On [a regardé|baktık] le nom : c'était [le tien|seninki] ! Tu [as donné|vermişsin] mon adresse pour [ta commande|siparişin] ?",tr:"İsme baktık: seninkiydi! Siparişin için benim adresimi mi verdin?"},
- {fr:"[Bref|Neyse], le colis est dans l'entrée, [là où|orada, nerede ki] je pose mes clés, et il est [presque aussi grand que|neredeyse … kadar büyük] mon frigo.",tr:"Neyse, koli girişte, anahtarlarımı koyduğum yerde ve neredeyse buzdolabım kadar büyük.",br:1},
- {fr:"[Viens le chercher|Gel al] vite, [sinon|yoksa] [je l'ouvre|açarım] ! Bises, Defne",tr:"Çabuk gel al, yoksa açarım! Öpüyorum, Defne"}
+ {fr:"[Bref|Neyse], le colis est dans l'entrée, [là où|orada, nerede ki] je pose [mes clés|anahtarlarım], et il est [presque aussi grand que|neredeyse … kadar büyük] mon frigo.",tr:"Neyse, koli girişte, anahtarlarımı koyduğum yerde ve neredeyse buzdolabım kadar büyük.",br:1},
+ {fr:"[Viens le chercher|Gel al] vite, [sinon|yoksa] [je l'ouvre|açarım] ! [Bises|öpüyorum], Defne",tr:"Çabuk gel al, yoksa açarım! Öpüyorum, Defne"}
  ],
  q:[
  {t:"m",q:"Qui court tous les matins ?",o:["Madame Roche","Defne","Le musicien"],a:0,e:"« une dame de 80 ans qui court tous les matins »."},
@@ -199,13 +199,13 @@ const TEXTS3=[
  s:[
  {fr:"[Il y a dix ans|On yıl önce], personne ne [traversait|geçmezdi] la place des Tanneurs [après 18 heures|18'den sonra].",tr:"On yıl önce kimse saat 18'den sonra Tanneurs Meydanı'ndan geçmezdi."},
  {fr:"Il y avait une banque, [un parking|bir otopark] et [des trottoirs|kaldırımlar] vides.",tr:"Bir banka, bir otopark ve boş kaldırımlar vardı."},
- {fr:"Aujourd'hui, [la banque|banka] est un café [où|(-diği yer)] les étudiants travaillent [jusqu'à|-e kadar] minuit.",tr:"Bugün banka, öğrencilerin gece yarısına kadar çalıştığı bir kafe.",br:1},
- {fr:"[À la place du|-in yerinde] parking, la mairie [a créé|yaptı] un petit [espace vert|yeşil alan] que les familles adorent.",tr:"Otoparkın yerine belediye, ailelerin çok sevdiği küçük bir yeşil alan yaptı."},
- {fr:"Il y a [moins de|daha az] voitures et [beaucoup plus de|çok daha fazla] vélos.",tr:"Daha az araba ve çok daha fazla bisiklet var."},
+ {fr:"[Aujourd'hui|bugün], [la banque|banka] est un café [où|(-diği yer)] les étudiants [travaillent|çalışıyor] [jusqu'à|-e kadar] [minuit|gece yarısı].",tr:"Bugün banka, öğrencilerin gece yarısına kadar çalıştığı bir kafe.",br:1},
+ {fr:"[À la place du|-in yerinde] parking, la mairie [a créé|yaptı] un petit [espace vert|yeşil alan] que les familles [adorent|bayılıyor].",tr:"Otoparkın yerine belediye, ailelerin çok sevdiği küçük bir yeşil alan yaptı."},
+ {fr:"Il y a [moins de|daha az] voitures et [beaucoup plus de|çok daha fazla] [vélos|bisiklet].",tr:"Daha az araba ve çok daha fazla bisiklet var."},
  {fr:"[Tout le monde|Herkes] [n'est pas|değil] content, [pourtant|yine de].",tr:"Yine de herkes memnun değil.",br:1},
  {fr:"« C'est [plus joli|daha güzel], [d'accord|tamam], mais [mon loyer|kiram] [a doublé|iki katına çıktı] », dit Hugo, qui habite ici [depuis|-den beri] 2009.",tr:"2009'dan beri burada oturan Hugo “Daha güzel, tamam, ama kiram iki katına çıktı” diyor."},
  {fr:"Sa voisine Inès [n'est pas de cet avis|aynı fikirde değil] : « Je [dors mieux|daha iyi uyuyorum], il y a moins de bruit la nuit. »",tr:"Komşusu Inès aynı fikirde değil: “Daha iyi uyuyorum, geceleri daha az gürültü var.”"},
- {fr:"Et le café ? [Les prix|Fiyatlar] sont [aussi élevés que|kadar yüksek] dans le centre, mais le gâteau au citron est [meilleur|daha iyi].",tr:"Ya kafe? Fiyatlar merkezdeki kadar yüksek ama limonlu kek daha iyi.",br:1},
+ {fr:"Et le café ? [Les prix|Fiyatlar] sont [aussi élevés que|kadar yüksek] dans le centre, mais [le gâteau au citron|limonlu kek] est [meilleur|daha iyi].",tr:"Ya kafe? Fiyatlar merkezdeki kadar yüksek ama limonlu kek daha iyi.",br:1},
  {fr:"Dans [l'ancien coffre|eski kasa] de la banque, on [garde|saklıyor] maintenant [le chocolat|çikolata]. [La serrure|Kilit], [elle|o ise], [marche encore|hâlâ çalışıyor].",tr:"Bankanın eski kasasında şimdi çikolata saklanıyor. Kilit ise hâlâ çalışıyor."}
  ],
  q:[

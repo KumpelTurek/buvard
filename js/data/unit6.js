@@ -144,15 +144,15 @@ const GRAMMAR6=[
 const TEXTS6=[
 {id:"frigo",title:"Le frigo de la rue Pasteur",sub:"Haber · israf, ne … que, miktarlar",
  s:[
- {fr:"Rue Pasteur, [entre|arasında] la poste et le coiffeur, il y a un frigo [sur le trottoir|kaldırımda].",tr:"Pasteur Sokağı'nda, postaneyle kuaförün arasında, kaldırımda bir buzdolabı var."},
+ {fr:"Rue Pasteur, [entre|arasında] la poste et [le coiffeur|kuaför], il y a un frigo [sur le trottoir|kaldırımda].",tr:"Pasteur Sokağı'nda, postaneyle kuaförün arasında, kaldırımda bir buzdolabı var."},
  {fr:"Il [n'appartient à personne|kimseye ait değil], ou [plutôt|daha doğrusu], il appartient [à tout le monde|herkese].",tr:"Kimseye ait değil ya da daha doğrusu herkese ait."},
  {fr:"La règle [tient|sığıyor] en une phrase, [collée|yapıştırılmış] sur la porte : « [Prenez ce qu'il vous faut|İhtiyacınız olanı alın], laissez ce que vous pouvez. »",tr:"Kural, kapıya yapıştırılmış tek cümleye sığıyor: “İhtiyacınız olanı alın, bırakabildiğinizi bırakın.”"},
- {fr:"[Chaque matin|Her sabah], Samir, le boulanger, y met le pain [de la veille|bir gün öncesinin].",tr:"Her sabah fırıncı Samir oraya bir gün öncesinin ekmeğini koyuyor.",br:1},
- {fr:"« [Avant|Eskiden], [je jetais|atıyordum] dix kilos de pain [par semaine|haftada]. Maintenant, [je ne jette que|sadece … atıyorum] [les miettes|kırıntılar]. »",tr:"“Eskiden haftada on kilo ekmek atıyordum. Şimdi sadece kırıntıları atıyorum.”"},
- {fr:"[On y trouve|Orada bulunur] des yaourts, des carottes [tordues|eğri büğrü], une moitié de tarte, et parfois [des surprises|sürprizler].",tr:"Orada yoğurt, eğri büğrü havuç, yarım turta ve bazen de sürprizler bulunuyor."},
- {fr:"La semaine dernière, [quelqu'un|biri] a laissé douze pots de confiture de figues, [sans un mot|tek kelime etmeden].",tr:"Geçen hafta biri tek kelime etmeden on iki kavanoz incir reçeli bırakmış.",br:1},
+ {fr:"[Chaque matin|Her sabah], Samir, [le boulanger|fırıncı], y met le pain [de la veille|bir gün öncesinin].",tr:"Her sabah fırıncı Samir oraya bir gün öncesinin ekmeğini koyuyor.",br:1},
+ {fr:"« [Avant|Eskiden], [je jetais|atıyordum] [dix kilos|on kilo] de pain [par semaine|haftada]. Maintenant, [je ne jette que|sadece … atıyorum] [les miettes|kırıntılar]. »",tr:"“Eskiden haftada on kilo ekmek atıyordum. Şimdi sadece kırıntıları atıyorum.”"},
+ {fr:"[On y trouve|Orada bulunur] [des yaourts|yoğurt], des [carottes|havuç] [tordues|eğri büğrü], une moitié de [tarte|turta], et parfois [des surprises|sürprizler].",tr:"Orada yoğurt, eğri büğrü havuç, yarım turta ve bazen de sürprizler bulunuyor."},
+ {fr:"La semaine dernière, [quelqu'un|biri] a laissé [douze pots|on iki kavanoz] de [confiture de figues|incir reçeli], [sans un mot|tek kelime etmeden].",tr:"Geçen hafta biri tek kelime etmeden on iki kavanoz incir reçeli bırakmış.",br:1},
  {fr:"Il n'y a que trois [interdits|yasak] : pas de viande, pas de poisson, pas d'alcool.",tr:"Sadece üç yasak var: et yok, balık yok, alkol yok."},
- {fr:"Jeanne, 78 ans, [nettoie|temizliyor] le frigo tous les lundis. « On me demande [qui en profite|bundan kim yararlanıyor]. [Je réponds|Cevap veriyorum] : [ceux qui ont faim|acıkanlar]. [Ça suffit|Bu yeter]. »",tr:"78 yaşındaki Jeanne her pazartesi buzdolabını temizliyor. “Bana bundan kimin yararlandığını soruyorlar. Acıkanlar, diyorum. Bu yeter.”",br:1}
+ {fr:"Jeanne, 78 ans, [nettoie|temizliyor] le frigo [tous les lundis|her pazartesi]. « On me demande [qui en profite|bundan kim yararlanıyor]. [Je réponds|Cevap veriyorum] : [ceux qui ont faim|acıkanlar]. [Ça suffit|Bu yeter]. »",tr:"78 yaşındaki Jeanne her pazartesi buzdolabını temizliyor. “Bana bundan kimin yararlandığını soruyorlar. Acıkanlar, diyorum. Bu yeter.”",br:1}
  ],
  q:[
  {t:"m",q:"À qui est le frigo ?",o:["À tous les habitants","À Samir","Au coiffeur"],a:0,e:"« il appartient à tout le monde »."},
@@ -164,16 +164,16 @@ const TEXTS6=[
  ]},
 {id:"mamie",title:"La recette impossible",sub:"Diyalog · tarif, miktar, -ment",chat:1,
  s:[
- {sp:"Emre",fr:"Mamie, [je voudrais|istiyorum] faire [ta soupe|çorban] ce soir. [Tu mets combien de|Ne kadar … koyuyorsun] lentilles ?",tr:"Büyükanne, bu akşam senin çorbanı yapmak istiyorum. Ne kadar mercimek koyuyorsun?"},
+ {sp:"Emre",fr:"Mamie, [je voudrais|istiyorum] faire [ta soupe|çorban] ce soir. [Tu mets combien de|Ne kadar … koyuyorsun] [lentilles|mercimek] ?",tr:"Büyükanne, bu akşam senin çorbanı yapmak istiyorum. Ne kadar mercimek koyuyorsun?"},
  {sp:"Mamie",fr:"[Une bonne quantité|Epeyce].",tr:"Epeyce."},
- {sp:"Emre",fr:"Deux cents grammes ? Trois cents ?",tr:"İki yüz gram mı? Üç yüz mü?"},
+ {sp:"Emre",fr:"[Deux cents grammes|iki yüz gram] ? Trois cents ?",tr:"İki yüz gram mı? Üç yüz mü?"},
  {sp:"Mamie",fr:"[Je ne pèse pas|Tartmam] les lentilles, Emre, [je les regarde|onlara bakarım]. Quand il y en a [assez|yeterince], [j'arrête|dururum].",tr:"Mercimeği tartmam Emre, bakarım. Yeterince olunca dururum."},
  {sp:"Emre",fr:"D'accord… Et [ensuite|sonra] ?",tr:"Tamam… Peki sonra?"},
  {sp:"Mamie",fr:"Tu [épluches|soyarsın] un oignon et tu le coupes [finement|ince ince]. Tu le fais [dorer|kavurmak (altın renk)] [lentement|yavaşça], [sans le quitter des yeux|gözünü ayırmadan].",tr:"Bir soğan soyar, ince ince doğrarsın. Gözünü ayırmadan yavaşça kavurursun."},
  {sp:"Emre",fr:"[Pendant combien de temps|Ne kadar süre] ?",tr:"Ne kadar süre?"},
  {sp:"Mamie",fr:"[Le temps d'|… sürecek kadar] une chanson. [Une longue|Uzun bir tane].",tr:"Bir şarkı süresince. Uzun bir şarkı."},
  {sp:"Emre",fr:"Mamie…",tr:"Büyükanne…"},
- {sp:"Mamie",fr:"Tu ajoutes les lentilles, l'eau, un peu de cumin, et [tu laisses cuire|pişmeye bırakırsın]. Quand la voisine [demande|sorar] [ce que c'est|ne olduğunu], c'est [prêt|hazır].",tr:"Mercimeği, suyu, biraz kimyonu ekler, pişmeye bırakırsın. Komşu ne olduğunu sorunca hazırdır."},
+ {sp:"Mamie",fr:"Tu ajoutes les lentilles, l'eau, un peu de [cumin|kimyon], et [tu laisses cuire|pişmeye bırakırsın]. Quand la voisine [demande|sorar] [ce que c'est|ne olduğunu], c'est [prêt|hazır].",tr:"Mercimeği, suyu, biraz kimyonu ekler, pişmeye bırakırsın. Komşu ne olduğunu sorunca hazırdır."},
  {sp:"Emre",fr:"[Je n'ai pas de voisine|Komşum yok], [j'habite|oturuyorum] au dernier étage, seul.",tr:"Komşum yok, en üst katta tek başıma oturuyorum."},
  {sp:"Mamie",fr:"Alors [viens|gel] chez moi, c'est [plus simple|daha basit]. Elle est déjà sur le feu.",tr:"O zaman bana gel, daha kolay. Zaten ocakta."}
  ],
@@ -187,15 +187,15 @@ const TEXTS6=[
  ]},
 {id:"critique",title:"Trois avis sur Chez Margot",sub:"Yorumlar · superlatif, restoran",
  s:[
- {fr:"★★★★★ Les [meilleurs|en iyi] raviolis du quartier ! [La pâte|Hamur] est fine, [la farce|iç harç] est [fondante|ağızda dağılan], et le patron [chante|şarkı söylüyor] en cuisine.",tr:"★★★★★ Mahallenin en iyi mantısı! Hamuru ince, içi ağızda dağılıyor ve patron mutfakta şarkı söylüyor."},
+ {fr:"★★★★★ Les [meilleurs|en iyi] [raviolis|mantı] du quartier ! [La pâte|Hamur] est [fine|ince], [la farce|iç harç] est [fondante|ağızda dağılan], et le patron [chante|şarkı söylüyor] en cuisine.",tr:"★★★★★ Mahallenin en iyi mantısı! Hamuru ince, içi ağızda dağılıyor ve patron mutfakta şarkı söylüyor."},
  {fr:"[Réservez|Rezervasyon yapın], il n'y a que huit tables. — Nora",tr:"Rezervasyon yapın, sadece sekiz masa var. — Nora"},
- {fr:"★☆☆☆☆ [Très déçu|Çok hayal kırıklığına uğradım]. J'ai attendu quarante minutes [une carafe d'eau|bir sürahi su].",tr:"★☆☆☆☆ Çok hayal kırıklığına uğradım. Bir sürahi su için kırk dakika bekledim.",br:1},
- {fr:"Le serveur a oublié mon dessert, et [le bruit|gürültü] est [insupportable|dayanılmaz] : quelqu'un [hurlait|avaz avaz bağırıyordu] dans la cuisine !",tr:"Garson tatlımı unuttu, gürültü de dayanılmaz: mutfakta biri avaz avaz bağırıyordu!"},
+ {fr:"★☆☆☆☆ [Très déçu|Çok hayal kırıklığına uğradım]. [J'ai attendu|bekledim] [quarante|kırk] minutes [une carafe d'eau|bir sürahi su].",tr:"★☆☆☆☆ Çok hayal kırıklığına uğradım. Bir sürahi su için kırk dakika bekledim.",br:1},
+ {fr:"[Le serveur|garson] a oublié mon dessert, et [le bruit|gürültü] est [insupportable|dayanılmaz] : quelqu'un [hurlait|avaz avaz bağırıyordu] dans la cuisine !",tr:"Garson tatlımı unuttu, gürültü de dayanılmaz: mutfakta biri avaz avaz bağırıyordu!"},
  {fr:"[Le pire|En kötü] repas de mes vacances. [Seul point positif|Tek olumlu nokta] : l'addition [n'était pas élevée|yüksek değildi]. — Gérard",tr:"Tatilimin en kötü yemeği. Tek olumlu nokta: hesap yüksek değildi. — Gérard"},
  {fr:"★★★★☆ [On mange bien|Yemekler iyi], et [vraiment|gerçekten] pour pas cher.",tr:"★★★★☆ Yemekler iyi ve gerçekten ucuz.",br:1},
- {fr:"Le service est lent, [c'est vrai|doğru], mais Margot fait tout [elle-même|kendisi], avec son mari.",tr:"Servis yavaş, doğru, ama Margot her şeyi kocasıyla birlikte kendisi yapıyor."},
+ {fr:"Le service est [lent|yavaş], [c'est vrai|doğru], mais Margot fait tout [elle-même|kendisi], avec son mari.",tr:"Servis yavaş, doğru, ama Margot her şeyi kocasıyla birlikte kendisi yapıyor."},
  {fr:"[N'y allez pas|Oraya gitmeyin] si vous êtes [pressé|acelesi olan]. Allez-y si vous avez [une soirée entière|bütün bir akşam] et quelqu'un [à qui parler|konuşacak].",tr:"Aceleniz varsa gitmeyin. Bütün bir akşamınız ve konuşacak biri varsa gidin."},
- {fr:"[Une étoile en moins|Bir yıldız eksik] pour les chansons du mari : il ne connaît que deux [airs|ezgi]. — Yanis",tr:"Kocasının şarkıları için bir yıldız eksik: sadece iki ezgi biliyor. — Yanis"}
+ {fr:"[Une étoile en moins|Bir yıldız eksik] pour [les chansons|şarkılar] du mari : il ne connaît que deux [airs|ezgi]. — Yanis",tr:"Kocasının şarkıları için bir yıldız eksik: sadece iki ezgi biliyor. — Yanis"}
  ],
  q:[
  {t:"m",q:"Sur quel point Gérard et Yanis sont-ils d'accord ?",o:["Ce n'est pas cher","Le service est rapide","Le dessert est excellent"],a:0,e:"Gérard: « l'addition n'était pas élevée », Yanis: « pour pas cher »."},

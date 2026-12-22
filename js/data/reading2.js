@@ -8,10 +8,10 @@ DOCS.push(
  {fr:"Plat + [dessert|tatlı] : 15 €",tr:"Ana yemek + tatlı: 15 €"},
  {fr:"Entrée + plat + dessert : 18 €",tr:"Başlangıç + ana yemek + tatlı: 18 €"},
  {c:"k",fr:"[Au choix|Seçenekler]",tr:"Seçenekler"},
- {fr:"Soupe de courgettes ou œuf [mayonnaise|mayonezli].",tr:"Kabak çorbası ya da mayonezli yumurta."},
+ {fr:"[Soupe de courgettes|kabak çorbası] ou œuf [mayonnaise|mayonezli].",tr:"Kabak çorbası ya da mayonezli yumurta."},
  {fr:"Poisson du jour ou lentilles aux légumes [(plat végétarien)|(vejetaryen)].",tr:"Günün balığı ya da sebzeli mercimek (vejetaryen)."},
- {fr:"Tarte aux pêches ou fromage ([supplément|ek ücret] 2 €).",tr:"Şeftalili turta ya da peynir (2 € ek ücret)."},
- {c:"s",fr:"Le menu n'est servi que [jusqu'à|-e kadar] 14 h. [Pain et carafe d'eau|Ekmek ve sürahi su] [compris|dahil].",tr:"Menü yalnızca saat 14'e kadar servis edilir. Ekmek ve sürahi su dahildir."}
+ {fr:"[Tarte aux pêches|şeftalili turta] ou [fromage|peynir] ([supplément|ek ücret] 2 €).",tr:"Şeftalili turta ya da peynir (2 € ek ücret)."},
+ {c:"s",fr:"Le menu n'est [servi|servis edilir] que [jusqu'à|-e kadar] 14 h. [Pain et carafe d'eau|Ekmek ve sürahi su] [compris|dahil].",tr:"Menü yalnızca saat 14'e kadar servis edilir. Ekmek ve sürahi su dahildir."}
  ],
  q:[
  DQ("Vous prenez une entrée, un plat et le fromage. Combien payez-vous ?","20 €|18 €|16 €|14 €","18 € + peynir için 2 € ek ücret."),
@@ -21,12 +21,12 @@ DOCS.push(
  ]},
 {id:"piscine",kind:"annonce",title:"Règlement de la piscine",sub:"Yönetmelik · zorunlu, yasak, izinli",
  s:[
- {c:"h",fr:"Piscine municipale : le règlement",tr:"Belediye havuzu: kurallar"},
+ {c:"h",fr:"Piscine [municipale|belediyeye ait] : [le règlement|kurallar]",tr:"Belediye havuzu: kurallar"},
  {fr:"[La douche|Duş] est [obligatoire|zorunlu] avant d'entrer dans l'eau.",tr:"Suya girmeden önce duş zorunludur."},
  {fr:"[Le bonnet|Bone] est obligatoire pour [tous|herkes]. [Les lunettes|Gözlük] sont [conseillées|tavsiye edilir].",tr:"Bone herkes için zorunludur. Gözlük tavsiye edilir."},
  {fr:"Il est interdit de courir, de [plonger|dalmak, atlamak] dans le petit [bassin|havuz] et de manger au bord de l'eau.",tr:"Koşmak, küçük havuza atlamak ve su kenarında yemek yemek yasaktır."},
  {fr:"Les enfants [de moins de huit ans|sekiz yaşından küçük] doivent être [accompagnés|refakat edilmiş] d'un adulte [en maillot|mayolu].",tr:"Sekiz yaşından küçük çocukların yanında mayolu bir yetişkin olmalıdır."},
- {fr:"Vous avez le droit d'[apporter|getirmek] une bouteille d'eau [en plastique|plastik], mais pas de verre.",tr:"Plastik su şişesi getirebilirsiniz ama cam yasak."},
+ {fr:"Vous avez le droit d'[apporter|getirmek] [une bouteille d'eau|su şişesi] [en plastique|plastik], mais pas de verre.",tr:"Plastik su şişesi getirebilirsiniz ama cam yasak."},
  {c:"s",fr:"[La caisse|Gişe] ferme une heure avant la piscine. Le dimanche, la piscine ferme à 18 h.",tr:"Gişe, havuzdan bir saat önce kapanır. Pazar günleri havuz 18.00'de kapanır."}
  ],
  q:[
@@ -37,14 +37,14 @@ DOCS.push(
  ]},
 {id:"notice",kind:"meteo",title:"Notice d'un sirop",sub:"Prospektüs · doz, uyarı (uydurma ilaç)",
  s:[
- {c:"h",fr:"Toussil, sirop pour la toux",tr:"Toussil, öksürük şurubu"},
+ {c:"h",fr:"Toussil, sirop pour [la toux|öksürük]",tr:"Toussil, öksürük şurubu"},
  {c:"s",fr:"[Médicament imaginaire|Hayalî ilaç], pour lire seulement.",tr:"Hayalî ilaç, sadece okuma için."},
  {c:"k",fr:"[Comment le prendre ?|Nasıl kullanılır?]",tr:"Nasıl kullanılır?"},
- {fr:"Adultes : une [cuillère à soupe|yemek kaşığı], trois fois [par jour|günde], après les repas.",tr:"Yetişkinler: yemeklerden sonra günde üç kez bir yemek kaşığı."},
- {fr:"[Agitez|Çalkalayın] la bouteille avant chaque [utilisation|kullanım].",tr:"Her kullanımdan önce şişeyi çalkalayın."},
+ {fr:"[Adultes|yetişkinler] : une [cuillère à soupe|yemek kaşığı], trois fois [par jour|günde], après les repas.",tr:"Yetişkinler: yemeklerden sonra günde üç kez bir yemek kaşığı."},
+ {fr:"[Agitez|Çalkalayın] [la bouteille|şişe] avant chaque [utilisation|kullanım].",tr:"Her kullanımdan önce şişeyi çalkalayın."},
  {c:"k",fr:"[Attention|Dikkat]",tr:"Dikkat"},
  {fr:"Ce sirop [peut donner sommeil|uyku yapabilir] : ne [conduisez|araba kullanın] pas après l'avoir pris.",tr:"Bu şurup uyku yapabilir: aldıktan sonra araba kullanmayın."},
- {fr:"Ne donnez pas ce sirop à un enfant [sans l'avis d'|görüşü olmadan] un médecin.",tr:"Bu şurubu doktora danışmadan çocuklara vermeyin."},
+ {fr:"[Ne donnez pas|vermeyin] ce sirop à un enfant [sans l'avis d'|görüşü olmadan] un médecin.",tr:"Bu şurubu doktora danışmadan çocuklara vermeyin."},
  {fr:"Si la toux [dure|sürerse] plus de cinq jours, il faut que vous [consultiez|danışasınız] un médecin.",tr:"Öksürük beş günden fazla sürerse doktora görünmeniz gerekir."},
  {c:"s",fr:"[À conserver|Saklanmalı] au frais, [une fois ouvert|açıldıktan sonra].",tr:"Açıldıktan sonra serin yerde saklanmalıdır."}
  ],
@@ -59,10 +59,10 @@ DOCS.push(
  {c:"b",fr:"[Objet|Konu] : ma [commande|sipariş] n° 4471",tr:"Konu: 4471 numaralı siparişim"},
  {fr:"Bonjour,",tr:"Merhaba,"},
  {fr:"Le 3 mai, [j'ai commandé|sipariş ettim] sur votre site une lampe verte et deux chaises.",tr:"3 Mayıs'ta sitenizden yeşil bir lamba ve iki sandalye sipariş ettim."},
- {fr:"Hier, [j'ai enfin reçu|nihayet aldım] un colis, mais il n'y avait que les chaises.",tr:"Dün nihayet bir koli aldım ama içinde sadece sandalyeler vardı."},
+ {fr:"Hier, [j'ai enfin reçu|nihayet aldım] [un colis|bir koli], mais il n'y avait que les chaises.",tr:"Dün nihayet bir koli aldım ama içinde sadece sandalyeler vardı."},
  {fr:"[De plus|Üstelik], une des deux est [abîmée|hasarlı] : [vous trouverez|bulacaksınız] une photo [en pièce jointe|ekte].",tr:"Üstelik ikisinden biri hasarlı: ekte bir fotoğraf bulacaksınız."},
  {fr:"Je voudrais que vous m'[envoyiez|göndermenizi] la lampe et que vous [remplaciez|değiştirmenizi] la chaise.",tr:"Lambayı göndermenizi ve sandalyeyi değiştirmenizi rica ediyorum."},
- {fr:"Si ce n'est pas possible [avant la fin du mois|ay sonundan önce], je demanderai [un remboursement|para iadesi].",tr:"Ay sonundan önce mümkün olmazsa para iadesi isteyeceğim."},
+ {fr:"Si ce n'est pas possible [avant la fin du mois|ay sonundan önce], [je demanderai|isteyeceğim] [un remboursement|para iadesi].",tr:"Ay sonundan önce mümkün olmazsa para iadesi isteyeceğim."},
  {fr:"[Cordialement|Saygılarımla], Sibel Aydın",tr:"Saygılarımla, Sibel Aydın"}
  ],
  q:[
@@ -82,11 +82,11 @@ CASES.push(
  {fr:"[La lumière de l'escalier|Merdiven ışığı] est en panne [depuis jeudi|perşembeden beri].",tr:"Merdiven ışığı perşembeden beri bozuk."}],
  sus:[
  {n:"M. Colin",s:[
-  {fr:"Je suis rentré à 21 h 45, [à pied|yürüyerek], par l'escalier.",tr:"21.45'te merdivenden yürüyerek döndüm."},
+  {fr:"[Je suis rentré|döndüm] à 21 h 45, [à pied|yürüyerek], par l'escalier.",tr:"21.45'te merdivenden yürüyerek döndüm."},
   {fr:"Je n'ai rien vu : [il faisait noir|karanlıktı].",tr:"Hiçbir şey görmedim: karanlıktı."}]},
  {n:"Élodie",liar:1,key:1,s:[
-  {fr:"J'habite [au cinquième|beşinci katta]. Vendredi soir, je suis allée [chercher du pain|ekmek almaya].",tr:"Beşinci katta oturuyorum. Cuma akşamı ekmek almaya gittim."},
-  {fr:"À 22 h, je suis remontée [directement|doğrudan] chez moi par l'ascenseur.",tr:"22.00'de asansörle doğrudan evime çıktım."},
+  {fr:"[J'habite|oturuyorum] [au cinquième|beşinci katta]. Vendredi soir, je suis allée [chercher du pain|ekmek almaya].",tr:"Beşinci katta oturuyorum. Cuma akşamı ekmek almaya gittim."},
+  {fr:"À 22 h, [je suis remontée|yukarı çıktım] [directement|doğrudan] chez moi par l'ascenseur.",tr:"22.00'de asansörle doğrudan evime çıktım."},
   {fr:"Je [ne me suis pas arrêtée|durmadım] au troisième.",tr:"Üçüncü katta durmadım."}]},
  {n:"Bastien",s:[
   {fr:"[J'ai pris|Bindim] l'ascenseur [avant le dîner|akşam yemeğinden önce], à 19 h.",tr:"Akşam yemeğinden önce, 19.00'da asansöre bindim."},
@@ -94,14 +94,14 @@ CASES.push(
  why:"Asansör <em>ne marche que de 8 h à 20 h</em>: yalnızca saat 20'ye kadar çalışıyor. Élodie ise 22.00'de asansöre bindiğini söylüyor. Bastien de asansörden söz ediyor ama 19.00'da, yani mümkün."},
 {id:"chocolat",title:"Le chocolat en haut de l'armoire",sub:"depuis ve en üstünlük",
  intro:[
- {fr:"Lundi, papa a caché [une boîte de chocolats|bir kutu çikolata] [en haut de|-in üstüne] la grande armoire de la cuisine.",tr:"Pazartesi baba, mutfaktaki büyük dolabın üstüne bir kutu çikolata sakladı."},
+ {fr:"Lundi, papa [a caché|sakladı] [une boîte de chocolats|bir kutu çikolata] [en haut de|-in üstüne] la grande armoire de la cuisine.",tr:"Pazartesi baba, mutfaktaki büyük dolabın üstüne bir kutu çikolata sakladı."},
  {fr:"Mercredi matin, [la boîte était vide|kutu boştu].",tr:"Çarşamba sabahı kutu boştu."}],
  facts:[
  {fr:"Paul est [le plus grand|en uzun] de la famille. Il est [le seul|tek kişi] qui peut toucher la boîte [sans monter sur|üstüne çıkmadan] quelque chose.",tr:"Paul ailenin en uzunu. Bir şeyin üstüne çıkmadan kutuya uzanabilen tek kişi o."},
  {fr:"La seule chaise de la cuisine est [cassée|kırık] depuis dimanche : [personne ne peut|kimse … -emez] l'utiliser.",tr:"Mutfaktaki tek sandalye pazardan beri kırık: kimse kullanamıyor."}],
  sus:[
  {n:"Paul",s:[
-  {fr:"C'est vrai, je suis le plus grand. Mais mardi, je suis rentré [après minuit|gece yarısından sonra] et je [me suis couché|yattım] [tout de suite|hemen].",tr:"Doğru, en uzun benim. Ama salı günü gece yarısından sonra döndüm ve hemen yattım."},
+  {fr:"C'est vrai, je suis le plus grand. Mais mardi, [je suis rentré|döndüm] [après minuit|gece yarısından sonra] et je [me suis couché|yattım] [tout de suite|hemen].",tr:"Doğru, en uzun benim. Ama salı günü gece yarısından sonra döndüm ve hemen yattım."},
   {fr:"Je préfère [les gâteaux salés|tuzlu kurabiyeler].",tr:"Ben tuzlu kurabiyeleri tercih ederim."}]},
  {n:"Rose",liar:1,key:0,s:[
   {fr:"Mardi soir, j'ai lu dans la cuisine, [assise|oturarak] sur la chaise, [jusqu'à|-e kadar] 23 h.",tr:"Salı akşamı mutfakta sandalyede oturup 23.00'e kadar kitap okudum."},
@@ -113,20 +113,20 @@ CASES.push(
 {id:"malade",title:"Qui n'est pas malade ?",sub:"Günleri say: hier, avant-hier",
  intro:[
  {fr:"[Aujourd'hui|Bugün], c'est jeudi, et trois employés [sont absents|yok] : ils disent tous qu'ils sont malades.",tr:"Bugün perşembe ve üç çalışan yok: hepsi hasta olduğunu söylüyor."},
- {fr:"La directrice [est sûre|emin] que [l'un d'eux|içlerinden biri] est [à la plage|plajda].",tr:"Müdür, içlerinden birinin plajda olduğundan emin."}],
+ {fr:"[La directrice|müdür (kadın)] [est sûre|emin] que [l'un d'eux|içlerinden biri] est [à la plage|plajda].",tr:"Müdür, içlerinden birinin plajda olduğundan emin."}],
  facts:[
  {fr:"Il n'y a qu'un médecin [dans le village|köyde] : le docteur Blanc.",tr:"Köyde tek bir doktor var: Doktor Blanc."},
  {fr:"Son cabinet est fermé [le mercredi|çarşambaları], et le docteur ne fait [jamais|asla] de [visites à domicile|ev ziyareti].",tr:"Muayenehanesi çarşambaları kapalı ve doktor asla ev ziyareti yapmıyor."}],
  sus:[
  {n:"Mme Girard",s:[
-  {fr:"[J'ai de la fièvre|Ateşim var] depuis mardi. Avant-hier, le docteur Blanc m'a donné des comprimés.",tr:"Salıdan beri ateşim var. Önceki gün Doktor Blanc bana tablet verdi."},
-  {fr:"Il faut que je dorme.",tr:"Uyumam gerek."}]},
+  {fr:"[J'ai de la fièvre|Ateşim var] depuis mardi. Avant-hier, le docteur Blanc m'a donné [des comprimés|tablet].",tr:"Salıdan beri ateşim var. Önceki gün Doktor Blanc bana tablet verdi."},
+  {fr:"Il faut [que je dorme|uyumam].",tr:"Uyumam gerek."}]},
  {n:"Yann",liar:1,key:1,s:[
   {fr:"J'ai très mal à la gorge et [je n'ai presque plus de voix|neredeyse hiç sesim kalmadı].",tr:"Boğazım çok ağrıyor ve neredeyse hiç sesim kalmadı."},
   {fr:"Hier, le docteur Blanc m'a dit : « Il faut que vous [restiez|kalmanız] au lit. »",tr:"Dün Doktor Blanc bana “Yatakta kalmanız gerekiyor” dedi."}]},
  {n:"Sofia",s:[
   {fr:"[Je me suis blessée|Yaralandım] au pied hier soir, dans l'escalier.",tr:"Dün akşam merdivende ayağımı incittim."},
-  {fr:"J'irai chez le docteur [cet après-midi|bugün öğleden sonra].",tr:"Bugün öğleden sonra doktora gideceğim."}]}],
+  {fr:"[J'irai|gideceğim] chez le docteur [cet après-midi|bugün öğleden sonra].",tr:"Bugün öğleden sonra doktora gideceğim."}]}],
  why:"Bugün perşembe, yani <em>hier</em> çarşambaydı. Muayenehane çarşambaları kapalı ve doktor eve gitmiyor: Yann dün doktorla görüşmüş olamaz. Mme Girard <em>avant-hier</em> diyor, yani salı: o gün açık."}
 );
 CASES.forEach(c=>{if(c.s)return;c.s=[];[c.intro,c.facts].concat(c.sus.map(x=>x.s)).forEach(a=>a.forEach(x=>{x.i=c.s.length;c.s.push(x);}));});

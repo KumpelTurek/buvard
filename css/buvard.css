@@ -196,7 +196,7 @@ td.fr,td em{font-family:var(--read)}
 .acc{display:flex;flex-wrap:wrap;gap:6px}
 .acc button{min-width:34px;padding:5px 0;border:1px solid var(--rule);border-radius:4px;background:var(--card);font-family:var(--read);font-size:1rem}
 .was{font-family:var(--ui);font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
-.was.ok{background:var(--ok-soft);color:var(--ok)} .was.no{background:var(--margin-soft);color:var(--margin)}
+.was.ok{background:var(--ok-soft);color:var(--ok)} .was.no{background:var(--margin-soft);color:var(--pen)}
 .wl.wdel li{grid-template-columns:10px 1fr 1fr auto}
 .del{background:none;border:none;color:var(--margin);font-size:.8rem;font-weight:600;padding:0}
 .fld{width:100%;font:inherit;font-size:.9rem;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink)}
@@ -238,7 +238,7 @@ textarea.fld{font-family:ui-monospace,monospace;font-size:.72rem;resize:vertical
 .sus .was.ok{color:var(--gram)}
 .sus .was.no{color:var(--margin)}
 mark{background:var(--margin-soft);color:inherit;border-radius:3px;padding:1px 2px}
-.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.no{background:var(--margin-soft);color:var(--margin)}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.no{background:var(--margin-soft);color:var(--pen)}
 .fb span{color:var(--ink);display:block;margin-top:2px}
 
 /* reading: Seyès ruling + red margin */
@@ -378,7 +378,7 @@ button.unit::after{content:"";position:absolute;right:14px;top:50%;width:6px;hei
 /* ipuçları gizli */
 .nohint .g:not(.on){border-bottom-color:transparent}
 .page>.say.hb{margin-left:8px}
-details.card h3{margin-top:10px}
+h2.sh{font-size:1rem;margin-top:10px}
 .doc .hb{margin:0 0 4px;align-self:flex-start}
 /* gramer: telefonda sekme, bilgisayarda yan yana */
 @media (max-width:959px){.gr[data-gt="konu"] .gex,.gr:not([data-gt="konu"]) .gles{display:none}}
@@ -399,3 +399,8 @@ details.card h3{margin-top:10px}
   .wrap.two.gr>.btn{grid-column:2;grid-row:3}
 }
 .gles>*{flex-shrink:0}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important;padding:0!important}
+.ctx{white-space:pre-line}
+#sheet.asking #sh-full,#sheet.asking #sh-add{visibility:hidden}
+#sh-guess .opts{gap:6px;margin-top:4px}

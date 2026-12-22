@@ -8,7 +8,8 @@ Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.
 - Kısa, Türkçe anlatımlı gramer dersleri ve alıştırmalar
 - Okuma: dokununca çevirisi çıkan 18 metin, 10 gündelik belge, 7 küçük dedektif vakası
 - Metni dinlerken okunan cümle işaretlenir
-- 60 soruluk vize ve final provası, konu karnesi, cümle tamamlama
+- 60 soruluk vize ve final provası, 30 dakikalık okuma provası, konu karnesi, cümle tamamlama
+- İsteğe bağlı "önce tahmin et": kelimenin anlamını göstermeden sorar
 - Telefona kurulur, internetsiz de çalışır; bilgisayarda metin ve sorular yan yana
 - Hesap, reklam ve izleme yok; ilerleme yalnızca senin tarayıcında durur
 
