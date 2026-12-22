@@ -101,6 +101,7 @@ const GRAMMAR2=[
  <ul><li>Tek düzensiz kök <em>être → ét-</em>. Gerisi kurala uyar: <em>faire → nous faisons → je faisais</em>, <em>prendre → nous prenons → je prenais</em>.</li>
  <li><em>-ger</em> fiilleri: <em>je mang<b>e</b>ais</em> ama <em>nous mangions</em>.</li>
  <li><em>-cer</em> fiilleri: <em>je commen<b>ç</b>ais</em> ama <em>nous commencions</em>.</li>
+ <li>Hava çoğunlukla arka plandır, ama her zaman değil. <em>Il <b>neigeait</b> quand le train est parti</em> (sürüyordu), <em>Il <b>a neigé</b> toute la nuit</em> (belli bir sürede olup bitti).</li>
  <li>Sık gelen işaretler: <em>autrefois, quand j'étais petit, chaque été, tous les jours, d'habitude, souvent</em>.</li></ul>
  <p class="tip"><b>Okuma ipucu:</b> <em>-ais, -ait, -aient</em> görürsen sahnenin dekoru anlatılıyor: nasıl bir yerdi, ne yapılırdı. Passé composé ise tek tek olayları verir. İkisinin birlikte kullanımı bir sonraki derste.</p>`,
  ex:[
@@ -109,7 +110,7 @@ const GRAMMAR2=[
  {t:"w",q:"Autrefois, nous (habiter) ___ à la campagne.",a:["habitions"],e:"nous habit-ons → habit + ions."},
  {t:"m",q:"Hier, j'___ très fatigué.",o:["étais","étés","été"],a:0,e:"être → ét-: j'étais. Durum tasviri."},
  {t:"m",q:"Elle ___ beaucoup quand elle était étudiante.",o:["voyageait","voyagait","voyagé"],a:0,e:"-ger fiillerinde a'dan önce e kalır: voyageait."},
- {t:"w",q:"Il (faire) ___ très froid ce jour-là.",a:["faisait"],e:"nous fais-ons → il faisait. Hava tasviri hep imparfait."},
+ {t:"w",q:"Il (faire) ___ très froid ce jour-là.",a:["faisait"],e:"nous fais-ons → il faisait. O günkü hava arka plan → imparfait. Süresi söylenseydi passé composé olurdu: Il a fait froid pendant trois jours."},
  {t:"m",q:"Mes grands-parents ___ une ferme.",o:["avaient","avait","avions"],a:0,e:"ils → -aient."},
  {t:"m",q:"Nous ___ toujours à huit heures.",o:["commencions","commençions","commencons"],a:0,e:"i'den önce ç gerekmez: commencions."},
  {t:"w",q:"Tu (prendre) ___ le bus tous les matins ?",a:["prenais"],e:"nous pren-ons → tu prenais."},
