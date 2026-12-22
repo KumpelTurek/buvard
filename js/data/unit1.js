@@ -19,7 +19,7 @@ const VOCAB1=[
 ["mourir","ölmek","Son grand-père est mort en 1990.","Dedesi 1990'da öldü.",5],
 
 ["débuter","(kariyere) başlamak","Il a débuté à la radio.","Kariyerine radyoda başladı.",4],
-["un débutant / une débutante","acemi, yeni başlayan","Je suis encore débutant.","Hâlâ aceminim.",4],
+["un débutant / une débutante","acemi, yeni başlayan","Je suis encore débutant.","Hâlâ acemiyim.",4],
 ["la carrière","kariyer","Elle a fait une belle carrière.","Güzel bir kariyer yaptı.",4],
 ["réussir","başarmak","Elle a réussi son examen.","Sınavını başardı.",4],
 ["s'associer à","(biriyle) ortak olmak","Il s'est associé à un ami.","Bir arkadaşıyla ortak oldu.",4],
