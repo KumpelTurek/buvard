@@ -97,7 +97,7 @@ const DOCS=[
  ]}
 ];
 const CASES=[
-{id:"gateau",title:"Qui a mangé le gâteau ?",sub:"Hava durumu her şeyi anlatır",
+{id:"gateau",lv:1,proof:1,title:"Qui a mangé le gâteau ?",sub:"Hava durumu her şeyi anlatır",
  intro:[
  {fr:"Dimanche, Mamie [a préparé|hazırladı] [un gâteau au chocolat|çikolatalı bir pasta] pour [l'anniversaire|doğum günü] de Léa.",tr:"Pazar günü büyükanne, Léa'nın doğum günü için çikolatalı bir pasta hazırladı."},
  {fr:"À 16 h, [surprise|sürpriz] : [l'assiette|tabak] [est vide|boş] !",tr:"16.00'da sürpriz: tabak boş!"}],
@@ -116,7 +116,7 @@ const CASES=[
   {fr:"[Je dormais|Uyuyordum] sur le canapé [depuis|-den beri] 14 h.",tr:"14.00'ten beri kanepede uyuyordum."},
   {fr:"[Je me suis réveillé|Uyandım] quand Mamie [a crié|bağırdı].",tr:"Büyükanne bağırınca uyandım."}]}],
  why:"Hugo <em>Il faisait beau</em> diyor, ama 15.00 ile 16.00 arasında durmadan yağmur yağdığı kesin. <em>faisait</em> imparfait: o saatteki havayı tasvir ediyor, yani tam yağmurun yağdığı zamanı. Yürüyüşe hiç çıkmadı."},
-{id:"vase",title:"Qui a cassé le vase ?",sub:"O anda ne yapıyordun?",
+{id:"vase",lv:2,proof:[0,1],title:"Qui a cassé le vase ?",sub:"O anda ne yapıyordun?",
  intro:[
  {fr:"Samedi soir, il y a [une fête|bir parti] chez Inès.",tr:"Cumartesi akşamı Inès'in evinde parti var."},
  {fr:"À 21 h, [un grand bruit|büyük bir gürültü] dans le salon : [le vase|vazo] de sa grand-mère [est cassé|kırılmış].",tr:"21.00'de salonda büyük bir gürültü: büyükannesinin vazosu kırılmış."}],
@@ -134,7 +134,7 @@ const CASES=[
   {fr:"[Je dormais déjà|Çoktan uyuyordum] : [je me couche|yatarım] toujours à 20 h 30.",tr:"Çoktan uyuyordum: hep 20.30'da yatarım."},
   {fr:"Je [n'ai vu personne|kimseyi görmedim].",tr:"Kimseyi görmedim."}]}],
  why:"Elektrik 21.00'de kesildi ve on dakika boyunca televizyon çalışmadı. Sarah ise tam o saatte film izlediğini söylüyor. <em>je regardais</em> imparfait: o anda süren eylem. O anda televizyon izlemek mümkün değildi."},
-{id:"velo",title:"Le vélo de Nadia",sub:"y ve en kimi aklar, kimi yakar",
+{id:"velo",lv:3,proof:1,title:"Le vélo de Nadia",sub:"y ve en kimi aklar, kimi yakar",
  intro:[
  {fr:"Samedi matin, Nadia [a laissé|bıraktı] son vélo [devant la boulangerie|fırının önünde].",tr:"Cumartesi sabahı Nadia bisikletini fırının önüne bıraktı."},
  {fr:"[Une heure plus tard|Bir saat sonra], le vélo [n'était plus là|artık orada değildi].",tr:"Bir saat sonra bisiklet artık orada değildi."}],
@@ -153,7 +153,7 @@ const CASES=[
   {fr:"[Je suis parti|Gittim] à la montagne vendredi soir.",tr:"Cuma akşamı dağa gittim."},
   {fr:"[J'en suis revenu|Oradan döndüm] dimanche.",tr:"Oradan pazar günü döndüm."}]}],
  why:"Fırın bir aydır kapalı. Paul ise cumartesi içeri girip ekmek aldığını söylüyor: <em>j'y ai acheté</em>, yani <em>dans la boulangerie</em>. Üstelik “her cumartesi gibi” diyor; bir aydır bu mümkün değil. Marc'ı aklayan da bir zamir: <em>J'en suis revenu dimanche</em>, yani cumartesi dağdaydı."},
-{id:"fenetre",title:"La fenêtre de l'école",sub:"ne … plus: eskiden öyleydi",
+{id:"fenetre",lv:3,proof:1,title:"La fenêtre de l'école",sub:"ne … plus: eskiden öyleydi",
  intro:[
  {fr:"Mercredi, à 16 h, [un ballon de foot|bir futbol topu] [a cassé|kırdı] [une fenêtre|bir pencere] de l'école.",tr:"Çarşamba 16.00'da bir futbol topu okulun bir penceresini kırdı."},
  {fr:"[Personne n'a vu|Kimse görmedi] le joueur.",tr:"Oyuncuyu kimse görmedi."}],

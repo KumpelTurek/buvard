@@ -238,7 +238,7 @@ textarea.fld{font-family:ui-monospace,monospace;font-size:.72rem;resize:vertical
 .sus .was.ok{color:var(--gram)}
 .sus .was.no{color:var(--margin)}
 mark{background:var(--margin-soft);color:inherit;border-radius:3px;padding:1px 2px}
-.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.no{background:var(--margin-soft);color:var(--pen)}
+.fb.ok{background:var(--ok-soft);color:var(--gram)} .fb.no{background:var(--margin-soft);color:var(--pen)}
 .fb span{color:var(--ink);display:block;margin-top:2px}
 
 /* reading: Seyès ruling + red margin */
@@ -404,3 +404,14 @@ h2.sh{font-size:1rem;margin-top:10px}
 .ctx{white-space:pre-line}
 #sheet.asking #sh-full,#sheet.asking #sh-add{visibility:hidden}
 #sh-guess .opts{gap:6px;margin-top:4px}
+
+/* kayıt uyarısı, soru setleri, iki aşamalı çubuk */
+.savebar{margin:0;padding:10px 16px 10px 56px;background:var(--margin-soft);color:var(--ink);border-bottom:2px solid var(--margin);font-size:.9rem;position:relative;z-index:3}
+.sets button{padding:10px 2px;font-variant-numeric:tabular-nums}.sets .dn:not(.on){color:var(--ok)}
+.bar.two{position:relative}.bar.two b,.bar.two i{position:absolute;left:0;top:0;bottom:0}.bar.two b{background:var(--accent);opacity:.3}
+.rt{display:flex;gap:20px;flex-wrap:wrap}.rt .back{min-height:36px}
+.sim{border-top:1px dashed var(--line-soft);margin-top:6px}.q .sim:not(:first-child){border-top:1px dashed var(--line-soft);padding-top:14px}
+button.foot{align-self:center}
+@media (max-width:379px){body::before{left:20px}.top{padding-left:32px}main{padding-left:32px;padding-right:12px}.savebar{padding-left:32px}.upd{left:32px}
+  .inp{flex-wrap:wrap}.inp input{flex:1 1 100%}.inp .btn{flex:1}}
+@media (min-width:960px){.savebar{grid-column:2;grid-row:1;z-index:7;padding-left:40px}}

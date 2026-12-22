@@ -73,7 +73,7 @@ DOCS.push(
  ]}
 );
 CASES.push(
-{id:"ascenseur",title:"Le colis du troisième étage",sub:"ne … que: sadece ne zaman?",
+{id:"ascenseur",lv:1,proof:0,title:"Le colis du troisième étage",sub:"ne … que: sadece ne zaman?",
  intro:[
  {fr:"Vendredi, [vers|-e doğru] 22 h, un colis [a disparu|kayboldu] devant la porte de madame Aksoy, [au troisième étage|üçüncü katta].",tr:"Cuma günü saat 22'ye doğru, üçüncü katta Bayan Aksoy'un kapısının önünden bir koli kayboldu."},
  {fr:"[Trois voisins|Üç komşu] [étaient dans l'immeuble|binadaydı].",tr:"Binada üç komşu vardı."}],
@@ -92,7 +92,7 @@ CASES.push(
   {fr:"[J'ai pris|Bindim] l'ascenseur [avant le dîner|akşam yemeğinden önce], à 19 h.",tr:"Akşam yemeğinden önce, 19.00'da asansöre bindim."},
   {fr:"Après, [je ne suis plus sorti|artık dışarı çıkmadım].",tr:"Sonra bir daha dışarı çıkmadım."}]}],
  why:"Asansör <em>ne marche que de 8 h à 20 h</em>: yalnızca saat 20'ye kadar çalışıyor. Élodie ise 22.00'de asansöre bindiğini söylüyor. Bastien de asansörden söz ediyor ama 19.00'da, yani mümkün."},
-{id:"chocolat",title:"Le chocolat en haut de l'armoire",sub:"depuis ve en üstünlük",
+{id:"chocolat",lv:2,proof:1,title:"Le chocolat en haut de l'armoire",sub:"depuis ve en üstünlük",
  intro:[
  {fr:"Lundi, papa [a caché|sakladı] [une boîte de chocolats|bir kutu çikolata] [en haut de|-in üstüne] la grande armoire de la cuisine.",tr:"Pazartesi baba, mutfaktaki büyük dolabın üstüne bir kutu çikolata sakladı."},
  {fr:"Mercredi matin, [la boîte était vide|kutu boştu].",tr:"Çarşamba sabahı kutu boştu."}],
@@ -110,7 +110,7 @@ CASES.push(
   {fr:"Je suis [plus petit que|-den daha kısa] Rose : [même avec|… ile bile] une chaise, je ne touche pas la boîte.",tr:"Rose'dan daha kısayım: sandalyeyle bile kutuya uzanamam."},
   {fr:"Mardi, je [n'ai mangé qu'|sadece … yedim] une pomme.",tr:"Salı günü sadece bir elma yedim."}]}],
  why:"Tek sandalye <em>depuis dimanche</em> kırık, kimse kullanamıyor. Rose ise salı akşamı o sandalyede oturduğunu söylüyor. Paul'ün en uzun olması onu şüpheli yapar ama ifadesi hiçbir bilinenle çelişmiyor. Rose mutfakta ne yaptığını saklıyor."},
-{id:"malade",title:"Qui n'est pas malade ?",sub:"Günleri say: hier, avant-hier",
+{id:"malade",lv:2,proof:1,title:"Qui n'est pas malade ?",sub:"Günleri say: hier, avant-hier",
  intro:[
  {fr:"[Aujourd'hui|Bugün], c'est jeudi, et trois employés [sont absents|yok] : ils disent tous qu'ils sont malades.",tr:"Bugün perşembe ve üç çalışan yok: hepsi hasta olduğunu söylüyor."},
  {fr:"[La directrice|müdür (kadın)] [est sûre|emin] que [l'un d'eux|içlerinden biri] est [à la plage|plajda].",tr:"Müdür, içlerinden birinin plajda olduğundan emin."}],
