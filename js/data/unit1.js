@@ -178,7 +178,7 @@ const TEXTS1=[
  {fr:"En 2012, elle [a déménagé|taşındı] à Paris pour [faire des études|öğrenim görmek] de théâtre.",tr:"2012'de tiyatro öğrenimi görmek için Paris'e taşındı."},
  {fr:"[Au début|Başlangıçta], la vie [en ville|şehirde] [n'a pas été|olmadı] facile : [pendant six mois|altı ay boyunca], elle [n'a rencontré personne|kimseyle tanışmadı].",tr:"Başlangıçta şehir hayatı kolay olmadı: altı ay boyunca kimseyle tanışmadı."},
  {fr:"Puis elle [a fait la connaissance de|ile tanıştı] Hugo, [un jeune musicien|genç bir müzisyen].",tr:"Sonra genç bir müzisyen olan Hugo ile tanıştı.",br:1},
- {fr:"Ils [se sont associés|güçlerini birleştirdiler] et ils [ont créé|yarattılar] [un spectacle|bir gösteri] [ensemble|birlikte].",tr:"Güçlerini birleştirdiler ve birlikte bir gösteri yarattılar."},
+ {fr:"[Deux mois plus tard|İki ay sonra], ils [ont monté|sahneye koydular] [un spectacle|bir gösteri] [ensemble|birlikte].",tr:"İki ay sonra birlikte bir gösteri sahneye koydular."},
  {fr:"Le spectacle [est devenu|oldu, hâline geldi] très populaire et Léa [a reçu|aldı] [un prix|bir ödül] en 2019.",tr:"Gösteri çok popüler oldu ve Léa 2019'da bir ödül aldı."},
  {fr:"[Aujourd'hui|Bugün], elle [ne vit plus|artık yaşamıyor] à Paris : elle [s'est installée|yerleşti] à Marseille [il y a deux ans|iki yıl önce].",tr:"Bugün artık Paris'te yaşamıyor: iki yıl önce Marsilya'ya yerleşti.",br:1},
  {fr:"Ses passions ? Elle [joue du piano|piyano çalıyor] [depuis l'enfance|çocukluğundan beri] et elle est [amatrice de|meraklısı] [randonnée|doğa yürüyüşü].",tr:"Tutkuları mı? Çocukluğundan beri piyano çalıyor ve doğa yürüyüşü meraklısı."},

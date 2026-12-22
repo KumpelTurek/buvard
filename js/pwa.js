@@ -2,6 +2,10 @@
 (function(){
   if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
   let asked=false;
+  /* tarayıcı destekliyorsa Ayarlar'da "Ana ekrana ekle" düğmesi çıkar */
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.buvardInstall=()=>{window.buvardInstall=null;e.prompt();return e.userChoice;};});
+  /* ilerleme yer açmak için silinmesin diye kalıcı saklama iste */
+  if(navigator.storage&&navigator.storage.persist&&localStorage.getItem("buvard-v1"))navigator.storage.persist().catch(()=>{});
   function offer(w){
     if(document.querySelector(".upd"))return;
     const d=document.createElement("div");d.className="upd";d.setAttribute("role","status");

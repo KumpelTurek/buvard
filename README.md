@@ -4,11 +4,12 @@ Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
-- Kelime kartları: 1, 2, 4, 8 ve 16 gün sonra geri gelen aralıklı tekrar
-- Kısa gramer dersleri ve alıştırmalar
-- Okuma: dokununca çevirisi çıkan metinler, günlük hayattan belgeler, küçük dedektif vakaları
-- 60 soruluk prova sınavı ve konu karnesi
-- Telefona kurulur, internetsiz de çalışır
+- 6 bölüm, 375 kelime kartı: 1, 2, 4, 8 ve 16 gün sonra geri gelen aralıklı tekrar
+- Kısa, Türkçe anlatımlı gramer dersleri ve alıştırmalar
+- Okuma: dokununca çevirisi çıkan 18 metin, 10 gündelik belge, 7 küçük dedektif vakası
+- Metni dinlerken okunan cümle işaretlenir
+- 60 soruluk vize ve final provası, konu karnesi, cümle tamamlama
+- Telefona kurulur, internetsiz de çalışır; bilgisayarda metin ve sorular yan yana
 - Hesap, reklam ve izleme yok; ilerleme yalnızca senin tarayıcında durur
 
 ## Teknik

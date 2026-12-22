@@ -147,7 +147,7 @@ const GRAMMAR2=[
  <div class="tw"><table><tr><th>Yer</th><th>Hangi sıfatlar?</th><th>Örnek</th></tr>
  <tr><td>Sonra (genel kural)</td><td>renk, milliyet, biçim ve uzun sıfatların çoğu</td><td class="fr">une maison blanche, un film français, une table ronde</td></tr>
  <tr><td>Önce</td><td>kısa ve sık kullanılanlar: <em>beau, bon, grand, gros, jeune, joli, mauvais, nouveau, petit, vieux</em></td><td class="fr">un petit village, une belle plage</td></tr></table></div>
- <ul><li>Çoğul bir ismin önüne sıfat gelirse <em>des</em> yerine <em>de</em> kullanılır: <em><b>de</b> belles plages, <b>d'</b>énormes vagues</em>.</li>
+ <ul><li>Çoğul bir ismin önüne sıfat gelirse <em>des</em> yerine <em>de</em> kullanılır: <em><b>de</b> petits villages, <b>d'</b>anciennes photos</em>.</li>
  <li>Sesli harften önce: <em>beau → bel, nouveau → nouvel, vieux → vieil</em>. <em>un vieil ami, un bel hôtel</em>.</li></ul>
  <h3>Yeri değişince anlamı değişenler</h3>
  <div class="tw"><table><tr><th></th><th>Önce</th><th>Sonra</th></tr>
