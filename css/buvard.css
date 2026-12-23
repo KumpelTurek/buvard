@@ -444,6 +444,8 @@ details.card,details.card:first-of-type{border-top:1px solid var(--line-soft)}
 
 /* bugün */
 .strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--margin-soft);border-left:4px solid var(--margin);border-radius:4px;padding:6px 8px 6px 14px;font-size:.95rem}
+.strip p,.strip button{white-space:nowrap}
+@media (max-width:380px){.strip{font-size:.88rem;gap:6px;padding-left:10px}.strip button{padding:0 6px}}
 .strip button{background:none;border:none;color:var(--pen);font-family:var(--display);font-weight:700;min-height:44px;padding:0 10px}
 .strip button::after,.plan button::after{content:"→";margin-left:8px;font-weight:500}
 .plan button::after{margin-left:auto;color:var(--muted);transition:transform .15s}
@@ -500,6 +502,14 @@ details.card,details.card:first-of-type{border-top:1px solid var(--line-soft)}
 .doc.billet::before,.doc.billet::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--frame)}
 .doc.billet::before{left:-10px;clip-path:inset(0 0 0 50%)}.doc.billet::after{right:-10px;clip-path:inset(0 50% 0 0)}
 .doc.billet .dl.h{border-bottom:1.5px dashed var(--line-soft);padding-bottom:8px;font-size:1.15rem}
+
+/* eminlik sorusu, açma kapama satırı, destekli sayısı */
+.confr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.confr .tiny{flex-basis:100%}.confr button{flex:1;background:none;border:1px solid var(--line-soft);border-radius:4px;padding:8px 10px;min-height:42px;font-size:.9rem}.confr button.on{border-color:var(--ink);background:var(--accent-soft);font-weight:600}
+.tog{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;border-top:1px solid var(--rule);padding:12px 0 2px;margin-top:4px}.tog small{display:block;color:var(--muted);font-size:.85rem}.tog b{font-weight:600}
+.tog i{flex:none;position:relative;width:40px;height:24px;border-radius:12px;border:1.5px solid var(--muted);transition:background .15s}.tog i::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--muted);transition:transform .15s}.tog[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}.tog[aria-pressed="true"] i::after{transform:translateX(16px);background:var(--card)}
+.trow .n small{display:block;color:var(--muted);font-size:.72rem;font-weight:400}
+/* bilgisayarda sayfa defterin çizgisine yaslanır, tek ve çift sütun arasında kaymaz */
+@media (min-width:960px){.wrap{margin-inline:clamp(0px,calc((100% - 1180px)/2),120px) auto}}
 
 /* yazdırma: son gün özeti iki sütun, beyaz kâğıt */
 @media print{

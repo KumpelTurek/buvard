@@ -171,7 +171,7 @@ const GRAMMAR1=[
 const TEXTS1=[
 {id:"lea",title:"Léa, de la campagne à la scène",sub:"Portre · passé composé",
  s:[
- {fr:"Léa Morel est [une comédienne|bir tiyatro oyuncusu] française.",tr:"Léa Morel Fransız bir tiyatro oyuncusudur."},
+ {fr:"Léa Fournier est [une comédienne|bir tiyatro oyuncusu] française.",tr:"Léa Fournier Fransız bir tiyatro oyuncusudur."},
  {fr:"Elle [est née|doğdu] en 1994 dans un petit village, [à la campagne|kırsalda], [près de|yakınında] Toulouse.",tr:"1994'te Toulouse yakınlarında, kırsalda küçük bir köyde doğdu."},
  {fr:"Elle [a grandi|büyüdü] [là-bas|orada] avec ses parents et ses deux frères.",tr:"Orada anne babası ve iki erkek kardeşiyle büyüdü."},
  {fr:"[Très jeune|Çok genç yaşta], elle [s'est intéressée au|-e ilgi duydu] théâtre : à dix ans, elle [s'est inscrite|kaydoldu] dans le club de son école.",tr:"Çok genç yaşta tiyatroya ilgi duydu: on yaşında okulunun kulübüne kaydoldu.",br:1},

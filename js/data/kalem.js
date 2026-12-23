@@ -1,5 +1,5 @@
 /* Buvard · Kırmızı Kalem: Türkçe düşünürken yapılan hatalar.
-   {…} = hatalı yer, sırayla e listesindeki düzeltmeye bağlı. r doğrusu, o yanlış seçenekler, k türü, w nedeni */
+   {…} = hatalı yer, sırayla e listesindeki düzeltmeye bağlı. r doğrusu, o yanlış seçenekler, k türü, w nedeni, alt kabul edilen öteki yazımlar */
 const NOTES=[
 {id:"tanisma",who:"Elif",title:"Je me présente",tr:"Kendimi tanıtıyorum",
  s:[["Bonjour ! Je m'appelle Elif. {Je suis} 20 ans et j'habite à Izmir.","Merhaba! Adım Elif. 20 yaşındayım ve İzmir'de oturuyorum."],
@@ -8,7 +8,7 @@ const NOTES=[
  ["J'aime {musique} et le cinéma.","Müziği ve sinemayı severim."],
  ["Le matin, {je suis faim}, alors je mange beaucoup !","Sabahları acıkırım, o yüzden çok yerim!"]],
  e:[{r:"J'ai",o:["Je fais","Je suis à"],k:"Türkçe mantık",w:"“20 yaşında<b>yım</b>” derken olmak fiilini düşünüyorsun. Fransızcada yaş <em>avoir</em> ile söylenir: 20 yıla sahipsin."},
- {r:"professeure",o:["une professeur","de professeure"],k:"Artikel",w:"<em>être</em> + meslek: artikel gelmez. Cümlenin devamı doğru yazılmış: <em>mon père est cuisinier</em>."},
+ {r:"professeure",alt:["professeur"],o:["une professeur","de professeure"],k:"Artikel",w:"<em>être</em> + meslek: artikel gelmez. Cümlenin devamı doğru yazılmış: <em>mon père est cuisinier</em>."},
  {r:"frères",o:["de frères","des frères"],k:"Uyum",w:"Türkçede sayıdan sonra çoğul eki gelmez: iki kardeş. Fransızcada <em>deux</em>'den sonra <b>-s</b> şart."},
  {r:"la musique",o:["de la musique","musiques"],k:"Artikel",w:"Türkçede artikel yok, o yüzden kolay unutulur. <em>aimer, adorer, détester</em> hep <em>le / la / les</em> ister."},
  {r:"j'ai faim",o:["je fais faim","il y a faim"],k:"Türkçe mantık",w:"“Aç<b>ım</b>” olmak gibi duruyor ama Fransızcada açlığa sahip olunur: <em>avoir faim, soif, froid, chaud, peur, sommeil</em>."}]},
@@ -35,7 +35,7 @@ const NOTES=[
  {r:"posé une question",o:["fait une question","donné une question"],k:"Kalıp",w:"Soru <b>sormak</b>: <em>poser une question</em>. <em>demander</em> bir şey istemek ya da bir bilgi sormak için: <em>demander l'heure</em>."},
  {r:"fume une cigarette",o:["mange une cigarette","tire une cigarette"],k:"Kalıp",w:"Sigara <b>içmek</b>: <em>fumer</em>. <em>boire</em> yalnızca içecekler için."},
  {r:"pris une décision",o:["fait une décision","mis une décision"],k:"Kalıp",w:"Karar <b>vermek</b>: <em>prendre une décision</em>. Fransızcada karar alınır."},
- {r:"pris une photo",o:["tirée une photo","attrapé une photo"],k:"Kalıp",w:"Fotoğraf <b>çekmek</b>: <em>prendre une photo</em>. <em>tirer</em> bir şeyi kendine çekmek demek: <em>tirer la porte</em>."}]},
+ {r:"pris une photo",alt:["fait une photo"],o:["tirée une photo","attrapé une photo"],k:"Kalıp",w:"Fotoğraf <b>çekmek</b>: <em>prendre une photo</em>. <em>tirer</em> bir şeyi kendine çekmek demek: <em>tirer la porte</em>."}]},
 {id:"edat",who:"Selin",title:"Mon amie à Lyon",tr:"Lyon'daki arkadaşım",
  s:[["Ma meilleure amie habite {à France}, à Lyon.","En yakın arkadaşım Fransa'da, Lyon'da oturuyor."],
  ["Tous les soirs, je téléphone {mon amie}.","Her akşam arkadaşımı arıyorum."],
@@ -44,9 +44,9 @@ const NOTES=[
  ["En juin, je vais aller {à elle} pour une semaine.","Haziranda bir haftalığına ona gideceğim."]],
  e:[{r:"en France",o:["au France","dans France"],k:"Edat",w:"Türkçede hepsi <b>-de</b>. Fransızcada şehir <em>à Lyon</em>, dişil ülke <em>en France</em>, eril ülke <em>au Canada</em>."},
  {r:"à mon amie",o:["de mon amie","sur mon amie"],k:"Edat",w:"“Arkadaşım<b>ı</b> arıyorum” doğrudan nesne alır, <em>téléphoner</em> ise <em>à</em> ister. <em>appeler</em> olsaydı <em>à</em> gelmezdi: <em>j'appelle mon amie</em>."},
- {r:"à travailler",o:["travaille","pour travailler"],k:"Edat",w:"Çalışma<b>ya</b> başlamak: <em>commencer <b>à</b></em> + mastar. Buradaki <em>à</em>, Türkçedeki -ya gibi."},
+ {r:"à travailler",alt:["de travailler"],o:["travaille","pour travailler"],k:"Edat",w:"Çalışma<b>ya</b> başlamak: <em>commencer <b>à</b></em> + mastar. Buradaki <em>à</em>, Türkçedeki -ya gibi."},
  {r:"au tennis",o:["le tennis","du tennis"],k:"Edat",w:"Oyun ve spor: <em>jouer <b>à</b></em> (<em>à + le = au</em>). Müzik aleti olsaydı <em>jouer de</em>: <em>jouer du violon</em>."},
- {r:"chez elle",o:["à chez elle","dans elle"],k:"Edat",w:"“On<b>a</b> gideceğim” bir kişinin evine gitmekse <em>chez</em>: <em>chez elle, chez le médecin, chez mes parents</em>."}]},
+ {r:"chez elle",alt:["la voir"],o:["à chez elle","dans elle"],k:"Edat",w:"“On<b>a</b> gideceğim” bir kişinin evine gitmekse <em>chez</em>: <em>chez elle, chez le médecin, chez mes parents</em>."}]},
 {id:"aile",who:"Can",title:"Ma famille",tr:"Ailem",
  s:[["{Mon sœur} s'appelle Derya. Elle habite à Bursa.","Kız kardeşimin adı Derya. Bursa'da oturuyor."],
  ["Elle a une {rouge voiture} et un petit jardin.","Kırmızı bir arabası ve küçük bir bahçesi var."],
@@ -70,7 +70,7 @@ const NOTES=[
  {r:"est fatiguée",o:["a fatiguée","fait fatiguée"],k:"Eksik fiil",w:"“Annem yorgun” derken Türkçede fiil görünmez. Fransızcada <em>être</em> yazılmazsa cümle olmaz."},
  {r:"il y a",o:["il est","y est"],k:"Türkçe mantık",w:"“Odamda … <b>var</b>”: <em>il y a</em>. Kalıbın tamamı gerekir, yalnızca <em>a</em> yetmez."},
  {r:"J'ai froid",o:["Je fais froid","Je suis le froid"],k:"Türkçe mantık",w:"Üşümek: <em>avoir froid</em>. <em>Je suis froid</em> “soğuk biriyim” gibi anlaşılır."},
- {r:"elle est calme",o:["calme","elle calme"],k:"Eksik özne",w:"Türkçede özne düşer: “çünkü sakin”. Fransızcada <em>parce que</em>'den sonra özne ve fiil birlikte gelir. <em>La chambre</em> dişil: <em>elle</em>."}]},
+ {r:"elle est calme",alt:["c'est calme"],o:["calme","elle calme"],k:"Eksik özne",w:"Türkçede özne düşer: “çünkü sakin”. Fransızcada <em>parce que</em>'den sonra özne ve fiil birlikte gelir. <em>La chambre</em> dişil: <em>elle</em>."}]},
 {id:"zaman",who:"Burak",title:"Mon français",tr:"Fransızcam",
  s:[["Quand {j'ai été} petit, je parlais seulement turc.","Küçükken yalnızca Türkçe konuşuyordum."],
  ["Maintenant, j'apprends le français {il y a} un an.","Şimdi bir yıldır Fransızca öğreniyorum."],
@@ -79,8 +79,8 @@ const NOTES=[
  ["Si {j'aurai} le temps cet été, je partirai en France.","Bu yaz vaktim olursa Fransa'ya gideceğim."]],
  e:[{r:"j'étais",o:["je serai","je suis"],k:"Zaman",w:"“Küçük<b>ken</b>” süren bir durum: imparfait. <em>Quand j'étais petit</em> kalıbını bütün olarak ezberle."},
  {r:"depuis",o:["avant","de"],k:"Zaman",w:"Bir yıl<b>dır</b> sürüyor: <em>depuis un an</em>, présent ile. <em>Il y a un an</em> ise “bir yıl <b>önce</b>”, bitmiş bir olay için."},
- {r:"je suis allé",o:["j'irai","j'ai allé"],k:"Zaman",w:"<em>L'année dernière</em> geçmişte bitmiş bir zaman: passé composé. <em>aller</em> de <em>être</em> alır."},
- {r:"j'achèterai",o:["j'achetais","j'ai acheter"],k:"Zaman",w:"<em>Demain</em> geleceği gösterir: <em>j'achèterai</em>. Konuşurken <em>je vais acheter</em> de olur."},
+ {r:"je suis allé",o:["j'irai","j'ai allé"],alt:["je suis parti"],k:"Zaman",w:"<em>L'année dernière</em> geçmişte bitmiş bir zaman: passé composé. <em>aller</em> de <em>être</em> alır."},
+ {r:"j'achèterai",alt:["je vais acheter","j'achète"],o:["j'achetais","j'ai acheter"],k:"Zaman",w:"<em>Demain</em> geleceği gösterir: <em>j'achèterai</em>. Konuşurken <em>je vais acheter</em> de olur."},
  {r:"j'ai",o:["j'avais","j'aurais"],k:"Zaman",w:"Vaktim ol<b>ursa</b>: <em>si</em>'den sonra futur gelmez. <em>Si j'ai le temps, je partirai</em>: gelecek yalnızca ikinci yarıda."}]},
 {id:"olumsuz",who:"Mert",title:"Personne ne vient",tr:"Kimse gelmiyor",
  s:[["Hier, c'était mon anniversaire, mais {personne n'est pas venu}.","Dün doğum günümdü ama kimse gelmedi."],
@@ -89,10 +89,23 @@ const NOTES=[
  ["Je {n'ai pas jamais} fait de gâteau, et {je aime pas} le gâteau du supermarché.","Hiç pasta yapmadım, marketin pastasını da sevmem."],
  ["Mais ce matin, mes amis sont arrivés avec une surprise !","Ama bu sabah arkadaşlarım bir sürprizle geldi!"]],
  e:[{r:"personne n'est venu",o:["personne est pas venu","n'est personne venu"],k:"Olumsuzluk",w:"Türkçede iki olumsuz yan yana gelir: kimse gel<b>me</b>di. Fransızcada <em>personne … ne</em> yeter, <em>pas</em> düşer."},
- {r:"de frères",o:["les frères","un frères"],k:"Artikel",w:"Olumsuzda <em>un, une, des</em> → <em>de</em>: <em>j'ai des frères</em>, ama <em>je n'ai pas <b>de</b> frères</em>."},
+ {r:"de frères",alt:["de frère"],o:["les frères","un frères"],k:"Artikel",w:"Olumsuzda <em>un, une, des</em> → <em>de</em>: <em>j'ai des frères</em>, ama <em>je n'ai pas <b>de</b> frères</em>."},
  {r:"n'ai rien mangé",o:["ai rien pas mangé","n'ai mangé rien"],k:"Olumsuzluk",w:"<em>rien</em> zaten olumsuzluğu tamamlar, <em>pas</em> gelmez. Yeri de yardımcı fiilden hemen sonra."},
  {r:"n'ai jamais",o:["ai pas jamais","n'ai jamais pas"],k:"Olumsuzluk",w:"“Hiç yapma<b>dım</b>”: <em>ne … jamais</em>. <em>jamais</em> varken <em>pas</em> olmaz."},
- {r:"je n'aime pas",o:["je ne pas aime","je n'aime"],k:"Olumsuzluk",w:"Fiil iki parçanın arasında durur: <em>n'</em> + aime + <em>pas</em>. Yazarken <em>ne</em> atılmaz."}]}
+ {r:"je n'aime pas",o:["je ne pas aime","je n'aime"],k:"Olumsuzluk",w:"Fiil iki parçanın arasında durur: <em>n'</em> + aime + <em>pas</em>. Yazarken <em>ne</em> atılmaz."}]},
+/* hatasız notlar: yalnızca orta ve zor seviyede çıkar, her notta hata aramayı alışkanlık yapmasın */
+{id:"bodrum",who:"Zehra",title:"Mes vacances à Bodrum",tr:"Bodrum tatilim",e:[],
+ s:[["L'été dernier, je suis allée à Bodrum avec ma famille.","Geçen yaz ailemle Bodrum'a gittim."],
+ ["Nous avons loué un petit appartement près de la mer.","Denize yakın küçük bir daire kiraladık."],
+ ["Il faisait très chaud et j'avais toujours soif.","Hava çok sıcaktı, hep susuyordum."],
+ ["Le soir, mon frère jouait de la guitare sur la plage.","Akşamları erkek kardeşim plajda gitar çalıyordu."],
+ ["J'ai pris beaucoup de photos, et je n'ai jamais eu froid !","Bir sürü fotoğraf çektim, hiç de üşümedim!"]]},
+{id:"mutfak",who:"Ozan",title:"Je ne sais pas cuisiner",tr:"Yemek yapmayı bilmiyorum",e:[],
+ s:[["J'ai vingt-deux ans et je ne sais pas cuisiner.","22 yaşındayım ve yemek yapmayı bilmiyorum."],
+ ["Hier, j'ai téléphoné à ma mère et elle m'a donné une recette.","Dün annemi aradım, bana bir tarif verdi."],
+ ["J'ai coupé deux oignons et j'ai pleuré pendant dix minutes.","İki soğan doğradım ve on dakika ağladım."],
+ ["Après, je n'ai rien mangé : c'était trop salé.","Sonra hiçbir şey yemedim: çok tuzluydu."],
+ ["Demain, j'irai au restaurant avec un ami.","Yarın bir arkadaşımla restorana gideceğim."]]}
 ];
 
 /* zaman kartı: aynı sahne dört zamanda. *fiil|mastar* çekimli fiil, _işaret_ zaman kelimesi */

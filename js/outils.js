@@ -1,5 +1,8 @@
 /* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
 
+/* yayın numarası: sw.js içindeki VERSION ile birlikte artar, ayrıntısı hakkinda.html içinde */
+const SURUM={n:5,t:"23 Aralık 2026"};
+
 /* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
 const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","-tion, -té, -ette, -ance, -ure, -ie, -ée ile bitenler çoğunlukla dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","-ment, -age, -eau, -oir, -ier, -et ile bitenler çoğunlukla erildir"]];
 function genderQs(n){
