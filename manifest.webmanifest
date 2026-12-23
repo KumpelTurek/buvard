@@ -1,7 +1,7 @@
 {
   "name": "Buvard · Fransızca defteri",
   "short_name": "Buvard",
-  "description": "Türkçe konuşanlar için temel Fransızca defteri: kelime, okuma, gramer ve dedektif dosyaları. Sıfırdan A2’ye.",
+  "description": "Fransızca öğrenenler için Türkçe açıklamalı çalışma defteri. Kelime kartları, kısa metinler, gramer dersleri ve dedektif dosyaları.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",

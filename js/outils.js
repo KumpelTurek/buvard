@@ -9,7 +9,7 @@ const genderPool=mx=>ALLV.filter(v=>v.u<=mx&&v.u>=lo()).map(v=>{const m=/^(une?|
 function genderQs(n){
   const c=genderPool(scope()),f=shuffle(c.filter(x=>x.g)),m=shuffle(c.filter(x=>!x.g)),k=Math.min(f.length,Math.ceil(n/2));
   return shuffle(f.slice(0,k).concat(m.slice(0,n-k))).map(x=>{const a=x.g?"une":"un",r=GEND.find(q=>q[0].test(x.w)),k=r&&"-"+r[0].exec(x.w)[1]+" ile bitenler çoğunlukla "+r[2];
-    return {t:"m",k:"genre",fix:1,q:"___ "+x.w,hint:x.v.tr,o:["un","une"],a:x.g,e:a+" "+x.w+". "+(r?r[1]===a?k+".":k+", ama bu kelime istisna.":"Bunun kuralı yok, artikeliyle birlikte ezberle.")};});
+    return {t:"m",k:"genre",fix:1,q:"___ "+x.w,hint:x.v.tr,o:["un","une"],a:x.g,e:a+" "+x.w+". "+(r?r[1]===a?k+".":k+", ama bu kelime istisna.":"Bu kelimenin ipucu veren bir eki yok, un ya da une ile birlikte öğren.")};});
 }
 /* örnek cümleleri kelimelerine ayırır; say = önce dinlet, Türkçesini gizle */
 const orderPool=mx=>ALLV.filter(v=>v.ex&&v.u<=mx&&v.u>=lo()&&!/[—–«"…:]/.test(v.ex)).map(v=>({v,w:sentWords(v.ex)})).filter(x=>x.w.length>=4&&x.w.length<=8&&new Set(x.w).size===x.w.length&&!/[.!?] /.test(x.v.ex));
@@ -54,7 +54,7 @@ function findAll(q){
   const f=fold(q),has=(...a)=>a.some(x=>x&&fold(x).includes(f)),out=[],add=(g,r)=>{if(r.length)out.push([g,r]);},start=x=>fold(x).replace(/^(une?|les?|la|l'|se|s') ?/,"").startsWith(f)?0:1;
   add("Kelimeler",allCards().filter(v=>has(v.fr,v.tr)).sort((a,b)=>Math.min(start(a.fr),start(a.tr))-Math.min(start(b.fr),start(b.tr))).slice(0,12).map(v=>({fr:v.fr,s:v.tr,ex:v.ex,exTr:v.exTr})));
   /* tam eşleşen her fiil görünür, gerisi “Tümünü göster” altında */
-  {const l=verbFind(q),n=Math.max(4,l.filter(x=>x.p<4).length),row=({v,m})=>({fr:v.fr,s:v.tr,ex:m?jeOf(PERS[m.p],m.x)+m.x:"",exTr:m?"· "+TENSE[m.t]:"",go:()=>{fSel=v.inf;fRef=v.rf;fHit=m?[m.t,m.p]:null;location.hash="fiiller";}});add("Fiil çekimleri",l.slice(0,n).map(row));if(l.length>n)out[out.length-1].push(l.slice(n).map(row));}
+  {const l=verbFind(q),n=Math.max(4,l.filter(x=>x.p<4).length),row=({v,m})=>({fr:v.fr,s:v.tr,ex:m?jeOf(PERS[m.p],m.x)+m.x:"",exTr:m?"· "+TENSE[m.t]:"",go:()=>{fSel=v.inf;fRef=v.rf;fHit=m?[m.t,m.p]:null;location.hash="fiiller";}});add("Fiil çekimleri",l.slice(0,n).map(row));if(l.length>n)out[out.length-1].push(l.slice(n).map(row));/* yazılan tam bir fiilse kelimelerden önce gelir */if(l.length&&l[0].p<3)out.unshift(out.pop());}
   add("Dersler",ALLU.flatMap(u=>u.grammar.map(l=>({u,l,p:has(l.tt,l.title,TOPICS[l.id],...l.ad)?0:has(l.sub)?1:f.length>3&&has(l.html.replace(/<[^>]+>/g,""))?2:3}))).filter(x=>x.p<3).sort((a,b)=>a.p-b.p).slice(0,6).map(x=>({fr:x.l.tt,tr:1,s:uName(x.u.n)+" · "+x.l.sub,go:()=>{goTopic(x.l.id);gTab="konu";if(location.hash==="#gramer")vGrammar();}})));
   const line=t=>{const s=f.length>2&&t.s.find(s=>fold(plainFr(s.fr)).includes(f));return s?plainFr(s.fr):"";};
   add("Metinler",ALLU.flatMap(u=>u.texts.map((t,i)=>({u,t,i}))).filter(x=>has(x.t.title,x.t.sub)||line(x.t)).slice(0,6).map(x=>({fr:x.t.title,s:uName(x.u.n)+" · "+x.t.sub,ex:line(x.t),go:()=>{goUnit(x.u.n);openRead("txt",x.i);}})));
@@ -66,7 +66,7 @@ function vAra(){
   view.innerHTML="";view.appendChild(h("h1","","Ara"));
   const i=h("input","fld qbox");i.type="search";i.placeholder="kelime, konu, fiil, metin";i.setAttribute("aria-label","Ara");i.autocomplete="off";i.spellcheck=false;i.value=qStr;const r=h("div","qres");r.setAttribute("aria-live","polite");
   const run=()=>{qStr=i.value.trim();r.innerHTML="";if(qStr.length<2){r.appendChild(h("p","lead","Fransızca ya da Türkçe yaz. Aksan koymasan da bulur."));return;}
-    const a=findAll(qStr);if(!a.length)r.appendChild(h("p","lead","Bunu bulamadım. Daha kısa yazmayı dene."));
+    const a=findAll(qStr);if(!a.length)r.appendChild(h("p","lead","Sonuç bulunamadı. Daha kısa ya da başka bir biçimde yazmayı dene."));
     a.forEach(([g,l,more])=>{r.appendChild(h("h2","lsec",g));const put=x=>{const e=h(x.go?"button":"div","litem","<strong"+(x.tr?"":" class=\"fr\" lang=\"fr\"")+">"+esc(x.fr)+"</strong><small>"+esc(x.s)+(x.ex?"<br><i class=\"fr\" lang=\"fr\">"+esc(x.ex)+"</i>"+(x.exTr?" "+esc(x.exTr):""):"")+"</small>");
       if(x.go){e.type="button";e.onclick=x.go;}else if(canSpeak){const b=h("button","lsay","");b.type="button";b.setAttribute("aria-label",x.fr+" dinle");b.onclick=()=>speak(x.fr);e.insertBefore(b,e.children[1]);}r.appendChild(e);return e;};l.forEach(put);
       if(more){const b=h("button","back","Tümünü göster ("+(l.length+more.length)+")");b.type="button";b.onclick=()=>{const at=b.nextSibling;b.remove();more.map(put).forEach((e,i)=>{r.insertBefore(e,at);if(!i)e.focus({preventScroll:true});});};r.appendChild(b);}});};

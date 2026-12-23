@@ -1,12 +1,12 @@
 # Buvard
 
-Türkçe konuşanlar için temel Fransızca defteri. Sıfırdan A2’ye: kelime, okuma, gramer ve dedektif dosyaları.
+Fransızca öğrenenler için Türkçe açıklamalı çalışma defteri: kelime, okuma, gramer ve dedektif dosyaları. Sıfırdan başlar, A2 konularına kadar gelir.
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
 - Giriş ve 6 bölüm, 497 kelime kartı; her kartta okunuş, eril ya da dişil rengi, fiilse çekimi. Aralıklı tekrar: bildiğin kart 2, 4, 8, 16 ve 32 gün sonra geri gelir; bir kelime ancak farklı günlerde üç kez hatırlanınca öğrenildi sayılır
 - 29 kısa gramer dersi: Türkçe anlatım, sesli örnekler, fosforlu ekler, araya giren sorular
-- “Fransızca nasıl okunur?”: Türkçe konuşanlar için okunuş kuralları
+- “Fransızca nasıl okunur?”: Türkçe anlatılan okunuş kuralları
 - Okuma: dokununca çevirisi çıkan 21 metin, 10 gündelik belge, 7 kısa vaka
 - Belle-Rive: kurgusal bir kasabada geçen 7 belgeli dosya; haritası, kişileri, kanıt defteri ve üç aşamalı ipuçları var; çözülen dosya kasabanın gazetesinde haber olur, ertesi gün ve bir hafta sonra aynı düşünce yeni bir olayda sorulur; haritadaki 15 yerin her birinde her gün başka bir küçük olay okunur
 - Kırmızı Kalem: Türkçe düşünürken yapılan 42 hatayı bir öğrencinin defterinde bulup düzeltme, üç zorlukta

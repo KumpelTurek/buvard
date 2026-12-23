@@ -151,3 +151,4 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 .mtools{flex-wrap:wrap}.mtools .tiny{flex-basis:100%}
 .gaz0{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--rule)}.gaz0 small{color:var(--muted)}
 .wrap.sinav>h1{justify-self:start}
+.eski>summary{font-weight:600;padding:12px 0;cursor:pointer}

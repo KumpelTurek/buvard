@@ -39,5 +39,5 @@ function mapFocus(w,id){const p=PLACES.find(q=>q.id===id);if(p)requestAnimationF
 let MZ=1;
 function mapTools(w,at){
   const t=h("div","mtools"),tip=h("p","tiny","Harita geniş: yana kaydır ya da “Tümü”ne dokun."),set=()=>{const v=w.firstChild;if(!v)return;const f=w.clientWidth,x=[f,f<540?680:f,Math.max(f*1.5,1050)][MZ];v.style.width=x+"px";v.classList.toggle("mini",x<540);w.classList.toggle("tall",MZ===2);const kay=x>f+4;w.classList.toggle("kay",kay);tip.hidden=!kay;[...t.querySelectorAll("button")].forEach((b,i)=>{b.disabled=i===0?MZ===0||(MZ===1&&f>=540):i===1?MZ===2:false;});};
-  [["−","Uzaklaştır",-1],["+","Yakınlaştır",1],["Tümü","Tümü: bütün kasabayı göster",0]].forEach(o=>{const b=h("button","",o[0]);b.type="button";b.setAttribute("aria-label",o[1]);b.onclick=()=>{MZ=o[2]?Math.max(0,Math.min(2,MZ+o[2])):0;set();mapFocus(w,at());};t.appendChild(b);});
+  [["−","Uzaklaştır",-1],["+","Yakınlaştır",1],["Tümü","Tümü: kasabanın tamamını göster",0]].forEach(o=>{const b=h("button","",o[0]);b.type="button";b.setAttribute("aria-label",o[1]);b.onclick=()=>{MZ=o[2]?Math.max(0,Math.min(2,MZ+o[2])):0;set();mapFocus(w,at());};t.appendChild(b);});
   requestAnimationFrame(set);t.appendChild(tip);tip.hidden=true;return t;}

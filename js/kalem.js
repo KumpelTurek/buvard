@@ -8,9 +8,9 @@ function vKalem(){
   if(pOpen<0){view.className="wrap";
     const back=h("button","back","← Gramer");back.onclick=()=>{gOpen=-1;location.hash="gramer";};view.appendChild(back);
     view.className="wrap kall";view.appendChild(h("h1","","Kırmızı Kalem"));
-    view.appendChild(h("p","lead","Başka bir öğrencinin defteri elinde. Türkçe düşünürken yapılan hataları bul, düzelt."));
+    view.appendChild(h("p","lead","Bir öğrencinin Fransızca notlarını oku. Türkçe düşünürken yaptığı hataları bulup düzelt."));
     const lv=S.pl||0,sg=h("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Zorluk");["Kolay","Orta","Zor"].forEach((t,i)=>{const b=h("button",lv===i?"on":"",t);b.type="button";b.setAttribute("aria-pressed",lv===i);b.onclick=()=>{S.pl=i;save();vKalem();};sg.appendChild(b);});view.appendChild(sg);
-    view.appendChild(h("p","tiny",["Hata sayısı görünür, düzeltmeyi seçeneklerden bulursun.","Hata sayısı gizli. Hiç hatası olmayan defterler de var.","Hata sayısı gizli, düzeltmeyi kendin yazarsın."][lv]));
+    view.appendChild(h("p","tiny",["Kaç hata olduğunu görürsün, doğrusunu seçeneklerden seçersin.","Hata sayısı gizli. Hiç hatası olmayan defterler de var.","Hata sayısı gizli, doğrusunu kendin yazarsın."][lv]));
     const wk=Object.keys(S.pk).filter(t=>S.pk[t][1]>=3).sort((a,b)=>S.pk[a][0]/S.pk[a][1]-S.pk[b][0]/S.pk[b][1])[0];
     if(wk&&S.pk[wk][0]<S.pk[wk][1])view.appendChild(h("p","tnote","En çok takıldığın tür: <b>"+esc(wk)+"</b>, ilk seferde "+S.pk[wk][0]+" / "+S.pk[wk][1]+"."));
     /* yarım bırakılan defter: sayfadan çıksan da kaldığın yerden sürer */
@@ -57,15 +57,15 @@ function vKalem(){
       const o=h("button","back","Seçenekleri göster");o.type="button";o.onclick=()=>{X.pick=1;X.help=1;PK.msg="";kalRe(true,"pencil");};c.appendChild(o);
     }else{X.ord=X.ord||shuffle([e.r].concat(e.o));const box=h("div","opts");
     X.ord.forEach(o=>{const b=h("button","opt"+(X.bad[o]?" wrong":""),esc(o));b.type="button";b.lang="fr";b.disabled=!!X.bad[o];
-      b.onclick=()=>{if(o===e.r)return good();X.bad[o]=1;miss();PK.msg="Bu da olmadı. Bir daha dene.";kalRe(true,"pencil");};box.appendChild(b);});
+      b.onclick=()=>{if(o===e.r)return good();X.bad[o]=1;miss();PK.msg="Bu da değil. Bir daha dene.";kalRe(true,"pencil");};box.appendChild(b);});
     c.appendChild(box);}
   }else if(!over){c.appendChild(h("p","lead",F?"Sıradaki hatayı bul, üstüne dokun.":"Her kelimeye dokunabilirsin. Yanlış olduğunu düşündüğünü seç."));
-    if(L){const b=h("button","btn",F?"Bitti, başka hata yok":"Bu notta hata yok");b.onclick=()=>{if(F<N){PK.early=1;PK.msg="Bir şey daha var. Yeniden oku.";}else{PK.end=1;PK.msg="";penEnd(n);save();}kalRe(true,"pencil");};c.appendChild(b);}
+    if(L){const b=h("button","btn",F?"Bitti, başka hata yok":"Bu notta hata yok");b.onclick=()=>{if(F<N){PK.early=1;PK.msg="Bulmadığın hata var. Metni bir kez daha oku.";}else{PK.end=1;PK.msg="";penEnd(n);save();}kalRe(true,"pencil");};c.appendChild(b);}
     const b=h("button","back","Bulamadım, birini göster");b.type="button";b.onclick=()=>{const j=n.e.findIndex((x,q)=>PK.f[q]==null);if(j<0){PK.msg="Gösterecek hata kalmadı.";kalRe(true,"pencil");return;}
       PK.cur=j;PK.msg="";(PK.x[j]||(PK.x[j]={bad:{}})).help=1;weak(j,n.e[j]);kalRe(true,"pencil");};c.appendChild(b);}
   if(PK.msg){const m=h("p",PK.cur>=0?"fb no":"fb note",esc(PK.msg));m.setAttribute("role","alert");c.appendChild(m);}
   const done=Object.keys(PK.f).map(Number);if(PK.last!=null)done.sort((a,b)=>(b===PK.last)-(a===PK.last));
-  if(over){const hp=done.filter(i=>PK.f[i]===2).length;c.appendChild(h("p","dq",!N?"Doğru, bu notta hiç hata yoktu. Her cümlede hata aramak gerekmiyor.":PK.ok===N&&!PK.early?"Hepsini kendin düzelttin.":N+" hatanın "+PK.ok+" tanesini ilk seferde düzelttin."+(hp?" Destek aldıkların Yanlışlarım’da seni bekliyor.":"")));
+  if(over){const hp=done.filter(i=>PK.f[i]===2).length;c.appendChild(h("p","dq",!N?"Doğru, bu notta hiç hata yoktu.":PK.ok===N&&!PK.early?"Hepsini kendin düzelttin.":N+" hatanın "+PK.ok+" tanesini ilk seferde düzelttin."+(hp?" Yardım aldıklarını Yanlışlarım’da yeniden çözebilirsin.":"")));
     const nx=NOTES.findIndex((x,j)=>j>pOpen&&(L||x.e.length));if(nx>=0){const b=h("button","btn","Sıradaki defter: "+NOTES[nx].who);b.onclick=()=>{pOpen=nx;PK=null;vKalem();view.parentElement.scrollTop=0;};c.appendChild(b);}
     const r=h("button","btn ghost","Baştan düzelt");r.onclick=()=>{PK=null;vKalem();view.parentElement.scrollTop=0;};c.appendChild(r);}
   if(done.length){const u=h("ul","why");done.forEach(i=>u.appendChild(h("li","","<b class=\"fr\" lang=\"fr\">"+esc(n.e[i].r)+"</b> <small>"+n.e[i].k+(PK.f[i]===2?" · destekle":"")+"</small><span>"+n.e[i].w+"</span>")));c.appendChild(u);}

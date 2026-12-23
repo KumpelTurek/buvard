@@ -21,7 +21,7 @@ function dosMarks(d,st){const m={};d.steps.slice(0,st).forEach(x=>{if(x.t==="mar
 /* dosya başka sekmede değişti: görev ilerlediyse güncel görev açılır, yalnızca not ya da işaret değiştiyse onlar tazelenir */
 function dosSync(){
   const d=dosBox.d,s=dosOf(d),tab=DS.tab;
-  if(s.st!==DS.at){DS=dosLoad(d);DS.tab=tab;vRead();toast("Bu dosya başka sekmede ilerledi. Güncel görev açıldı.");return true;}
+  if(s.st!==DS.at){DS=dosLoad(d);DS.tab=tab;vRead();toast("Bu dosyaya başka bir sekmede devam etmişsin. Son kaldığın görevi açtım.");return true;}
   if(document.hasFocus()){dosDraw();if(document.activeElement!==dosBox.book.querySelector(".dnote"))dosBook();dosSeg();return false;}
   if(DS.last==null&&!s.done){const y=DS.y;DS=dosLoad(d);DS.tab=tab;DS.y=y;dosTask0();}
   dosSeg();dosDraw();dosBook();return false;
@@ -74,7 +74,7 @@ function dosSeg(){const {d,seg}=dosBox,s=dosOf(d);seg.innerHTML="";
 function dosDraw(){
   const {d,docs}=dosBox,s=dosOf(d),mk=dosMarks(d,s.st);docs.innerHTML="";
   if(s.up&&!s.done)docs.appendChild(h("p","tip","Bu dosyaya yeni görevler eklendi, o yüzden baştan başlıyor. Notun ve ilk belgelerden aldığın satırlar duruyor."));
-  if(!s.done&&!s.st&&!Object.keys(DS.seen).length)docs.appendChild(h("p","lead","Araştırmaya istediğin belgeden başla. Nokta, henüz okumadığını gösterir."));
+  if(!s.done&&!s.st&&!Object.keys(DS.seen).length)docs.appendChild(h("p","lead","İstediğin belgeden başlayabilirsin. Henüz okumadıklarının yanında bir nokta var."));
   dosDocs(d,s.st).forEach(x=>{
     const hit=x.s.some((l,j)=>mk[x.id+"."+j]),nw=(x.after||0)===s.st&&s.st>0&&!s.done,c=h("details","dossec"+(hit?" hit":"")+(!s.done&&!DS.seen[x.id]?" new":""));c.dataset.doc=x.id;
     c.innerHTML="<summary>"+x.t+"<span>"+(nw?"<b class=\"pill on\">yeni belge</b> ":"")+x.w+"</span></summary>";
@@ -112,7 +112,7 @@ function dosBook(){
   d.steps.slice(0,s.st).filter(x=>x.t==="mark").forEach(x=>{const [a,b]=x.pair.map(k=>dosLine(d,k)),ln=q=>"<p><small>"+q.doc.t+"</small><span class=\"fr\" lang=\"fr\">"+esc(dosTxt(q.l))+"</span></p>";
     book.appendChild(h("div","pairb",ln(a)+"<b>"+x.stamp+"</b>"+ln(b)));});
   const done=new Set(d.steps.slice(0,s.st).filter(x=>x.t==="mark").flatMap(x=>x.pair));let ks=s.pins.filter(k=>!done.has(k)||!s.done);
-  if(!ks.length&&!done.size)book.appendChild(h("p","lead","Önemli bulduğun satırın yanındaki yuvarlağa dokun, buraya gelsin."));
+  if(!ks.length&&!done.size)book.appendChild(h("p","lead","Kanıt olarak saklamak istediğin satırın yanındaki yuvarlağa dokun."));
   else if(ks.length){
     if(d.day&&ks.length>1){const b=h("button","say",DS.clk?"Aldığım sırayla göster":"Saate göre diz");b.type="button";b.onclick=()=>{DS.clk=!DS.clk;dosBook();};book.appendChild(b);
       if(DS.clk){const t=k=>{const v=dosHour(dosLine(d,k).l);return v==null?1e9:v;};ks=ks.slice().sort((a,b)=>t(a)-t(b));}}
@@ -165,9 +165,9 @@ function dosTask0(){
   task.appendChild(h("p","qh","Görev "+(s.st+1)+" / "+N));task.appendChild(h("p","dq"+(x.t==="ask"||x.t==="fill"?" fr":""),nb(x.q)));
   if(x.t==="ask"){const os=x.o.split("|");DS.ord=DS.ord||shuffle(os);const box=h("div","opts");
     DS.ord.forEach(o=>{const b=h("button","opt"+(DS.bad[o]?" wrong":""),nb(esc(o)));b.type="button";b.lang="fr";b.disabled=!!DS.bad[o];
-      b.onclick=()=>{if(o===os[0])return dosRight(d,x);DS.bad[o]=1;dosWrong(x.no&&x.no[o]||"Bu değil. Belgelere bir daha bak.");};box.appendChild(b);});task.appendChild(box);
+      b.onclick=()=>{if(o===os[0])return dosRight(d,x);DS.bad[o]=1;dosWrong(x.no&&x.no[o]||"Bu değil. Hangi satırın cevabı desteklediğine bir daha bak.");};box.appendChild(b);});task.appendChild(box);
   }else if(x.t==="mark"){
-    if(s.pins.length<2){task.appendChild(h("p","lead",(s.pins.length?"Bir kanıtın var, bir tane daha lazım.":"Henüz kanıtın yok.")+" Belgelerde satırın yanındaki yuvarlağa dokun."));
+    if(s.pins.length<2){task.appendChild(h("p","lead",(s.pins.length?"Bir kanıt buldun, bir tane daha seç.":"Henüz kanıtın yok.")+" Belgelerde satırın yanındaki yuvarlağa dokun."));
       const b=h("button","btn ghost dgo","Belgelere dön");b.onclick=()=>dosTab("doc");task.appendChild(b);
     }else{if(s.pins.length===2)DS.sel=s.pins.slice();DS.sel=DS.sel.filter(k=>s.pins.includes(k));
       if(s.pins.length>2)task.appendChild(h("p","tiny","Kanıtlarından ikisini seç."));
@@ -176,7 +176,7 @@ function dosTask0(){
       const b=h("button","btn stampb stk",(x.stamp==="KANIT"?"KANIT":"ÇELİŞKİ")+" damgasını bas");b.disabled=DS.sel.length!==2;
       b.onclick=()=>{const good=DS.sel.filter(k=>x.pair.includes(k));if(good.length===2)return dosRight(d,x);
         const w=DS.sel.find(k=>!x.pair.includes(k)&&x.no&&x.no[k]);
-        dosWrong((w?x.no[w]:x.stamp==="KANIT"?"Bu iki satır soruyu açıklamıyor.":"Bu iki satır birbiriyle çelişmiyor.")+(good.length===1?" Öteki satır doğru.":""));};task.appendChild(b);}
+        dosWrong((w?x.no[w]:x.stamp==="KANIT"?"Bu iki satır soruyu cevaplamaya yetmiyor.":"Bu iki satır birbiriyle çelişmiyor.")+(good.length===1?" Öteki satır doğru.":""));};task.appendChild(b);}
   }else if(x.t==="show"){const f=h("div","faces pick");f.setAttribute("role","group");f.setAttribute("aria-label","Kime göstereceksin?");
     x.who.forEach(id=>{const p=PEOPLE.find(q=>q.id===id),on=DS.who===id,b=h("button","face"+(on?" on":""),portrait(p)+"<span>"+esc(p.n.split(" ")[0])+"</span>");b.type="button";b.setAttribute("aria-pressed",on);b.onclick=()=>{DS.who=id;DS.say=null;dosTask();};f.appendChild(b);});task.appendChild(f);
     if(!s.pins.length){task.appendChild(h("p","lead","Henüz kanıtın yok. Belgelerde göstermek istediğin satırın yanındaki yuvarlağa dokun."));const b=h("button","btn ghost dgo","Belgelere dön");b.onclick=()=>dosTab("doc");task.appendChild(b);}
@@ -189,9 +189,9 @@ function dosTask0(){
   }else if(x.t==="match"){const rs=DS.ord=DS.ord||shuffle(x.a.map(p=>p[1]));DS.map=DS.map||{};const u=h("div","match");
     x.a.forEach(([l])=>{const w=h("label","","<span class=\"fr\" lang=\"fr\">"+esc(l)+"</span>"),se=h("select","fld");se.lang="fr";se.innerHTML="<option value=\"\">…</option>"+rs.map(o=>"<option"+(DS.map[l]===o?" selected":"")+">"+esc(o)+"</option>").join("");
       se.onchange=()=>{DS.map[l]=se.value;dosKeep();b.disabled=x.a.some(p=>!DS.map[p[0]]);};w.appendChild(se);u.appendChild(w);});task.appendChild(u);
-    const b=h("button","btn","Kontrol et");b.disabled=x.a.some(p=>!DS.map[p[0]]);b.onclick=()=>{const n=x.a.filter(p=>DS.map[p[0]]===p[1]).length;if(n===x.a.length)return dosRight(d,x);dosWrong(n?n+" eşleşme doğru, gerisini değiştir.":"Hiçbiri tutmadı. Belgelere bir daha bak.");};task.appendChild(b);
+    const b=h("button","btn","Kontrol et");b.disabled=x.a.some(p=>!DS.map[p[0]]);b.onclick=()=>{const n=x.a.filter(p=>DS.map[p[0]]===p[1]).length;if(n===x.a.length)return dosRight(d,x);dosWrong(n?n+" eşleşme doğru. Ötekileri yeniden dene.":"Henüz doğru eşleşme yok. Belgelere bir daha bak.");};task.appendChild(b);
   }else if(x.t==="map"){const w=h("div","mapw");w.innerHTML=townMap({sel:DS.place,from:x.from});task.append(w,mapTools(w,()=>DS.place||x.from));mapBind(w,id=>{DS.place=id;DS.msg="";dosTask();});mapFocus(w,DS.place||x.from);
-    const pl=PLACES.find(q=>q.id===DS.place),b=h("button","btn",pl?"Burası: "+pl.n:"Haritada bir yere dokun");b.disabled=!pl;b.onclick=()=>DS.place===x.a?dosRight(d,x):dosWrong(x.no&&x.no[DS.place]||"Tarif buraya çıkmıyor. Baştan izle.");task.appendChild(b);
+    const pl=PLACES.find(q=>q.id===DS.place),b=h("button","btn",pl?"Burası: "+pl.n:"Haritada bir yere dokun");b.disabled=!pl;b.onclick=()=>DS.place===x.a?dosRight(d,x):dosWrong(x.no&&x.no[DS.place]||"Yol tarifi buraya çıkmıyor. Baştan takip edip yeniden dene.");task.appendChild(b);
     const se=h("select","fld");se.setAttribute("aria-label","Yeri listeden seç");se.innerHTML="<option value=\"\">Ya da listeden seç</option>"+PLACES.map(q=>"<option value=\""+q.id+"\""+(q.id===DS.place?" selected":"")+">"+esc(q.n)+"</option>").join("");se.onchange=()=>{DS.place=se.value;DS.msg="";dosTask();};task.appendChild(se);
   }else if(x.t==="fill"){if(x.qt)task.appendChild(h("p","tiny",x.qt));const w=h("form","inp");w.innerHTML="<input type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" lang=\"fr\" aria-label=\"Cevabın\"><button class=\"btn\">Kontrol et</button>";const inp=w.firstChild;inp.value=DS.txt||"";inp.oninput=()=>{DS.txt=inp.value;dosKeep();};
     w.onsubmit=e=>{e.preventDefault();const v=inp.value;if(!v.trim())return;const r=checkText(v,x.a);if(r.ok)return dosRight(d,x);dosWrong(r.near||"« "+esc(v.trim())+" » olmadı.");};task.append(w,accBar(inp));
@@ -200,7 +200,7 @@ function dosTask0(){
   }else{const os=x.o.split("|");DS.ord=DS.ord||shuffle(os);const box=h("div","opts order");
     DS.ord.forEach(o=>{const n=DS.seq.indexOf(o),b=h("button","opt"+(n>=0?" sel":""),"<b class=\"let\">"+(n>=0?n+1:"·")+"</b><span lang=\"fr\">"+nb(esc(o))+"</span>");b.type="button";b.setAttribute("aria-label",(n>=0?(n+1)+". sırada: ":"Sırasız: ")+o);
       b.onclick=()=>{if(n>=0)DS.seq.splice(n,1);else DS.seq.push(o);DS.msg="";dosTask();};box.appendChild(b);});
-    task.appendChild(h("p","tiny","İlk olandan başlayarak sırayla dokun."));task.appendChild(box);
+    task.appendChild(h("p","tiny","En erken olandan başlayıp sırayla dokun."));task.appendChild(box);
     const b=h("button","btn","Kontrol et");b.disabled=DS.seq.length<os.length;b.onclick=()=>{let k=0;while(k<os.length&&DS.seq[k]===os[k])k++;if(k===os.length)return dosRight(d,x);
       DS.seq=DS.seq.slice(0,k);dosWrong(k?"İlk "+k+" tanesi doğru sırada, gerisine yeniden bak.":"İlk olay bu değil.");};task.appendChild(b);}
   /* telefonda sekme değiştirmeden defterine bakabilsin */
@@ -229,12 +229,12 @@ function dosReport(d,s,c){
   ab.onclick=()=>{miss().forEach(w=>S.custom.push({fr:w[0],tr:w[1],ex:w[2],exTr:w[3]}));save();set();};set();c.appendChild(ab);
   /* öneri yalnızca gözlenen zorluğa dayanır; ölçülmeyen konu eksik gibi sunulmaz */
   {const w={};(s.res||[]).forEach((r,i)=>{const b=(d.steps[i]||{}).b;if(b&&r)w[b]=(w[b]||0)+r;});const b=Object.keys(w).sort((a,z)=>w[z]-w[a])[0];
-    if(b)c.appendChild(h("p","tnote","Bu dosyada en çok burada destek aldın: <b>"+SKILLS[b]+"</b>."));}
+    if(b)c.appendChild(h("p","tnote","En çok ipucu kullandığın beceri: <b>"+SKILLS[b]+"</b>."));}
   const hard=(s.mk||[]).filter(q=>TOPICS[q]),k=hard[0]||d.topics.slice().sort((a,b)=>(S.top[a]?recent(a):1)-(S.top[b]?recent(b):1))[0],tq=h("button","btn ghost","5 soru: "+TOPICS[k]);
-  c.appendChild(h("p","lead",(hard.length?"En çok burada takıldın: ":"Bu dosyada en çok geçen konu: ")+"<b>"+topH(k)+"</b>. Beş soruyla "+(hard.length?"üstünden geç.":"pekiştirebilirsin.")));tq.onclick=()=>startQuiz("top:"+k);c.appendChild(tq);
+  c.appendChild(h("p","lead",(hard.length?"En çok burada takıldın: ":"Bu dosyada en sık karşına çıkan konu: ")+"<b>"+topH(k)+"</b>. Beş soruyla "+(hard.length?"üstünden geç.":"pekiştirebilirsin.")));tq.onclick=()=>startQuiz("top:"+k);c.appendChild(tq);
   {const g=GAZ.findIndex(x=>x.id===d.id),gs=g<0?"":gazState(GAZ[g]);
    if(/new|read|olay|week/.test(gs)){const b=h("button","btn ghost",gs==="new"?"Kasabanın gazetesi bu olayı yazdı, haberi oku":"Gazetedeki haberine dön");b.type="button";b.onclick=()=>openRead("gaz",g);c.appendChild(b);}
-   if(gs==="wait")c.appendChild(h("p","tnote","<span class=\"fr\" lang=\"fr\">Le Petit Belle-Rive</span> bu olayı yarın yazacak. Haberin altında, aynı düşünceyi başka bir olayda deneyen kısa bir soru da olacak."));}
+   if(gs==="wait")c.appendChild(h("p","tnote","<span class=\"fr\" lang=\"fr\">Le Petit Belle-Rive</span> bu olayı yarın yazacak. Haberin altında, öğrendiğini başka bir olayda deneyebileceğin kısa bir soru da olacak."));}
   c.appendChild(trBlock({s:d.s},"Dosyanın Türkçesi"));
   const i=DOSSIERS.indexOf(d),n=DOSSIERS.findIndex((x,j)=>j!==i&&!dosDone(x));
   if(n>=0){const b=h("button","btn ghost","Sıradaki dosya: ");b.appendChild(h("span","fr",esc(DOSSIERS[n].title)));b.onclick=()=>{DS=null;rOpen=n;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);}
@@ -249,9 +249,9 @@ function dosList(item){
   [["dos","Dosyalar"],["harita","Harita"],["kisi","Kişiler"],["gaz","Gazete"]].forEach(o=>{const b=h("button",rSub===o[0]?"on":"",o[1]);b.type="button";b.setAttribute("aria-pressed",rSub===o[0]);b.onclick=()=>{rSub=o[0];vRead();};sg.appendChild(b);});view.appendChild(sg);
   if(rSub==="harita")return vMap();if(rSub==="kisi")return vPeople();if(rSub==="gaz")return gazList();
   view.appendChild(h("p","lead","Belle-Rive, nehir kıyısında küçük bir kasaba. Belgeleri oku, ifadeleri karşılaştır, olayı çöz."));
-  if(!UN&&!Object.keys(S.dos).length)view.appendChild(h("p","tnote","Giriş’i bitirince daha rahat okursun. Merak ediyorsan ilk dosya kısa: bilmediğin kelimeye dokun, çevirisi çıkar."));
+  if(!UN&&!Object.keys(S.dos).length)view.appendChild(h("p","tnote","İlk dosya yaklaşık 5 dakika sürer. Bilmediğin kelimeye dokunup anlamına bakabilirsin. Giriş’i bitirdikten sonra daha kolay gelir."));
   const g=h("div","dgrid");DOSSIERS.forEach(d=>g.appendChild(dosCard(d)));view.appendChild(g);
-  view.appendChild(h("h2","lsec","Kısa vakalar"));view.appendChild(h("p","lead","Üç ifade, bir yalan. Her biri iki üç dakika sürer."));
+  view.appendChild(h("h2","lsec","Kısa vakalar"));view.appendChild(h("p","lead","Üç ifade, bir yalan. Her biri 2-3 dakika sürer."));
   CASES.forEach((c,i)=>{const r=S.alibi[c.id];item(c.title,"★".repeat(c.lv)+"☆".repeat(3-c.lv)+" · "+c.sub,r?"çözüldü":"yeni",r,i);});
 }
 /* ---- harita ekranı (çizim: js/carte.js) ---- */
@@ -306,7 +306,7 @@ const gazDue=()=>GAZ.map((g,i)=>({g,i,x:gazEv(g)})).filter(q=>/olay|week/.test(g
 function gazHead(n){return "<p class=\"mast\" lang=\"fr\">Le Petit Belle-Rive</p><p class=\"mastl\"><span lang=\"fr\">Le journal de la ville</span><span>"+n+"</span></p>";}
 function gazList(){
   const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new|week|olay/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
-  c.appendChild(h("p","lead","Çözdüğün dosyalar kasabanın gazetesinde haber olur: ilk gün çözdüklerin hemen, sonrakiler ertesi gün. Ertesi gün ve bir hafta sonra haberin altına yeni bir olay eklenir."));
+  c.appendChild(h("p","lead","Çözdüğün dosyalar kasabanın gazetesinde haber olur: ilk gün çözdüklerin hemen, sonrakiler ertesi gün yayımlanır. Dosyayı çözdükten bir gün ve bir hafta sonra haberin altında yeni bir soru açılır."));
   {const n=GAZ.filter(g=>tfNext(g)>=0&&!/lock|wait/.test(gazState(g))).length;if(n)c.appendChild(h("p","tnote",n+" yeni olay seni bekliyor."));}
   /* tanıtım sayısı: ilk dosyadan önce de gazetenin ne olduğu görülür */
   if(!GAZ.some(g=>!/lock|wait/.test(gazState(g)))){const a=h("article","gaz0","<small>Tanıtım sayısı</small><h2 class=\"fr\" lang=\"fr\">"+esc(GAZ0.title)+"</h2><p class=\"fr gtx\" lang=\"fr\">"+GAZ0.s.map((x,i)=>gloss(x.fr,i)).join(" ")+"</p>");glossBind(a,GAZ0);a.appendChild(trBlock(GAZ0,"Türkçesi"));c.appendChild(a);}
@@ -328,13 +328,13 @@ function vGaz(g){
 function tfWhen(g){const x=gazEv(g),t=today();if(!x)return "Bu dosyanın iki olayını da çözdün.";return x.d<=t+1?"Yarın bu haberin altında yeni bir olay seni bekliyor.":"Sıradaki yeni olay "+dayTr(x.d)+" günü açılacak.";}
 /* yeni olay: dosyadaki düşünceyi başka bir durumda sorar */
 function tfCard(g,n){
-  const x=TF[g.id][n],T0={s:[{fr:x.c,tr:x.ct}]},c=h("section","card tfc","<h2>"+(n?"Bir hafta sonra, yeni bir olay":"Yeni bir olay")+"</h2><p class=\"lead\">"+(n?"Geçen haftaki dosyanın düşüncesi duruyor mu?":"Dosyadaki düşünceyi burada dene.")+"</p><p class=\"fr casep\" lang=\"fr\">"+gloss(x.c,0)+"</p>");glossBind(c,T0);
+  const x=TF[g.id][n],T0={s:[{fr:x.c,tr:x.ct}]},c=h("section","card tfc","<h2>"+(n?"İkinci yeni olay":"Yeni bir olay")+"</h2><p class=\"lead\">"+(n?"Dosyada öğrendiğini yeni bir olayda bir daha dene.":"Dosyada öğrendiğini burada dene.")+"</p><p class=\"fr casep\" lang=\"fr\">"+gloss(x.c,0)+"</p>");glossBind(c,T0);
   c.appendChild(qEl({t:"m",k:x.k||"lec",q:x.q,o:x.o.split("|"),a:0,e:x.e,hint:x.h,from:"v:"+g.id+n},ok=>{const r=(S.tf[g.id]||[]).slice();r[n]={d:today(),ok:ok?1:0};for(let i=0;i<n;i++)if(!r[i])r[i]={d:0,ok:0};S.tf[g.id]=r;skill(x.b,ok);did("read",{m:"gaz",id:g.id});save();c.appendChild(h("p","tiny",x.ct));c.appendChild(h("p","tnote",tfWhen(g)));const q=gazDue()[0];if(q){const b=h("button","btn ghost","Bekleyen olay: ");b.type="button";b.appendChild(h("span","fr",esc(q.g.title)));b.onclick=()=>openRead("gaz",q.i);c.appendChild(b);}}));return c;}
-function tfOld(g,n,r){const x=TF[g.id][n],d=h("details","card");d.innerHTML="<summary>"+(n?"Bir hafta sonraki olay":"Yeni olay")+"<span>"+(r.ok?"doğru bildin":"yanlış bildin")+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(plainFr(x.c))+"</p><p class=\"tiny\">"+x.ct+"</p><p><span class=\"fr\" lang=\"fr\">"+x.q+"</span><br>→ <b class=\"fr\" lang=\"fr\">"+esc(x.o.split("|")[0])+"</b></p><p class=\"tiny\">"+x.e+"</p>";return d;}
+function tfOld(g,n,r){const x=TF[g.id][n],d=h("details","card");d.innerHTML="<summary>"+(n?"İkinci yeni olay":"Yeni olay")+"<span>"+(r.ok?"doğru bildin":"yanlış bildin")+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(plainFr(x.c))+"</p><p class=\"tiny\">"+x.ct+"</p><p><span class=\"fr\" lang=\"fr\">"+x.q+"</span><br>→ <b class=\"fr\" lang=\"fr\">"+esc(x.o.split("|")[0])+"</b></p><p class=\"tiny\">"+x.e+"</p>";return d;}
 /* günün vakası: yarım dosya, yoksa kısa vakalarla dönüşümlü yeni dosya */
 function dosDaily(){
   const gi=GAZ.findIndex(g=>gazState(g)==="new");if(gi>=0)return ["gaz",gi,"Gazeteyi oku",GAZ,3];
-  const gw=gazDue()[0];if(gw)return ["gaz",gw.i,gw.x.n?"Geçen haftanın dosyasından bir soru":gazT(gw.g.id)===today()-1?"Dünkü dosyadan yeni bir olay":"Çözdüğün dosyadan yeni bir olay",GAZ,1];
+  const gw=gazDue()[0];if(gw)return ["gaz",gw.i,gw.x.n&&today()-gazT(gw.g.id)<14?"Geçen haftaki dosyayla ilgili yeni bir soru":gazT(gw.g.id)===today()-1?"Dünkü dosyayla ilgili yeni bir soru":"Çözdüğün dosyayla ilgili yeni bir soru",GAZ,1];
   const half=DOSSIERS.findIndex(d=>S.dos[d.id]&&!S.dos[d.id].done&&!S.dos[d.id].first);if(half>=0)return ["dos",half,"Dosyaya devam et",DOSSIERS,DOSSIERS[half].min];
   const nd=DOSSIERS.findIndex(d=>!S.dos[d.id]),nc=CASES.findIndex(c=>!S.alibi[c.id]),a=DOSSIERS.filter(d=>S.dos[d.id]).length,b=Object.keys(S.alibi).length;
   return nd>=0&&(nc<0||b>=2*a)?["dos",nd,"Bir dosya çöz",DOSSIERS,DOSSIERS[nd].min]:["ali",nc,"Bir vaka çöz",CASES,4];

@@ -25,7 +25,7 @@
   window.buvardOffline=el=>{
     const say=(t,b)=>{el.textContent=t;if(b){const x=document.createElement("button");x.type="button";x.className="back";x.textContent="Yeniden dene";x.onclick=()=>{el.textContent="İndiriliyor…";fill(el);};el.append(" ",x);}};
     const ask=(m,f)=>navigator.serviceWorker.getRegistration().then(r=>{const w=r&&r.active;if(!w)return f(null);const c=new MessageChannel(),t=setTimeout(()=>f(null),8000);c.port1.onmessage=e=>{clearTimeout(t);f(e.data);};w.postMessage(m,[c.port2]);}).catch(()=>f(null));
-    const show=d=>{if(!d)say(failed?"İnternetsiz kullanım için indirme tamamlanamadı.":"İnternetsiz kullanım hazırlanıyor.",true);else if(d.n<d.m)say("İnternetsiz kullanım için "+(d.m-d.n)+" dosya eksik.",true);else say("İnternetsiz kullanıma hazır.");};
+    const show=d=>{if(!d)say(failed?"Çevrimdışı kullanım için gereken dosyalar indirilemedi. Bağlantını kontrol et.":"Çevrimdışı kullanım hazırlanıyor.",true);else if(d.n<d.m)say("Çevrimdışı kullanım için "+(d.m-d.n)+" dosya eksik.",true);else say("Çevrimdışı kullanıma hazır.");};
     const fill=()=>ask("TAMAMLA",d=>{if(d)return show(d);navigator.serviceWorker.register("sw.js").then(()=>setTimeout(()=>ask("HAZIR",show),3000)).catch(()=>{failed=true;show(null);});});
     ask("HAZIR",show);};
   window.addEventListener("load",()=>{

@@ -134,7 +134,7 @@ const VOCAB0=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR0=[
-{id:"etre",tt:"Ben öğrenciyim",title:"être",sub:"Kim, nereli ve nasıl olduğunu söylemek.",
+{id:"etre",tt:"Ben öğrenciyim",title:"être",sub:"Kim olduğunu, nereli olduğunu ve nasıl biri olduğunu söylemek.",
  html:`<p>Türkçede “yorgunum” derken olmak fiilini eke gizleriz. Fransızcada ayrı bir kelimedir ve hiç düşmez: <em>Je <b>suis</b> fatigué.</em></p>
  <div class="tw"><table><tr><th>Kişi</th><th>être</th><th>Türkçesi</th></tr>
  <tr><td>ben</td><td class="fr">je <b>suis</b></td><td>-im</td></tr>
@@ -159,7 +159,7 @@ const GRAMMAR0=[
  {t:"w",q:"Tamamla: Tu ___ en retard.",a:["es"],e:"tu ile es gelir."},
  {t:"w",q:"Fransızca yaz: Ben öğrenciyim. (erkek)",a:["Je suis étudiant."],e:"Meslekten önce un gelmez."},
  {t:"m",q:"Hangisi doğru: O (kadın) doktor.",o:["Elle est médecin.","Elle est une médecin.","Elle a médecin."],a:0,e:"Meslek être ile ve tanımlıksız söylenir."}]},
-{id:"avoir",tt:"Kardeşim var",title:"avoir",sub:"Neyin olduğunu ve yaşını söylemek.",
+{id:"avoir",tt:"Kardeşim var",title:"avoir",sub:"Yaşını ve nelere sahip olduğunu söylemek.",
  html:`<p>Türkçede “kardeşim var” deriz. Fransızcada “bir kardeşe sahibim” denir: <em>J'<b>ai</b> un frère.</em></p>
  <div class="tw"><table><tr><th>Kişi</th><th>avoir</th><th>Örnek</th></tr>
  <tr><td>ben</td><td class="fr">j'<b>ai</b></td><td class="fr">j'ai un chat</td></tr>
@@ -279,7 +279,7 @@ const GRAMMAR0=[
  {t:"m",q:"___ est-ce ? C'est mon frère.",o:["Qui","Où","Combien"],a:0,e:"Cevap bir kişi: qui."},
  {t:"m",q:"___ tu ne viens pas ? Parce que je suis malade.",o:["Pourquoi","Combien","Qui"],a:0,e:"Cevap parce que ile başlıyor: pourquoi."},
  {t:"w",q:"Tamamla: ___ ça va ? (nasıl)",a:["Comment"],e:"Comment ça va ? Nasılsın?"}]},
-{id:"mon",tt:"Benim, senin, onun",title:"mon, ma, mes",sub:"Kimin olduğunu söylemek: annem, senin çantan, onların evi.",
+{id:"mon",tt:"Benim, senin, onun",title:"mon, ma, mes",sub:"Bir şeyin kime ait olduğunu söylemek: annem, senin çantan, onların evi.",
  html:`<p>Türkçede “annem” derken sona ek getiririz. Fransızcada isimden önce ayrı bir kelime gelir ve <b>sahibine değil, isme</b> uyar.</p>
  <div class="tw"><table><tr><th></th><th>Eril</th><th>Dişil</th><th>Çoğul</th></tr>
  <tr><td>benim</td><td class="fr"><b>mon</b> père</td><td class="fr"><b>ma</b> mère</td><td class="fr"><b>mes</b> parents</td></tr>
