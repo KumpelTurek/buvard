@@ -128,3 +128,16 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 .lesson td.on{background:var(--accent-soft)}
 .fgrid mark{font-weight:700}
 .lesson .dene{background:var(--paper);border:1px solid var(--line-soft);border-left:3px solid var(--sec);border-radius:0 4px 4px 0;padding:12px 14px 14px;margin:6px 0}
+
+/* ilk açılıştaki iki seçenek: tamamı dokunulan iki kart */
+.plan.start{display:grid;gap:12px;margin-top:12px}.plan.start li{border:0}.start button{width:100%;padding:14px 16px;border:1px solid var(--ctl);border-radius:6px;background:var(--card);gap:12px}.start button:hover{border-color:var(--accent)}.start button:active{background:var(--facts-bg,var(--card));transform:translateY(1px)}
+@media (min-width:960px){.plan.start{grid-template-columns:1fr 1fr;max-width:760px}}
+/* aramadan gelinen çekim */
+.hitp{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}.hit{display:none}
+.okn small{font-family:var(--ui);font-size:.72em;margin-left:8px;color:var(--muted)}
+.trow .sup{font-size:.82rem;color:var(--muted)}
+/* hareketi kapatan ayar */
+:root[data-dur] *{animation:none!important;transition:none!important}
+/* dar ekranda kısayol satırı yer kaplamaz, tuşlar yine çalışır */
+@media (max-width:720px){.keys{display:none!important}}
+.start button small{line-height:1.4}.start li{display:flex}.hero .start+.tiny{margin-top:12px}

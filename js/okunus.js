@@ -25,7 +25,11 @@ const ADJ2=/^(\S+) \/ (\S+)$/,ADJE=/^(\S+)\(e\)$/;
 const frHtml=s=>ADJ2.test(s)?s.replace(ADJ2,(m,a,b)=>"<span class=\"ar-m\">"+esc(a)+"</span> / <span class=\"ar-f\">"+esc(b)+"</span>"):ADJE.test(s)?s.replace(ADJE,(m,a)=>esc(a)+"<span class=\"ar-f\">(e)</span>"):s.split(" / ").map(p=>{const g=genOf(p),m=/^(une?|l[ea]s?) |^l'/.exec(p);return g&&m?"<span class=\"ar-"+g+"\">"+m[0]+"</span>"+esc(p.slice(m[0].length)):esc(p);}).join(" / ");
 const genTag=s=>{const d=ADJE.test(s)?"dişili <span class=\"fr\" lang=\"fr\">"+esc(s.replace(ADJE,"$1e"))+"</span>":!DISI[s]?"":DISI[s]==="="?"dişili aynı":DISI[s]==="-"?"yalnızca dişil":"dişili <span class=\"fr\" lang=\"fr\">"+DISI[s]+"</span>";
   if(d)return "<span class=\"gen\"><i class=\"ar-f\">"+d+"</i></span>";if(ADJ2.test(s))return "<span class=\"gen\"><i class=\"ar-m\">eril</i>, <i class=\"ar-f\">dişil</i></span>";const g=[...new Set(s.split(" / ").map(genOf).filter(Boolean))];return g.length?"<span class=\"gen\">"+g.map(x=>"<i class=\"ar-"+x+"\">"+(x==="m"?"eril":"dişil")+"</i>").join(", ")+"</span>":"";};
-function okLine(c){if(S.okn===0||!OKU[c.fr])return null;const b=h("button","okn",OKU[c.fr]);b.type="button";b.setAttribute("aria-label","Okunuşu: "+OKU[c.fr]+". Okunuş kurallarını aç");b.title="Okunuş kuralları";b.onclick=()=>{location.hash="okunus";};return b;}
+/* genizden okunan işaretler ilk karşılaşmada kısaca açıklanır */
+const okSign=c=>{const x=[...new Set((OKU[c.fr].match(/[õãẽö]\u0303?/g)||[]).filter(z=>z!=="ö"))];return S.cards[c.fr]||!x.length?"":" <small>"+x.join(", ")+": genizden</small>";};
+function okLine(c,open){if(S.okn===0||!OKU[c.fr])return null;
+  if(S.okn===2&&!open){const b=h("button","okn","Okunuşu göster");b.type="button";b.onclick=()=>{const y=okLine(c,1);b.replaceWith(y);if(KBD)y.focus();};return b;}
+  const b=h("button","okn",OKU[c.fr]+okSign(c));b.type="button";b.setAttribute("aria-label","Okunuşu: "+OKU[c.fr]+okSign(c).replace(/<\/?small>/g,"")+". Okunuş kurallarını aç");b.title="Okunuş kuralları";b.onclick=()=>{location.hash="okunus";};return b;}
 /* ---- derste ses: örnek cümlenin yanında küçük hoparlör, tablonun altında “Tabloyu dinle” ---- */
 const sayTxt=t=>t.replace(/\([^)]*\)/g,"").replace(/[→=+−…/]/g," ").replace(/\s+/g," ").trim();
 function lessonSound(c){

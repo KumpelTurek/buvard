@@ -178,3 +178,17 @@ const DERSADI={
  on:"le pronom on|on zamiri|",oblig:"l'obligation, l'interdiction|gereklilik ve yasak|",impe:"l'impératif|emir kipi|",subj:"le subjonctif présent|dilek ve gereklilik kipi|",
  neque:"la restriction|sınırlama|",sup:"le superlatif|en üstünlük derecesi|",ment:"les adverbes en -ment|-ment zarfları|"};
 ALLU.forEach(u=>u.grammar.forEach(l=>{l.ad=(DERSADI[l.id]||"").split("|");}));
+/* metni sonradan değişen sorular: [eski metin, yeni metin, doğru cevap]. Yanlışlarım'daki eski kayıt güncel soruya buradan bağlanır.
+   Yayımlanmış bir sorunun metni ya da cevabı değişirse buraya bir satır eklenir, test/davranis.test.js eksik bırakmaz */
+const ESKI={};[["Les enfants ___ peur de l'orage.", "Quand ils étaient petits, mes frères ___ peur de l'orage.", "avaient"],
+ ["À l'université, je ___ toujours à minuit.", "Quand j'étais à l'université, je ___ toujours à minuit.", "me couchais"],
+ ["Quand nous sommes arrivés, il ___.", "Quand nous sommes arrivés, il ___ déjà.", "pleuvait"],
+ ["Il ___ très froid ce matin-là, alors j'ai mis mon manteau.", "Quand je suis sorti ce matin-là, il ___ très froid.", "faisait"],
+ ["Ce jour-là, il ___ beau et les oiseaux ___.", "Quand je me suis réveillé, il ___ beau et les oiseaux ___.", "faisait … chantaient"],
+ ["— Je n'aime pas le brouillard. — ___", "— Je n'aime pas le brouillard. — ___ (aynı fikirde)", "Moi non plus."],
+ ["J'ai travaillé dans cette entreprise ___ cinq ans, puis j'ai changé de métier.", "J'ai travaillé dans cette entreprise ___ cinq ans, de 2015 à 2020.", "pendant"],
+ ["Je vais à la bibliothèque à 9 h et j'___ reviens à midi.", "J'arrive à la bibliothèque à 9 h et j'___ sors à midi.", "en"],
+ ["— Je ne veux pas y aller. — ___", "— Je ne veux pas y aller. — ___ (aynı fikirde)", "Moi non plus."],
+ ["Le festival dure ___ cinq jours.", "Le concert a duré ___ trois heures.", "pendant"],
+ ["Il ___ beau, alors nous sommes sortis.", "Quand nous sommes sortis, il ___ beau.", "faisait"],
+ ["Quand tu (arriver) ___ à la gare, envoie-moi un message.", "Quand tu (arriver, futur) ___ à la gare, envoie-moi un message.", "arriveras"]].forEach(x=>{ESKI[x[0]+"\t"+x[2]]=x[1]+"\t"+(x[3]||x[2]);});

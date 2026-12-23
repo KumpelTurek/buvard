@@ -15,7 +15,7 @@ function vKalem(){
     if(wk&&S.pk[wk][0]<S.pk[wk][1])view.appendChild(h("p","tnote","En çok takıldığın tür: <b>"+esc(wk)+"</b>, ilk seferde "+S.pk[wk][0]+" / "+S.pk[wk][1]+"."));
     /* yarım bırakılan defter: sayfadan çıksan da kaldığın yerden sürer */
     const half=n=>{const q=PK||DR0.pk;return !!q&&q.id===n.id&&q.x&&q.lv===lv&&!q.end&&Object.keys(q.f).length<n.e.length&&(Object.keys(q.f).length>0||Object.keys(q.x).length>0);};
-    NOTES.forEach((n,i)=>{if(!lv&&!n.e.length)return;const r=S.pen[n.id],hf=half(n),b=h("button","litem","<strong class=\"fr\" lang=\"fr\">"+esc(n.title)+"</strong><span class=\"pill"+(r?" on":"")+"\">"+(hf?"devam et":r?(lv?"bitti":r.s+" / "+r.n):"yeni")+"</span><small>"+n.who+(lv?" · "+esc(n.tr):" · "+n.e.length+" hata · "+[...new Set(n.e.map(e=>e.k.toLocaleLowerCase("tr-TR").replace("türkçe","Türkçe")))].join(", "))+"</small>");
+    NOTES.forEach((n,i)=>{if(!lv&&!n.e.length)return;const r=S.pen[n.id],hf=half(n),b=h("button","litem","<strong class=\"fr\" lang=\"fr\">"+esc(n.title)+"</strong><span class=\"pill"+(r?" on":"")+"\">"+(hf?"devam et":!r?"yeni":(r.l||0)<lv?(["kolayda bitti","ortada bitti"][r.l||0]):lv?"bitti":r.s+" / "+r.n)+"</span><small>"+n.who+(lv?" · "+esc(n.tr):" · "+n.e.length+" hata · "+[...new Set(n.e.map(e=>e.k.toLocaleLowerCase("tr-TR").replace("türkçe","Türkçe")))].join(", "))+"</small>");
       b.onclick=()=>{pOpen=i;if(!hf)PK=null;vKalem();view.parentElement.scrollTop=0;};view.appendChild(b);});
     return;}
   /* PK.x[i]: her hatanın kendi geçmişi (hit yanlış denendi, help yardım alındı, bad kapanan şıklar, txt yazılan).
@@ -72,7 +72,7 @@ function vKalem(){
   if(over)c.appendChild(trBlock({s:n.s.map(s=>({tr:s[1]}))},"Notun Türkçesi"));
   draftSave();
 }
-function penEnd(n){const old=S.pen[n.id],N=n.e.length;S.pen[n.id]=N?{s:Math.max(PK.ok,old?old.s:0),n:N}:{s:1,n:1};}
+function penEnd(n){const old=S.pen[n.id],N=n.e.length;S.pen[n.id]=Object.assign(N?{s:Math.max(PK.ok,old?old.s:0),n:N}:{s:1,n:1},{l:Math.max(PK.lv,old&&old.l||0)});}
 /* to: klavyeyle gelindiyse odak nereye geçsin: "pencil" düzeltme kutusu, "word" metindeki kelime */
 function kalRe(show,to){const m=view.parentElement,y=m.scrollTop;vKalem();m.scrollTop=y;
   if(KBD){const q=to==="word"?view.querySelector(".note .wd[tabindex=\"0\"]"):[...view.querySelectorAll(".pencil .opt,.pencil input,.pencil .btn")].find(b=>!b.disabled);if(q)q.focus({preventScroll:true});}

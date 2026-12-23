@@ -56,3 +56,5 @@ function conj(inf,rf){const v=verbRec(inf),e=rf||v[5]==="e",pr=v[0].split(" "),i
 function endOf(forms,j){if(j===1)return null;if(j===0){let k=0;const a=forms[0];while(k<a.length&&forms.every(f=>f[k]===a[k]))k++;return k>1?forms.map(f=>f.length-k):null;}
   return (j===2?"ais ais ait ions iez aient":"ai as a ons ez ont").split(" ").map(x=>x.length);}
 const jeOf=(p,f)=>p==="je"&&/^[aeiouhéèêâîôû]/i.test(f)?"j'":p+" ";
+/* kartı olmayan ama aramada çıkması gereken günlük dönüşlü fiiller */
+const DONUSLU=[["lever","(yataktan) kalkmak"],["coucher","yatmak, uyumaya gitmek"],["réveiller","uyanmak"],["laver","yıkanmak"],["habiller","giyinmek"],["promener","gezinmek, yürüyüş yapmak"],["dépêcher","acele etmek"],["appeler","adı … olmak"]];

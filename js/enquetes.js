@@ -133,7 +133,7 @@ function dosRight(d,x,gave){
   if(!gave&&!DS.again&&x.t!=="show"){if(!first)bump(k,false);else if(DS.hint)S.help[k]=(S.help[k]||0)+1;else bump(k,true);}
   if(!DS.again&&x.t!=="show")skill(x.b,alone);
   const s=dosSet(d,q=>{q.st=i+1;delete q.cur;delete q.up;(q.res=q.res||[])[i]=x.t==="show"?null:alone?0:gave?2:1;if(alone)q.ok++;else if(gave)q.sol=(q.sol||0)+1;else q.as=(q.as||0)+1;if(!alone&&x.k&&!(q.mk=q.mk||[]).includes(x.k))q.mk.push(x.k);
-    if(q.st===d.steps.length){q.done=today();if(!q.first)q.first={ok:q.ok,h:q.h,sol:q.sol||0,d:q.done};did("read",{m:"dos",id:d.id});}});
+    if(q.st===d.steps.length){q.done=today();if(!q.first)q.first={ok:q.ok,h:q.h,sol:q.sol||0,d:q.done,n:q.st};did("read",{m:"dos",id:d.id});}});
   DS.gave=gave;
   DS.last=i;DS.msg="";d.docs.forEach(y=>{if((y.after||0)===s.st&&s.st>0)DS.open[y.id]=1;});
   dosKeep();dosDraw();dosBook();dosSeg();dosTask();
@@ -215,10 +215,11 @@ function dosReport(d,s,c){
   c.classList.add("solved");
   c.insertAdjacentHTML("beforeend","<div class=\"stamp\" lang=\"fr\" aria-hidden=\"true\"><span>Dossier</span><span>clos</span></div><h2>Dosya kapandı</h2><p class=\"fr casep\">"+d.end.map(l=>gloss(l.fr,l.i)).join(" ")+"</p>");
   glossBind(c,d);
-  const N=d.steps.length,sol=s.sol||0,mn=Math.max(1,Math.round((s.sec||0)/60)),cell=(a,b)=>"<div><dt>"+a+"</dt><dd>"+b+"</dd></div>";
+  const N=s.n||d.steps.length,sol=s.sol||0,mn=Math.max(1,Math.round((s.sec||0)/60)),cell=(a,b)=>"<div><dt>"+a+"</dt><dd>"+b+"</dd></div>";
   c.appendChild(h("dl","rep",cell("Kendi başına",s.ok+" / "+N)+cell("Destekle",s.as||Math.max(0,N-s.ok-sol))+(sol?cell("Çözüme bakarak",sol):"")+cell("İpucu",s.h)+cell("Süre",mn+" dk")));
+  if(s.n)c.appendChild(h("p","tnote","Sen çözdükten sonra bu dosyaya "+(d.steps.length-s.n)+" görev eklendi. Sonucun olduğu gibi duruyor, yenisi için dosyayı baştan çözebilirsin."));
   if(s.h0!=null)c.appendChild(h("p","",s.h0===d.th?"İlk tahminin tuttu: “"+HYP[d.th]+"”":"İlk tahminin “"+HYP[s.h0]+"” idi. Gerçek: “"+HYP[d.th]+"”"));
-  if(s.first&&s.first.d!=null&&DS.again)c.appendChild(h("p","tiny","İlk çözüşün: "+s.first.ok+" / "+N));
+  if(s.first&&s.first.d!=null&&DS.again)c.appendChild(h("p","tiny","İlk çözüşün: "+s.first.ok+(s.first.n?" / "+s.first.n:" görev kendi başına")));
   {const l=dosLine(d,d.cl[0]);c.appendChild(h("h3","","Kararı değiştiren satır"));c.appendChild(h("div","keyl","<small>"+l.doc.t+"</small><p class=\"fr\" lang=\"fr\">"+esc(dosTxt(l.l))+"</p><p>"+d.cl[1]+"</p>"));}
   c.appendChild(h("h3","","Gerçekte ne oldu?"));c.appendChild(h("ol","tlog",d.time.map(t=>"<li><b>"+esc(t[0])+"</b><span class=\"fr\" lang=\"fr\">"+esc(t[1])+"</span></li>").join("")));
   c.appendChild(h("h3","","Tanıştıkların"));const pw=h("div","faces");d.who.forEach(id=>{const p=PEOPLE.find(q=>q.id===id),b=h("button","face",portrait(p)+"<span>"+esc(p.n.split(" ")[0])+"</span>");b.type="button";b.onclick=()=>{rSub="kisi";pSel=id;rOpen=-1;rMode="ali";DS=null;vRead();view.parentElement.scrollTop=0;};pw.appendChild(b);});c.appendChild(pw);
@@ -232,7 +233,7 @@ function dosReport(d,s,c){
   const hard=(s.mk||[]).filter(q=>TOPICS[q]),k=hard[0]||d.topics.slice().sort((a,b)=>(S.top[a]?recent(a):1)-(S.top[b]?recent(b):1))[0],tq=h("button","btn ghost","5 soru: "+TOPICS[k]);
   c.appendChild(h("p","lead",(hard.length?"En çok burada takıldın: ":"Bu dosyada en çok geçen konu: ")+"<b>"+topH(k)+"</b>. Beş soruyla "+(hard.length?"üstünden geç.":"pekiştirebilirsin.")));tq.onclick=()=>startQuiz("top:"+k);c.appendChild(tq);
   {const g=GAZ.findIndex(x=>x.id===d.id),gs=g<0?"":gazState(GAZ[g]);
-   if(gs==="new"||gs==="read"){const b=h("button","btn ghost",gs==="new"?"Kasabanın gazetesi bu olayı yazdı, haberi oku":"Gazetedeki haberine dön");b.type="button";b.onclick=()=>openRead("gaz",g);c.appendChild(b);}
+   if(/new|read|olay|week/.test(gs)){const b=h("button","btn ghost",gs==="new"?"Kasabanın gazetesi bu olayı yazdı, haberi oku":"Gazetedeki haberine dön");b.type="button";b.onclick=()=>openRead("gaz",g);c.appendChild(b);}
    if(gs==="wait")c.appendChild(h("p","tnote","<span class=\"fr\" lang=\"fr\">Le Petit Belle-Rive</span> bu olayı yarın yazacak. Haberin altında, aynı düşünceyi başka bir olayda deneyen kısa bir soru da olacak."));}
   c.appendChild(trBlock({s:d.s},"Dosyanın Türkçesi"));
   const i=DOSSIERS.indexOf(d),n=DOSSIERS.findIndex((x,j)=>j!==i&&!dosDone(x));
@@ -295,34 +296,43 @@ function vPeople(){
 }
 /* ---- kasaba gazetesi: çözülen dosya ertesi gün haber olur. İlk gün çözülenler beklemez, ödülü o gün gelir ---- */
 const gazT=id=>{const q=S.dos[id]||{};return (q.first||{}).d||q.done||0;},gazDay0=()=>Math.min(...DOSSIERS.map(d=>gazT(d.id)||1e9));
-function gazState(g){const s=S.dos[g.id];if(!s||!(s.done||s.first))return "lock";const t=gazT(g.id);return t>=today()&&t!==gazDay0()?"wait":!S.gaz[g.id]?"new":tfNext(g)===1?"week":"read";}
-/* sıradaki yeni olay sorusu: 0 haberle birlikte, 1 dosya çözüldükten yedi gün sonra (ilkiyle aynı gün değil), -1 yok */
-function tfNext(g){const s=S.dos[g.id]||{},t=(s.first||{}).d||s.done||today(),r=S.tf[g.id]||[];return !r[0]?0:!r[1]&&today()-t>=7&&(r[0].d||0)<today()?1:-1;}
+function gazState(g){const s=S.dos[g.id];if(!s||!(s.done||s.first))return "lock";const t=gazT(g.id);return t>=today()&&t!==gazDay0()?"wait":!S.gaz[g.id]?"new":["olay","week"][tfNext(g)]||"read";}
+/* sıradaki yeni olay: n = 0 dosyanın ertesi günü, 1 yedinci gün (ilki geciktiyse ondan sonraki gün); d açılacağı gün. Haberin okunmasından bağımsızdır */
+function gazEv(g){const t=gazT(g.id),r=S.tf[g.id]||[];return !t||r[1]?null:!r[0]?{n:0,d:t+1}:{n:1,d:Math.max(t+7,(r[0].d||0)+1)};}
+/* bugün çözülebilecek olay: 0, 1 ya da -1 */
+function tfNext(g){const x=gazEv(g);return x&&x.d<=today()?x.n:-1;}
+/* bekleyen olaylar, en çok geciken önce */
+const gazDue=()=>GAZ.map((g,i)=>({g,i,x:gazEv(g)})).filter(q=>/olay|week/.test(gazState(q.g))).sort((a,b)=>a.x.d-b.x.d);
 function gazHead(n){return "<p class=\"mast\" lang=\"fr\">Le Petit Belle-Rive</p><p class=\"mastl\"><span lang=\"fr\">Le journal de la ville</span><span>"+n+"</span></p>";}
 function gazList(){
-  const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new|week/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
-  c.appendChild(h("p","lead","Çözdüğün dosyalar kasabanın gazetesinde haber olur: ilk gün çözdüklerin hemen, sonrakiler ertesi gün."));
+  const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new|week|olay/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
+  c.appendChild(h("p","lead","Çözdüğün dosyalar kasabanın gazetesinde haber olur: ilk gün çözdüklerin hemen, sonrakiler ertesi gün. Ertesi gün ve bir hafta sonra haberin altına yeni bir olay eklenir."));
+  {const n=GAZ.filter(g=>tfNext(g)>=0&&!/lock|wait/.test(gazState(g))).length;if(n)c.appendChild(h("p","tnote",n+" yeni olay seni bekliyor."));}
   GAZ.forEach((g,i)=>{const st=gazState(g),d=DOSSIERS.find(x=>x.id===g.id);if(st==="lock"||st==="wait"){c.appendChild(h("div","gazi off","<strong>"+(st==="wait"?"Yarınki sayıda":"Henüz yazılmadı")+"</strong><small>"+(st==="wait"?"<span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasının haberi yazılıyor":"Önce <span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasını çöz")+"</small>"));return;}
-    const r=S.gaz[g.id],b=h("button","gazi","<strong class=\"fr\" lang=\"fr\">"+esc(g.title)+"</strong><small>"+g.sub+" · "+(st==="week"?"<b>yeni bir olay var</b>":r?r.s+" / "+r.n:"okunmadı")+"</small>");b.type="button";b.onclick=()=>{rMode="gaz";rOpen=i;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);});
+    const r=S.gaz[g.id],b=h("button","gazi","<strong class=\"fr\" lang=\"fr\">"+esc(g.title)+"</strong><small>"+g.sub+" · "+(r?"haber "+r.s+" / "+r.n:"okunmadı")+(tfNext(g)>=0?" · <b>yeni olay hazır</b>":"")+"</small>");b.type="button";b.onclick=()=>{rMode="gaz";rOpen=i;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);});
 }
 function vGaz(g){
   const back=h("button","back","← Gazete");back.onclick=()=>{rOpen=-1;rSub="gaz";vRead();};view.appendChild(back);
   const a=h("article","doc journal gazp",gazHead("par Noé Dubois")+"<h1 class=\"fr\" lang=\"fr\">"+esc(g.title)+"</h1>"),p=h("p","fr gtx",g.s.map(x=>gloss(x.fr,x.i)).join(" "));a.appendChild(p);glossBind(a,g);
   if(canSpeak)a.appendChild(sayBtn(g.s.map(x=>plainFr(x.fr)).join(" "),"Haberi dinle"));
   const ad=h("div","gad","<small>Küçük ilan</small><p class=\"fr\" lang=\"fr\">"+esc(g.ad[0])+"</p>"),t=h("button","back","Türkçesi");t.type="button";t.onclick=()=>t.replaceWith(h("p","tiny",g.ad[1]));ad.appendChild(t);a.appendChild(ad);
-  view.appendChild(a);const wk=S.gaz[g.id]&&tfNext(g)===1,R=h("div","dcol gzr");if(wk)R.appendChild(tfCard(g,1));R.appendChild(quizBlock(g,S.gaz));
-  [0,1].forEach(n=>{const r=(S.tf[g.id]||[])[n];if(r)R.appendChild(tfOld(g,n,r));else if(n===0){if(gazT(g.id)>=today())R.appendChild(h("p","tiny","Yarın bu haberin altında yeni bir olay seni bekliyor."));else R.appendChild(tfCard(g,0));}});
+  view.appendChild(a);const ev=tfNext(g),top=S.gaz[g.id]&&ev>=0,R=h("div","dcol gzr"),ec=ev>=0?tfCard(g,ev):null;if(top)R.appendChild(ec);R.appendChild(quizBlock(g,S.gaz));
+  if(ec&&!top)R.appendChild(ec);[0,1].forEach(n=>{const r=(S.tf[g.id]||[])[n];if(r)R.appendChild(tfOld(g,n,r));});if(!ec)R.appendChild(h("p","tiny",tfWhen(g)));
   view.appendChild(R);view.appendChild(trBlock(g,"Türkçesi"));
+  /* olay için gelindiyse doğrudan ona inilir */
+  if(top){const hd=ec.querySelector("h2");hd.tabIndex=-1;setTimeout(()=>{if(!hd.isConnected)return;ec.scrollIntoView({block:"start"});hd.focus({preventScroll:true});},0);}
 }
+/* sıradaki olayın günü */
+function tfWhen(g){const x=gazEv(g),t=today();if(!x)return "Bu dosyanın iki olayını da çözdün.";return x.d<=t+1?"Yarın bu haberin altında yeni bir olay seni bekliyor.":"Sıradaki yeni olay "+dayTr(x.d)+" günü açılacak.";}
 /* yeni olay: dosyadaki düşünceyi başka bir durumda sorar */
 function tfCard(g,n){
   const x=TF[g.id][n],T0={s:[{fr:x.c,tr:x.ct}]},c=h("section","card tfc","<h2>"+(n?"Bir hafta sonra, yeni bir olay":"Yeni bir olay")+"</h2><p class=\"lead\">"+(n?"Geçen haftaki dosyanın düşüncesi duruyor mu?":"Dosyadaki düşünceyi burada dene.")+"</p><p class=\"fr casep\" lang=\"fr\">"+gloss(x.c,0)+"</p>");glossBind(c,T0);
-  c.appendChild(qEl({t:"m",k:x.k||"lec",q:x.q,o:x.o.split("|"),a:0,e:x.e,hint:x.h,from:"v:"+g.id+n},ok=>{const r=(S.tf[g.id]||[]).slice();r[n]={d:today(),ok:ok?1:0};for(let i=0;i<n;i++)if(!r[i])r[i]={d:0,ok:0};S.tf[g.id]=r;skill(x.b,ok);if(n)did("read",{m:"gaz",id:g.id});save();c.appendChild(h("p","tiny",x.ct));}));return c;}
+  c.appendChild(qEl({t:"m",k:x.k||"lec",q:x.q,o:x.o.split("|"),a:0,e:x.e,hint:x.h,from:"v:"+g.id+n},ok=>{const r=(S.tf[g.id]||[]).slice();r[n]={d:today(),ok:ok?1:0};for(let i=0;i<n;i++)if(!r[i])r[i]={d:0,ok:0};S.tf[g.id]=r;skill(x.b,ok);did("read",{m:"gaz",id:g.id});save();c.appendChild(h("p","tiny",x.ct));c.appendChild(h("p","tnote",tfWhen(g)));const q=gazDue()[0];if(q){const b=h("button","btn ghost","Bekleyen olay: ");b.type="button";b.appendChild(h("span","fr",esc(q.g.title)));b.onclick=()=>openRead("gaz",q.i);c.appendChild(b);}}));return c;}
 function tfOld(g,n,r){const x=TF[g.id][n],d=h("details","card");d.innerHTML="<summary>"+(n?"Bir hafta sonraki olay":"Yeni olay")+"<span>"+(r.ok?"doğru bildin":"yanlış bildin")+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(plainFr(x.c))+"</p><p class=\"tiny\">"+x.ct+"</p><p><span class=\"fr\" lang=\"fr\">"+x.q+"</span><br>→ <b class=\"fr\" lang=\"fr\">"+esc(x.o.split("|")[0])+"</b></p><p class=\"tiny\">"+x.e+"</p>";return d;}
 /* günün vakası: yarım dosya, yoksa kısa vakalarla dönüşümlü yeni dosya */
 function dosDaily(){
   const gi=GAZ.findIndex(g=>gazState(g)==="new");if(gi>=0)return ["gaz",gi,"Gazeteyi oku",GAZ,3];
-  const gw=GAZ.findIndex(g=>gazState(g)==="week");if(gw>=0)return ["gaz",gw,"Geçen haftanın dosyasından bir soru",GAZ,1];
+  const gw=gazDue()[0];if(gw)return ["gaz",gw.i,gw.x.n?"Geçen haftanın dosyasından bir soru":gazT(gw.g.id)===today()-1?"Dünkü dosyadan yeni bir olay":"Çözdüğün dosyadan yeni bir olay",GAZ,1];
   const half=DOSSIERS.findIndex(d=>S.dos[d.id]&&!S.dos[d.id].done&&!S.dos[d.id].first);if(half>=0)return ["dos",half,"Dosyaya devam et",DOSSIERS,DOSSIERS[half].min];
   const nd=DOSSIERS.findIndex(d=>!S.dos[d.id]),nc=CASES.findIndex(c=>!S.alibi[c.id]),a=DOSSIERS.filter(d=>S.dos[d.id]).length,b=Object.keys(S.alibi).length;
   return nd>=0&&(nc<0||b>=2*a)?["dos",nd,"Bir dosya çöz",DOSSIERS,DOSSIERS[nd].min]:["ali",nc,"Bir vaka çöz",CASES,4];

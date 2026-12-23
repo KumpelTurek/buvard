@@ -41,12 +41,14 @@ function clean(o){
   Object.keys(n.dos).forEach(k=>{const d=DOSSIERS.find(x=>x.id===k),v=n.dos[k];if(!d){delete n.dos[k];return;}
     if((v.v||1)!==(d.v||1)&&!v.done){n.dos[k]=Object.assign(dosNew(),{v:d.v||1,note:str(v.note)?v.note:"",pins:v.pins.filter(x=>{const q=str(x)&&dosLine(d,x);return q&&!q.doc.after;}),up:v.st>0?1:0},obj(v.first)?{first:v.first}:{});return;}
     /* bitmiş dosyaya sonradan görev eklenirse bitmiş kalır */
-    const old=v.done&&(v.v||1)!==(d.v||1);if(old)v.st=d.steps.length;
-    const q=n.dos[k]={v:d.v||1,as:num(v.as)?v.as:0,sol:num(v.sol)?v.sol:0,sec:num(v.sec)?v.sec:0,mk:Array.isArray(v.mk)?v.mk.filter(str):[],st:Math.max(0,Math.min(d.steps.length,Math.round(v.st))),pins:v.pins.filter(x=>str(x)&&dosLine(d,x)),note:str(v.note)?v.note:"",ok:num(v.ok)?v.ok:0,h:num(v.h)?v.h:0};if(q.st===d.steps.length)q.done=num(v.done)?v.done:1;if(obj(v.first)&&num(v.first.ok))q.first=v.first;if(obj(v.cur)&&num(v.cur.i)&&!q.done)q.cur=v.cur;if(Array.isArray(v.res))q.res=v.res.slice(0,d.steps.length).map(z=>z===0||z===1||z===2?z:null);if(v.up)q.up=1;["hy","h0"].forEach(z=>{if(v[z]>=0&&v[z]<=3)q[z]=v[z];});});
+    const old=v.done&&(v.v||1)!==(d.v||1);if(old){v.st=d.steps.length;if(!num(v.n))v.n=Math.max(Array.isArray(v.res)?v.res.length:0,(v.ok||0)+(v.as||0)+(v.sol||0))||null;}
+    const q=n.dos[k]={v:d.v||1,as:num(v.as)?v.as:0,sol:num(v.sol)?v.sol:0,sec:num(v.sec)?v.sec:0,mk:Array.isArray(v.mk)?v.mk.filter(str):[],st:Math.max(0,Math.min(d.steps.length,Math.round(v.st))),pins:v.pins.filter(x=>str(x)&&dosLine(d,x)),note:str(v.note)?v.note:"",ok:num(v.ok)?v.ok:0,h:num(v.h)?v.h:0};if(q.st===d.steps.length)q.done=num(v.done)?v.done:1;if(obj(v.first)&&num(v.first.ok))q.first=v.first;if(obj(v.cur)&&num(v.cur.i)&&!q.done)q.cur=v.cur;if(Array.isArray(v.res))q.res=v.res.slice(0,d.steps.length).map(z=>z===0||z===1||z===2?z:null);if(v.up)q.up=1;if(num(v.n)&&v.n<d.steps.length&&q.done)q.n=v.n;["hy","h0"].forEach(z=>{if(v[z]>=0&&v[z]<=3)q[z]=v[z];});});
   n.top=keep(o.top,v=>Array.isArray(v)&&num(v[0])&&num(v[1]));n.log=keep(o.log,v=>str(v)&&/^[01]{1,20}$/.test(v));n.weak=keep(o.weak,v=>str(v)||(obj(v)&&str(v.r)));
+  /* metni değişen sorunun eski kaydı güncel soruya geçer; ikinci kez okununca değişecek bir şey kalmaz */
+  Object.keys(ESKI).forEach(k=>{if(!(k in n.weak))return;const y=ESKI[k],w=n.weak[k];delete n.weak[k];if(!(y in n.weak)||w.b&&!n.weak[y].b)n.weak[y]=obj(w)?Object.assign({},w,{r:y.split("\t")[1]}):w;});
   n.exams=(Array.isArray(o.exams)?o.exams:[]).filter(e=>sc(e)&&num(e.d));n.days=(Array.isArray(o.days)?o.days:[]).filter(num);
   if(obj(o.day)&&num(o.day.d)){n.day=Object.assign({rev:0,nw:0,ex:0,read:0},keep(o.day,num));if(obj(o.day.rd)&&str(o.day.rd.m)&&str(o.day.rd.id))n.day.rd={m:o.day.rd.m,id:o.day.rd.id};}
-  const N=["rev","unit","guess","nohint","rate","bk","strict","conf","pl","all","okn","lv"],T=["dir","size"];
+  const N=["rev","unit","guess","nohint","rate","bk","strict","conf","pl","all","okn","lv","an"],T=["dir","size"];
   N.forEach(k=>{if(num(o[k]))n[k]=o[k];});T.forEach(k=>{if(str(o[k]))n[k]=o[k];});
   /* tanımadığı alan daha yeni bir sürümündür: silmez, taşır. Eski sekme ya da eski sürüm yeni kaydı bozmaz */
   Object.keys(o).forEach(k=>{if(!(k in n)&&!N.concat(T,"exam","meta","day").includes(k))n[k]=o[k];});
@@ -63,6 +65,8 @@ let sideT=0;function sideSoon(){clearTimeout(sideT);sideT=setTimeout(side,0);}
 function save(){sideSoon();S.rev=(S.rev||0)+1;try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);lastRaw=j;warn("s","");return true;}
   catch(e){warn("s","İlerlemen kaydedilemiyor: tarayıcı depolamaya izin vermiyor ya da yer dolu. Gizli sekmedeysen normal sekmede aç, Ayarlar’dan yedek indir.");return false;}}
 function syncText(){return "İlerlemen yalnızca bu cihazdaki tarayıcıda saklanıyor. Başka cihaza geçmek için yedeği kullan.";}
+/* yedek yüklenirken sayfa kapandıysa önceki ilerleme tam hâliyle geri gelir (bkLoad işi bitince p işaretini siler) */
+{const k=KEY+"-onceki";try{const o=JSON.parse(localStorage.getItem(k)||"null");if(o&&o.p===1&&o.b){const x=JSON.parse(o.b).exam;localStorage.setItem(KEY,o.b);if(x)localStorage.setItem("buvard-exam",JSON.stringify(x));else localStorage.removeItem("buvard-exam");localStorage.removeItem(k);}}catch(e){}}
 { /* kayıt okunamıyorsa üzerine yazmadan önce bir kopyasını sakla */
   let r=null;try{r=localStorage.getItem(KEY);}catch(e){}
   lastRaw=r;let o=null;if(r){try{o=clean(JSON.parse(r));}catch(e){}
@@ -83,7 +87,7 @@ let KBD=false;window.addEventListener("keydown",()=>{KBD=true;},true);window.add
 function keepFocus(root,f){const q="button,input,select,textarea,summary,a",a=document.activeElement,i=KBD&&root.contains(a)?[...root.querySelectorAll(q)].indexOf(a):-1;f();
   if(i<0)return;const l=[...root.querySelectorAll(q)],ok=x=>x&&!x.disabled&&x.offsetParent,n=ok(l[i])?l[i]:l.slice(i).concat(l.slice(0,i).reverse()).find(ok);if(n)n.focus({preventScroll:true});}
 const SIZES=[["n","Normal"],["b","Büyük"],["x","Çok büyük"]];
-function applySize(){ROOT.setAttribute("data-size",S.size||"n");}
+function applySize(){ROOT.setAttribute("data-size",S.size||"n");ROOT.toggleAttribute("data-dur",S.an===0);}
 applySize();
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 /* günün sayaçları: plan bunlara bakar; hafta satırı için çalışılan günler tutulur */
@@ -128,6 +132,11 @@ function accBar(inp){const bar=h("div","acc");bar.setAttribute("role","group");b
     k.onclick=()=>{if(inp.disabled)return;const a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
       inp.value=inp.value.slice(0,a)+ch+inp.value.slice(b);inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();try{inp.setSelectionRange(a+1,a+1);}catch(e){}};bar.appendChild(k);});
   return bar;}
+/* kabul edilen öteki doğru cevaplar da görünsün */
+function altTxt(q,shown){if(q.t!=="w"||q.a.length<2)return "";const s=new Set([bare(shown||"")]),l=q.a.filter(a=>{const b=bare(a);return s.has(b)?false:s.add(b);}).slice(0,2);
+  return l.length?" Şu da olur: "+l.map(a=>ansT(a)).join(", ")+".":"";}
+/* günü Türkçe yazar: 25 Aralık */
+const dayTr=d=>new Date(d*864e5).toLocaleDateString("tr-TR",{day:"numeric",month:"long",timeZone:"UTC"});
 function qEl(q,done,num,retry,drill){
   const el=h("div","q");
   if(q.ctx)el.appendChild(h("p","ctx fr",esc(PASS[q.ctx])));
@@ -137,13 +146,15 @@ function qEl(q,done,num,retry,drill){
   const fb=h("div","fb");fb.setAttribute("role","status");
   function finish(ok,right,note,mine){
     fb.className="fb "+(ok?"ok":"no");if(KBD){fb.tabIndex=-1;requestAnimationFrame(()=>{if(document.activeElement===document.body||el.contains(document.activeElement))fb.focus({preventScroll:true});});}
-    reveal(fb);fb.innerHTML=(ok?"<b>Doğru.</b>":"<b>Yanlış.</b> "+(mine?"Senin cevabın: "+ansT(mine,q.tr,"s")+". ":"")+"Doğrusu: "+ansT(right,q.tr))+(note?" "+note:"")+"<span>"+esc((q.e||"").replace(/<\/?em>/g,""))+"</span>";
+    reveal(fb);fb.innerHTML=(ok?"<b>Doğru.</b>":"<b>Yanlış.</b> "+(mine?"Senin cevabın: "+ansT(mine,q.tr,"s")+". ":"")+"Doğrusu: "+ansT(right,q.tr))+(note?" "+note:"")+altTxt(q,ok?mine||right:right)+"<span>"+esc((q.e||"").replace(/<\/?em>/g,""))+"</span>";
     if(drill){fb.insertAdjacentHTML("beforeend","<span class=\"tiny\">"+(ok?"Az önce cevabı gördün, o yüzden sayılmadı. Hatalarım’da bekliyor.":"")+"</span>");}
-    else if(q.t==="b"){bump(q.k,ok);save();if(done)done(ok);}
-    else{delete S.weak[q.q];const wk=q.q+"\t"+right;
-    if(!ok&&q.kn&&S.weak[q.kn])Object.assign(S.weak[q.kn],{b:1,d:today()});
-    if(ok)weakOk(q.kn||wk);else S.weak[wk]={...blindOf(wk),r:right,o:q.o,a:q.t==="w"?q.a:null,t:q.t,e:q.e,k:q.k,tr:q.tr,ctx:q.ctx||q.from,fix:q.fix,hint:q.hint};
-    bump(q.k,ok);save();if(done)done(ok);}
+    else
+    {delete S.weak[q.q];const wk=qKey(q),pl=q.kn||wk,plan0=(S.weak[pl]||{}).b;
+    if(!ok&&q.kn&&S.weak[q.kn]){Object.assign(S.weak[q.kn],{b:1,d:today()});delete S.weak[q.kn].f;}
+    if(ok)weakOk(q.kn||wk);else S.weak[wk]={...blindOf(wk),r:right,o:q.o,a:q.t==="m"?null:q.a,say:q.say,t:q.t,e:q.e,k:q.k,tr:q.tr,ctx:q.ctx||q.from,fix:q.fix,hint:q.hint};
+    bump(q.k,ok);save();
+    if(plan0&&ok){const w=S.weak[pl];fb.insertAdjacentHTML("beforeend","<span class=\"tiny\">"+(w?"Bir sonraki tekrarı: "+dayTr(w.d)+".":"Üç tekrarı da bildin, listeden çıktı.")+"</span>");}
+    if(done)done(ok);}
     if(retry&&!ok){const rb=h("button","back","Tekrar dene");rb.type="button";rb.onclick=()=>el.replaceWith(qEl(q,done,num,retry,true));
       const rw=h("div","rt");rw.appendChild(rb);fb.after(rw);
       const sim=shuffle(BANK.concat(EXTRA).filter(x=>x.k===q.k&&x.q!==q.q&&!x.ctx))[0];
@@ -222,7 +233,7 @@ function plan(){
   const rt=TEXTS.findIndex(t=>!S.read[t.id]),rd=DOCS.findIndex(x=>!S.docs[x.id]),rc=dosDaily();
   const m=[["txt",rt,"Bir metin oku",TEXTS],rc,["doc",rd,"Bir belge oku",DOCS]],k=today()%3;
   /* ilk gün: beş dakikada biten, sonu olan bir iş */
-  const eas=UN===0&&rt>=0?["txt",rt,"Kısa bir metin oku",TEXTS,3]:null,first=rc[0]==="dos"&&![S.read,S.docs,S.alibi,S.dos].some(x=>Object.keys(x).length),r=eas||(first?["dos",rc[1],rc[4]+" dakikalık ilk dosyanı aç",DOSSIERS,rc[4]]:[0,1,2].map(x=>m[(x+k)%3]).find(x=>x[1]>=0));
+  const eas=UN===0&&rt>=0?["txt",rt,"Kısa bir metin oku",TEXTS,3]:null,first=rc[0]==="dos"&&![S.read,S.docs,S.alibi,S.dos].some(x=>Object.keys(x).length),r=rc[0]==="gaz"?rc:eas||(first?["dos",rc[1],rc[4]+" dakikalık ilk dosyanı aç",DOSSIERS,rc[4]]:[0,1,2].map(x=>m[(x+k)%3]).find(x=>x[1]>=0));
   if(r||d.read)out.push({ok:d.read>0,min:r&&r[4]||4,short:"okuma",t:d.read?"Bugünkü okuman":r?r[2]:"Okuma",s:r?r[3][r[1]].title:"hepsi okundu",fr:!!r,f:()=>{if(r)openRead(r[0],r[1]);else location.hash="okuma";},
     /* biten satır, sıradaki içeriği değil bugün gerçekten bitirdiğini söyler */
     end:d.read?rdTitle(d.rd):""});
@@ -253,7 +264,7 @@ function vHome(){
     if(x){const w=h("div","strip","<p><span class=\"lg\">Yarım kalan </span>"+x[0]+" <b>"+x[1]+" / "+x[2]+"</b></p>"),eb=h("button","","Devam et");eb.type="button";eb.onclick=()=>{x[3]();location.hash="test";};w.appendChild(eb);view.appendChild(w);}}
   /* ilk açılış: tek soru. Plan, cevaba göre kurulur */
   if(isNew&&!S.lv&&!view.firstChild){const q=h("ul","plan start");
-    [[0,"Sıfırdan başlıyorum","Selamlaşma, temel fiiller, okunuş kuralları"],[1,"Biraz Fransızcam var","Geçmiş zaman, hikâyeler, uzun metinler"]].forEach(o=>{const li=h("li","nx"),b=h("button","","<span><b>"+o[1]+"</b><small>"+o[2]+"</small></span>");b.type="button";
+    [[0,"Sıfırdan başlıyorum","Selamlaşma, temel fiiller ve okunuşla başla."],[1,"Biraz Fransızcam var","Geçen hafta sonunu anlatan kısa bir metni okuyabiliyorum."]].forEach(o=>{const li=h("li","nx"),b=h("button","","<span><b>"+o[1]+"</b><small>"+o[2]+"</small></span>");b.type="button";
       b.onclick=()=>{S.lv=1;setUnit(o[0]);save();vHome();view.parentElement.scrollTop=0;view.focus({preventScroll:true});};li.appendChild(b);q.appendChild(li);});
     c.append(h("h2","ask","Nereden başlayalım?"),q,h("p","tiny","Sonra istediğin bölüme geçebilirsin."));view.appendChild(c);const sd=h("div","");view.appendChild(sd);homeSetts(sd);return;}
   if(ps.length){
@@ -285,7 +296,7 @@ if(!isNew)sd.appendChild(h("div","tiles",
     tile("#okuma","--ink","Okuma",st.rd,TEXTS.length,"metin · "+Object.keys(S.docs).length+"/"+DOCS.length+" belge")+
     tile("#test","--margin","Sınav",ex?ex.s:"–",ex?ex.n:60,ex?"son prova":"henüz prova yok",ex?ex.s/ex.n:0)));
   {const k=inkDots();if(k)sd.appendChild(k);}
-  {const [m,di,,L]=dosDaily();if(di>=0&&!ps.some(p=>!p.ok&&p.s===L[di].title)){const cs=L[di],hf=m==="dos"&&S.dos[cs.id],k=h("button","alibi","<small>"+(m==="gaz"?"Le Petit Belle-Rive":m==="dos"?"Belle-Rive dosyası"+(hf?" · kaldığın yer":""):"Kısa vaka")+"</small><strong lang=\"fr\">"+esc(cs.title)+"</strong><span>"+(m==="gaz"?gazState(cs)==="week"?"Bir hafta önce çözdüğün dosyadan yeni bir olay.":"Çözdüğün dosya bugünkü gazetede.":hf?dosWhere(cs):m==="dos"&&!UN&&!Object.keys(S.dos).length?"Giriş’i bitirince bu dosyayı çözebileceksin.":m==="dos"?esc(cs.tr)+" · "+cs.docs.length+" belge, yaklaşık "+cs.min+" dk":"Üç ifade, bir yalan. Kim yalan söylüyor?")+"</span>");
+  {const [m,di,ad,L]=dosDaily();if(di>=0&&!ps.some(p=>!p.ok&&p.s===L[di].title)){const cs=L[di],hf=m==="dos"&&S.dos[cs.id],k=h("button","alibi","<small>"+(m==="gaz"?"Le Petit Belle-Rive":m==="dos"?"Belle-Rive dosyası"+(hf?" · kaldığın yer":""):"Kısa vaka")+"</small><strong lang=\"fr\">"+esc(cs.title)+"</strong><span>"+(m==="gaz"?gazState(cs)==="new"?"Çözdüğün dosya bugünkü gazetede.":ad+" · 1 soru, 1 dk"+(gazDue().length>1?" · "+gazDue().length+" olay bekliyor":""):hf?dosWhere(cs):m==="dos"&&!Object.keys(S.dos).length?esc(cs.tr)+" · İlk dosyanı dene, "+cs.min+" dk."+(UN?"":" Giriş’ten sonra daha kolay, ama şimdi de kelimelere dokunarak ilerleyebilirsin."):m==="dos"?esc(cs.tr)+" · "+cs.docs.length+" belge, yaklaşık "+cs.min+" dk":"Üç ifade, bir yalan. Kim yalan söylüyor?")+"</span>");
     k.type="button";k.onclick=()=>openRead(m,di);sd.appendChild(k);}}
 
   homeSetts(sd);
@@ -301,7 +312,9 @@ function homeSetts(sd){
   opt("Tema",[["sys","Otomatik"],["light","Açık"],["dark","Koyu"]],themePref,setTheme);
   opt("Soru çözerken ne kadar emin olduğunu sor",[[0,"Kapalı"],[1,"Açık"]],S.conf||0,v=>{S.conf=v;});
   opt("Yazarken aksan",[[0,"Hoşgörülü"],[1,"Sıkı"]],S.strict||0,v=>{S.strict=v;});
-  opt("Kelimelerin okunuşu",[[1,"Göster"],[0,"Gizle"]],S.okn===0?0:1,v=>{S.okn=v;});
+  opt("Kelimelerin okunuşu",[[1,"Göster"],[2,"Dokununca"],[0,"Gizle"]],S.okn==null?1:S.okn,v=>{S.okn=v;});
+  a.appendChild(h("p","tiny","Okunuş, Fransızca sesin Türkçe harflerle yaklaşık yazımıdır. En doğrusu dinlemek."));
+  opt("Sayfa çevirme hareketi",[[1,"Açık"],[0,"Kapalı"]],S.an===0?0:1,v=>{S.an=v;applySize();});
   opt("Okuma yazısı",SIZES,S.size||"n",v=>{S.size=v;applySize();});
   opt("Metinde kelimeye dokununca",[[0,"Çeviriyi göster"],[1,"Önce tahmin ettir"]],S.guess||0,v=>{S.guess=v;});
   if(canSpeak)opt("Ses hızı",[[.7,"Yavaş"],[.9,"Normal"],[1.05,"Hızlı"]],S.rate||.9,v=>{S.rate=v;speak("Bonjour, on commence ?");});
@@ -326,7 +339,7 @@ function homeSetts(sd){
   const cmp=h("div","bkc");cmp.hidden=true;
   /* yüklemeden önce iki kayıt yan yana: boş ya da eski yedek onaydan önce görünür */
   const check=nm=>{let o=null,x=null;cmp.hidden=true;cmp.innerHTML="";const t=bi.value.trim();if(!t){bn.textContent="";return;}
-    try{o=JSON.parse(t);}catch(e){}x=o&&o.exam&&Array.isArray(o.exam.q)?o.exam:null;const mt=o&&o.meta&&o.meta.t;o=clean(o);
+    try{o=JSON.parse(t);}catch(e){}x=o&&exOk(o.exam)?o.exam:null;const mt=o&&o.meta&&o.meta.t;o=clean(o);
     if(!o){bn.textContent="Bu metin geçerli bir yedek değil. Tamamını kopyaladığından emin ol.";return;}
     const A=bkCount(S,E&&!E.done),B=bkCount(o,!!x),none=B.every(r=>!r[1]||r[1]==="–");bn.textContent=(nm?nm+" okundu. ":"")+(none?"Bu yedek boş: yüklersen ilerlemen silinir.":"Yüklersen soldaki sütunun yerine sağdaki geçer.");
     cmp.innerHTML="<table><thead><tr><td></td><th scope=\"col\">Şimdi</th><th scope=\"col\">Yedek"+(mt?"<small>"+dateTr(mt)+"</small>":"")+"</th></tr></thead><tbody>"+A.map((r,k)=>"<tr"+(typeof r[1]==="number"&&B[k][1]<r[1]?" class=\"less\"":"")+"><th scope=\"row\">"+r[0]+"</th><td>"+r[1]+"</td><td>"+B[k][1]+"</td></tr>").join("")+"</tbody></table>";
@@ -354,18 +367,27 @@ function homeSetts(sd){
 /* ---- yedek: içindekiler, yükleme, geri alma ---- */
 const dateTr=t=>new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
 function bkCount(o,x){const n=k=>Object.keys(o[k]||{}).length,D=Object.values(o.dos||{}),d=Math.max(0,...(o.days||[]));
-  return [["Kelime kartı",n("cards")],["Gramer sorusu",n("ex")],["Metin ve belge",n("read")+n("docs")],["Vaka ve dosya",n("alibi")+D.filter(q=>q.st>0||q.first||q.done).length],["Dosya notu",D.filter(q=>q.note).length],["Prova",(o.exams||[]).length],["Yarım prova",x?1:0],["Son çalışma",d?new Date(d*864e5).toLocaleDateString("tr-TR",{day:"numeric",month:"short",timeZone:"UTC"}):"–"]];}
+  return [["Kelime kartı",n("cards")],["Gramer sorusu",n("ex")],["Metin ve belge",n("read")+n("docs")],["Vaka ve dosya",n("alibi")+D.filter(q=>q.st>0||q.first||q.done).length],["Dosya notu",D.filter(q=>q.note).length],["Prova",(o.exams||[]).length],["Yanlışların",n("weak")],["Yarım prova",x?1:0],["Son çalışma",d?new Date(d*864e5).toLocaleDateString("tr-TR",{day:"numeric",month:"short",timeZone:"UTC"}):"–"]];}
 const bkText=(o,x)=>{const l=bkCount(o,x).filter(r=>typeof r[1]==="number"&&r[1]).map(r=>r[1]+" "+r[0].toLocaleLowerCase("tr-TR"));return l.length?l.join(", "):"henüz ilerleme yok";};
 function bkPrev(){try{const o=JSON.parse(localStorage.getItem(KEY+"-onceki")||"null");return o&&o.b&&o.t&&Date.now()-o.t<30*864e5?o:null;}catch(e){return null;}}
-/* yazma yarıda kalırsa ilerleme ile prova birlikte eski hâline döner; hata metni ya da "" */
+/* Yükleme sırası: şimdiki ilerlemenin kopyası yazılıp geri okunur, sonra yedek uygulanır. Kopya yazılamazsa hiçbir şey değişmez.
+   p:1 işin sürdüğünü gösterir; sayfa tam o anda kapanırsa açılışta kopyaya dönülür. Bir yazma olmazsa ilerleme ile prova birlikte eski hâline gelir.
+   back = kopyanın kendisi (geri alma). Dönüş: hata metni ya da "" */
 function bkLoad(o,x,back){
-  const oldS=S,oldE=E,prev=backup();if(!back)try{localStorage.setItem(KEY+"-onceki",JSON.stringify({t:Date.now(),b:prev}));}catch(e){}
-  const rv=Math.max(S.rev||0,o.rev||0);let ex=true;clearExam();if(x)try{const j=JSON.stringify(x);localStorage.setItem(EKEY,j);lastX=j;}catch(e){ex=false;}
+  const PK0=KEY+"-onceki",oldS=S,oldE=E,put=(k,v)=>{try{localStorage.setItem(k,v);return localStorage.getItem(k)===v;}catch(e){return false;}},drop=k=>{try{localStorage.removeItem(k);}catch(e){}};
+  let a0=null;try{a0=localStorage.getItem(PK0);}catch(e){}
+  const pack=back||{t:Date.now(),b:backup(),a:Object.assign({},DRAFT)},mark=p=>JSON.stringify(Object.assign({},pack,{p})),undo0=()=>{let v=null;try{v=localStorage.getItem(PK0);}catch(e){}if(v!==a0&&(a0==null||!put(PK0,a0)))drop(PK0);};
+  if(!put(PK0,mark(1))){undo0();return "Geri alma kopyası oluşturulamadı. Mevcut ilerlemen korunuyor. Önce “Dosya olarak indir” ile yedeğini al, sonra yeniden dene.";}
+  const rv=Math.max(S.rev||0,o.rev||0);let ex=true;clearExam();if(x){const j=JSON.stringify(x);ex=put(EKEY,j);if(ex)lastX=j;}
   S=o;S.rev=rv;
-  if(!ex||!save()){S=oldS;E=oldE;clearExam();if(E&&!E.done)saveExam();save();return "Yedek yüklenemedi: tarayıcıda yer yok. Şimdiki ilerlemen duruyor.";}
-  E=loadExam();T=null;sess=null;undo=null;DS=null;PK=null;applySize();setUnit(S.unit==null?1:S.unit);vHome();view.parentElement.scrollTop=0;
-  if(back)toast("Önceki ilerlemen geri geldi.");else toast("Yedek yüklendi.",bkPrev()?"Geri al":"",()=>bkUndo());return "";}
-function bkUndo(){const p=bkPrev();if(!p)return false;let o=null;try{o=JSON.parse(p.b);}catch(e){}const x=o&&o.exam&&Array.isArray(o.exam.q)?o.exam:null;o=clean(o);if(!o||bkLoad(o,x,1))return false;try{localStorage.removeItem(KEY+"-onceki");}catch(e){}vHome();return true;}
+  if(!ex||!save()){S=oldS;E=oldE;clearExam();const a=!(E&&!E.done)||saveExam(),b=save();undo0();
+    return a&&b?"Yedek yüklenemedi: tarayıcıda yer yok. Şimdiki ilerlemen duruyor.":"Yedek yüklenemedi, tarayıcı kayda da izin vermiyor. İlerlemen bu ekranda duruyor: sayfayı kapatmadan “Dosya olarak indir”e bas.";}
+  if(back||!put(PK0,mark(0)))drop(PK0);
+  /* eski profilin yarım cevapları yeni profile karışmaz */
+  Object.keys(DRAFT).forEach(k=>{delete DRAFT[k];});if(back&&back.a)Object.assign(DRAFT,back.a);
+  E=loadExam();T=null;sess=null;undo=null;DS=null;PK=null;DR0.pk=null;draftNow();applySize();setUnit(S.unit==null?1:S.unit);vHome();view.parentElement.scrollTop=0;
+  if(back)toast("Önceki ilerlemen geri geldi.");else toast("Yedek yüklendi.",bkPrev()?"Geri al":"",()=>{if(!bkUndo())toast("Eski ilerleme geri yüklenemedi. Ayarlar’dan yeniden deneyebilirsin.");});return "";}
+function bkUndo(){const p=bkPrev();if(!p)return false;let o=null;try{o=JSON.parse(p.b);}catch(e){}const x=o&&exOk(o.exam)?o.exam:null;o=clean(o);return !!o&&!bkLoad(o,x,p);}
 
 /* ===================== VOCAB ===================== */
 let sess=null,autoStart=false;
@@ -462,7 +484,7 @@ function vVocab(){
     }
     if(canSpeak&&(!rev||sess.shown)){const sr=h("div","sayrow");[[c.fr,"Kelime","Kelime: dinle"],[c.ex,"Cümle","Cümle: dinle"]].forEach(x=>{if(!x[0])return;const b=sayBtn(x[0],x[1]);b.classList.add("sp");b.setAttribute("aria-label",x[2]);b.title=x[2];sr.appendChild(b);});f.appendChild(sr);}
     {const o=(!rev||sess.shown)&&okLine(c);if(o)f.querySelector(rev?".t":".w").after(o);
-      const q=sess.shown&&verbOf(c);if(q){const b=h("button","say","Çekimi");b.type="button";b.onclick=()=>{fSel=q.inf;fRef=q.rf;location.hash="fiiller";};let sr=f.querySelector(".sayrow");if(!sr){sr=h("div","sayrow");f.appendChild(sr);}sr.appendChild(b);}}
+      const q=sess.shown&&verbOf(c);if(q){const b=h("button","say","Çekimi");b.type="button";b.onclick=()=>{fSel=q.inf;fRef=q.rf;fHit=null;location.hash="fiiller";};let sr=f.querySelector(".sayrow");if(!sr){sr=h("div","sayrow");f.appendChild(sr);}sr.appendChild(b);}}
     if(!sess.shown)sess.fl=0;else if(!sess.fl){sess.fl=1;f.classList.add("flip");}
     view.appendChild(f);
     const row=h("div","row stk");
@@ -721,15 +743,19 @@ let T=null,E=null,tick=null;
 })();
 const mean=t=>t.replace(/\([^)]*\)/g,"").split(/[,;]/).map(x=>x.trim()).filter(Boolean);
 /* “oyuncu” hem comédien hem joueur: ikisi aynı soruda şık olursa iki doğru cevap çıkar */
-const sameTr=(a,b)=>{const m=mean(b);return a===b||(!/\(/.test(a)||!/\(/.test(b))&&mean(a).some(x=>m.includes(x));};
-function autoVoc(un,n,opts){
-  const V=unitOf(un).vocab,seen=V.filter(v=>S.cards[v.fr]);
+const sameTr=(a,b,hard)=>{const m=mean(b);return a===b||(hard||!/\(/.test(a)||!/\(/.test(b))&&mean(a).some(x=>m.includes(x));};
+/* bir turda aynı şeyi iki kez sormamak için: kelime sorusunda kart, ötekilerde metin, bağlam ve şıklar */
+let CARDK=null;const cardOf=t=>{if(!CARDK){CARDK=new Map();const n=x=>bare(x.replace(/\([^)]*\)/g,"")).replace(/^(une?|les?|la|l'|des) ?/,"").trim();CARDK.n=n;ALLV.forEach(v=>{if(!CARDK.has(n(v.fr)))CARDK.set(n(v.fr),v.fr);});}return CARDK.get(CARDK.n(t));};
+function hedef(q){const m=/^« (.+) » ne demek/.exec(q.q);if(m)return "fr:"+(q.card||cardOf(m[1])||bare(m[1]));return (q.ctx||"")+"|"+q.q+"|"+(q.o?q.o.slice().sort().join("|"):q.a[0]);}
+function tekil(l,seen){seen=seen||new Set();return l.filter(q=>{const k=hedef(q);return seen.has(k)?false:!!seen.add(k);});}
+function autoVoc(un,n,opts,used){
+  const V0=unitOf(un).vocab,V1=used?V0.filter(v=>!used.has("fr:"+v.fr)):V0,V=V1.length>=n?V1:V0,seen=V.filter(v=>S.cards[v.fr]);
   return shuffle(seen.length>=n?seen:V).slice(0,n).map(v=>{
-    const d=[];shuffle(V.filter(x=>!sameTr(x.tr,v.tr))).forEach(x=>{if(d.length<opts-1&&!d.some(y=>sameTr(y,x.tr)))d.push(x.tr);});
+    const d=[];shuffle(V0.filter(x=>!sameTr(x.tr,v.tr))).forEach(x=>{if(d.length<opts-1&&!d.some(y=>sameTr(y,x.tr)))d.push(x.tr);});
     return {t:"m",tr:1,k:"voc"+un,q:"« "+v.fr+" » ne demek?",o:[v.tr].concat(d),a:0,e:v.ex?v.ex+" = "+v.exTr:"",card:v.fr};});
 }
 /* hızlı alıştırmaların kapsamı: çalışılan bölüme kadar, istenirse bütün defter */
-const scope=()=>S.all?UNITS.length:UN,lo=()=>UN?1:0;
+const scope=()=>S.all?UNITS.length:UN,lo=()=>S.all||!UN?0:1;
 const kUnit=k=>{const m=/^voc(\d)$/.exec(k);if(m)return +m[1];const u=ALLU.find(x=>x.grammar.some(l=>l.id===k));return u?u.n:1;};
 const trapPool=mx=>BANK.filter(x=>x.trap&&kUnit(x.k)<=mx&&kUnit(x.k)>=lo());
 const poolSize=(k,mx)=>k==="cloze"?clozePool(mx).length:k==="ordre"||k==="dictee"?orderPool(mx).length:k==="genre"?genderPool(mx).length:k==="verbe"?verbPool(mx).length:k==="trap"?trapPool(mx).length:99;
@@ -759,7 +785,7 @@ function clozePool(mx){
 function clozeQs(n){
   return clozePool(scope()).sort((a,b)=>b.p-a.p).slice(0,n*2).sort(()=>Math.random()-.5).slice(0,n).map(({x,L})=>{
     const seen=new Set([x.c.w.toLowerCase()]),d=[];
-    shuffle(L.filter(y=>y.art===x.art&&!sameTr(y.v.tr,x.v.tr))).concat(shuffle(L.filter(y=>!sameTr(y.v.tr,x.v.tr)))).forEach(y=>{const k=y.c.w.toLowerCase();if(d.length<3&&!seen.has(k)){seen.add(k);d.push(y.c.w);}});
+    shuffle(L.filter(y=>y.art===x.art&&!sameTr(y.v.tr,x.v.tr,1))).concat(shuffle(L.filter(y=>!sameTr(y.v.tr,x.v.tr,1)))).forEach(y=>{const k=y.c.w.toLowerCase();if(d.length<3&&!seen.has(k)){seen.add(k);d.push(y.c.w);}});
     return {t:"m",k:"voc"+x.v.u,q:x.c.q,hint:x.v.exTr,o:[x.c.w].concat(d),a:0,e:x.v.fr+" = "+x.v.tr,card:x.v.fr};});
 }
 function pickAll4(k,n){return shuffle(BANK.concat(EXTRA).filter(x=>x.k===k&&x.o&&x.o.length===4)).slice(0,n);}
@@ -768,27 +794,39 @@ function weakQs(){
   return Object.keys(S.weak).map(k=>{const w=S.weak[k];
     if(!w||typeof w!=="object")return null;
     if(w.k==="lec"&&!w.ctx||w.ctx&&!PASS[w.ctx])return null;
-    if(w.t==="w")return w.a&&w.a.length?{b:w.b,d:w.d,t:"w",q:k.split("\t")[0],a:w.a,e:w.e,k:w.k}:null;
+    const L=qLive(k),m={b:w.b,c:w.c,d:w.d,k:w.k,ctx:w.ctx,q:k.split("\t")[0]};
+    /* soru hâlâ duruyorsa güncel şıkları, kabul edilen cevapları ve açıklaması kullanılır */
+    if(L)return Object.assign(m,{t:L.t||"m",o:L.o,a:L.a,e:L.e,tr:L.tr,fix:L.fix,hint:L.hint||w.hint});
+    if(w.t==="b")return w.a&&w.a.length?Object.assign(m,{t:"b",a:w.a,say:w.say,e:w.e,hint:w.say&&(!canSpeak||noFrVoice())?"Fransızca ses yok. Anlamı: "+w.e:""}):null;
+    if(w.t==="w")return w.a&&w.a.length?Object.assign(m,{t:"w",a:w.a,e:w.e}):null;
     if(!w.o)return null;const a=w.o.indexOf(w.r);
-    return a<0?null:{b:w.b,d:w.d,t:"m",q:k.split("\t")[0],o:w.o,a,e:w.e,k:w.k,tr:w.tr,ctx:w.ctx,fix:w.fix,hint:w.hint};}).filter(Boolean);
+    return a<0?null:Object.assign(m,{t:"m",o:w.o,a,e:w.e,tr:w.tr,fix:w.fix,hint:w.hint});}).filter(Boolean);
 }
-const qRight=q=>q.t!=="m"?q.a[0]:q.o[q.a];
+const qRight=q=>q.t==="m"||q.o?q.o[q.a]:q.a[0];
+/* sorunun kayıt anahtarı; metni sonradan değişmişse güncel sorununki */
+const qKey=q=>{const k=q.q+"\t"+qRight(q);return ESKI[k]||k;};
+let QIX=null;
+function qLive(k){if(!QIX){QIX=new Map();const add=(q,k)=>{const y=qKey(q);if(!QIX.has(y))QIX.set(y,q);};
+    ALLU.forEach(u=>{u.grammar.forEach(l=>l.ex.forEach(q=>add(q)));u.texts.forEach(t=>t.q.forEach(q=>add(q)));});DOCS.concat(GAZ).forEach(d=>d.q.forEach(q=>add(q)));BANK.concat(EXTRA).forEach(q=>add(q));
+    Object.values(TF).flat().forEach(x=>add({t:"m",q:x.q,o:x.o.split("|"),a:0,e:x.e,hint:x.h}));}
+  return QIX.get(k);}
 /* ---- kör nokta ----
    un[i]: 1 emin değil, 2 tahmin, 3 emin. İki ölçüm var:
    varsayılan: soruda isteğe bağlı “Emin değilim”; turda hiç kullanılmadıysa ayrım yapılmaz. İşaretsiz yanlış “emindin” diye anlatılmaz,
    yalnızca görülen söylenir: işaretlemeden yanlış yaptın.
    S.conf: her soruda üç seçenek; yalnızca açıkça “Eminim” denip yanlış yapılan kör noktadır, işaretsiz soru sayılmaz.
-   Tekrarı: aynı gün, 2 gün, 7 gün sonra (son ikisinde benzer soru); üçü de doğruysa listeden çıkar. */
-const blindOf=wk=>{const w=S.weak[wk];return w&&w.b?{b:1,d:today()}:{};};
-function weakOk(wk){const w=S.weak[wk];if(!w||!w.b){delete S.weak[wk];return;}if((w.d||0)>today())return;if(w.b>=3)delete S.weak[wk];else{w.b++;w.d=today()+(w.b===2?2:7);}}
+   Tekrarı: ilk doğru cevaptan 0, 2 ve 7 gün sonra (son ikisinde benzer soru); üçü de doğruysa listeden çıkar. Geciken tekrar aynı güne sıkışmaz,
+   yanlış cevap takvimi baştan başlatır. b basamak, d sıradaki gün, f ilk doğru tekrarın günü, c açıkça “Eminim” denmişti */
+const blindOf=wk=>{const w=S.weak[wk];return w&&w.b?{b:1,d:today(),c:w.c}:{};};
+function weakOk(wk){const w=S.weak[wk];if(!w||!w.b){delete S.weak[wk];return;}if((w.d||0)>today())return;if(w.b>=3)delete S.weak[wk];else{const t=today();w.b++;if(w.b===2){w.f=t;w.d=t+2;}else w.d=Math.max((w.f||w.d-2)+7,t+1);}}
 /* 2. ve 3. turda aynı soru değil, aynı konunun başka bir sorusu gelir: cevabı ezberlemek yetmesin.
    Kelime, metin ve defter sorularının benzeri olmaz, onlar aynen döner. kn = asıl kör noktanın anahtarı */
 function blindSim(x){
   if(!(x.b>=2)||x.ctx||/^(voc\d|lec|tuzak)$/.test(x.k||""))return x;
-  const s=shuffle(BANK.concat(EXTRA).filter(y=>y.k===x.k&&y.q!==x.q&&!y.ctx&&!S.weak[y.q+"\t"+qRight(y)]))[0];
-  return s?Object.assign({},s,{kn:x.q+"\t"+qRight(x),hint:"Emin olup yanıldığın bir sorunun benzeri."}):x;}
+  const s=shuffle(BANK.concat(EXTRA).filter(y=>y.k===x.k&&y.q!==x.q&&!y.ctx&&!S.weak[qKey(y)]))[0];
+  return s?Object.assign({},s,{kn:qKey(x),hint:x.c?"Emin olup yanıldığın bir sorunun benzeri.":"Daha önce yanıldığın bir sorunun benzeri."}):x;}
 const isDue=q=>!q.b||(q.d||0)<=today();
-function markBlind(qs){qs.forEach(q=>{const w=S.weak[q.q+"\t"+qRight(q)];if(w&&typeof w==="object"&&!w.b){w.b=1;w.d=today();}});}
+function markBlind(qs,sure){qs.forEach(q=>{const w=S.weak[qKey(q)];if(w&&typeof w==="object"){if(!w.b){w.b=1;w.d=today();}if(sure)w.c=1;}});}
 function confSplit(qs,ok,un,cf){const used=Object.keys(un).some(i=>un[i]);return {used,
   blind:used?qs.filter((q,i)=>ok[i]===false&&(cf?un[i]===3:!un[i])):[],shaky:qs.filter((q,i)=>ok[i]&&(un[i]===1||un[i]===2))};}
 function unsureBtn(v,set,cf){
@@ -798,9 +836,9 @@ function unsureBtn(v,set,cf){
 const qSpan=q=>{const x=qHtml(q.q,q.tr);return x.fr?"<span class=\"fr\" lang=\"fr\">"+x.html+"</span>":x.html;};
 function confCard(used,blind,shaky,cf){
   if(!used)return h("p","tiny",cf?"Sorularda ne kadar emin olduğunu işaretlersen, “Eminim” deyip yanıldıkların burada ayrı görünür.":"Emin olmadığın soruda “Emin değilim”i işaretlersen, işaretlemeden yanıldıkların burada ayrı görünür.");
-  const n=blind.length,c=h("section","card conf","<h2>Emin olup yanıldıkların</h2><p class=\"lead\">"+(cf?n?n+" soruda “Eminim” dedin ama yanıldın. En çok bunlar işine yarar.":"“Eminim” dediğin hiçbir soruda yanılmadın.":n?n+" soruyu “Emin değilim” demeden yanlış yaptın. Emin olarak yanıldıysan en çok bunlar işine yarar.":"Yanlış yaptığın her soruda “Emin değilim”i işaretlemişsin.")+"</p>");
+  const n=blind.length,c=h("section","card conf","<h2>"+(cf?"Emin olup yanıldıkların":"Tereddüt işaretlemeden yanlış yaptıkların")+"</h2><p class=\"lead\">"+(cf?n?n+" soruda “Eminim” dedin ama yanıldın. En çok bunlar işine yarar.":"“Eminim” dediğin hiçbir soruda yanılmadın.":n?n+" soruda “Emin değilim” demedin ve yanlış çıktı. Emin olup olmadığını bilemem, yine de önce bunlara bak.":"Yanlış yaptığın her soruda “Emin değilim”i işaretlemişsin.")+"</p>");
   const li=(qs,cls)=>c.appendChild(h("ul","weak"+cls,qs.map(q=>"<li>"+qSpan(q)+"<br>→ "+ansT(qRight(q),q.tr)+"</li>").join("")));
-  if(blind.length)li(blind,"");
+  if(blind.length){li(blind,"");c.appendChild(h("p","tiny","Üç kez sorulur: ilk doğru cevabından 2 ve 7 gün sonra benzeri gelir."));}
   if(shaky.length){c.appendChild(h("p","lead",shaky.length+" soruyu emin olmadan bildin. Bunlar henüz oturmamış."));li(shaky," shaky");}
   return c;}
 /* konu adı: ayraç içindeki Fransızca terimi ekran okuyucu Fransızca okur */
@@ -823,10 +861,12 @@ function skillRows(){const ks=Object.keys(S.sk).filter(b=>SKILLS[b]&&S.sk[b][1]>
   return "<h2>Okuma becerileri</h2><p class=\"lead\">Belle-Rive dosyalarında ipucu almadan, ilk seferde yaptıkların.</p><div class=\"prog trow wd2\">"+ks.map(b=>{const [a,n]=S.sk[b],p=Math.round(100*a/n);return "<span>"+SKILLS[b]+"</span><div class=\"bar"+(n>2&&p<50?" low":"")+"\"><i style=\"width:"+p+"%\"></i></div><span class=\"n\">"+a+" / "+n+"</span>";}).join("")+"</div>";}
 function recent(k){const g=S.log[k]||"",a=S.top[k];return g.length>=8?(g.split("1").length-1)/g.length:a[0]/a[1];}
 function topicRows(by,rate){
-  const f=rate||(k=>by[k][0]/by[k][1]),ks=Object.keys(by).filter(k=>TOPICS[k]&&by[k][1]>0).sort((a,b)=>f(a)-f(b));
-  if(!ks.length)return "";
+  const f=rate||(k=>by[k][0]/by[k][1]),ks=Object.keys(by).filter(k=>TOPICS[k]&&by[k][1]>0).sort((a,b)=>f(a)-f(b)),sup=rate?Object.keys(S.help).filter(k=>TOPICS[k]&&S.help[k]&&!ks.includes(k)):[];
+  if(!ks.length&&!sup.length)return "";
   return "<div class=\"prog trow\">"+ks.map((k,ix)=>{const p=Math.round(100*f(k));
-    return "<span>"+topH(k)+"</span><div class=\"bar"+(p<50||(ix===0&&p<100)?" low":"")+"\"><i style=\"width:"+p+"%\"></i></div><span class=\"n\">"+(rate?"<span class=\"sr\">son cevaplar yüzde "+p+", toplam </span>":"")+by[k][0]+" / "+by[k][1]+(rate&&S.help[k]?"<small>+"+S.help[k]+" destekli</small>":"")+"</span>";}).join("")+"</div>";
+    return "<span>"+topH(k)+"</span><div class=\"bar"+(p<50||(ix===0&&p<100)?" low":"")+"\"><i style=\"width:"+p+"%\"></i></div><span class=\"n\">"+(rate?"<span class=\"sr\">son cevaplar yüzde "+p+", toplam </span>":"")+by[k][0]+" / "+by[k][1]+(rate&&S.help[k]?"<small>+"+S.help[k]+" destekli</small>":"")+"</span>";}).join("")+
+    /* yalnızca ipucuyla çözülen konu: yüzdesi yok, ama çalışma görünür */
+    sup.map(k=>"<span>"+topH(k)+"</span><span class=\"sup\">Henüz tek başına denemedin</span><span class=\"n\"><small>"+S.help[k]+" destekli</small></span>").join("")+"</div>";
 }
 function weakest(only){
   const ks=Object.keys(S.top).filter(k=>(!only||only(k))&&TOPICS[k]&&S.top[k][1]>=4);if(!ks.length)return null;
@@ -834,9 +874,9 @@ function weakest(only){
 }
 function startQuiz(kind){
   let q=[],title="";
-  if(kind==="quick"){ALLU.filter(u=>u.n<=UN&&u.n>=lo()).forEach(u=>{const per=u.n===UN?4:2;unitKeys(u.n).forEach(k=>{q=q.concat(pickAll(k,per));});q=q.concat(pickAll("voc"+u.n,2));});q=shuffle(q).slice(0,20);title="Bölüm 1–"+UN+" karışık";}
+  if(kind==="quick"){ALLU.filter(u=>u.n<=UN&&u.n>=(UN?1:0)).forEach(u=>{const per=u.n===UN?4:2;unitKeys(u.n).forEach(k=>{q=q.concat(pickAll(k,per));});q=q.concat(pickAll("voc"+u.n,2));});q=tekil(shuffle(q)).slice(0,20);title="Bölüm 1–"+UN+" karışık";}
   else if(kind==="unit"){let g=[];unitKeys(UN).forEach(k=>{g=g.concat(pickAll(k,Math.ceil(14/unitKeys(UN).length)));});
-    const b=shuffle(g).slice(0,14).concat(pickAll("voc"+UN,2));q=shuffle(b.concat(autoVoc(UN,20-b.length,4)));title=uName(UN)+" soruları";}
+    const u=new Set(),b=tekil(shuffle(g),u).slice(0,14).concat(tekil(pickAll("voc"+UN,99),u).slice(0,2)),u2=new Set(b.map(hedef));q=shuffle(b.concat(autoVoc(UN,20-b.length,4,u2)));title=uName(UN)+" soruları";}
   else if(kind==="cloze"){q=clozeQs(15);title="Cümleyi tamamla";}
   else if(kind==="okunus"){q=shuffle(OKS).slice(0,10).map(okQ);title="Nasıl okunur?";}
   else if(kind==="verbe"){q=verbQs(15,scope());title="Fiil tanıma";}
@@ -844,7 +884,7 @@ function startQuiz(kind){
   else if(kind==="genre"){q=genderQs(15);title="un mü, une mü?";}
   else if(kind==="ordre"){q=orderQs(10);title="Cümle kur";}
   else if(kind==="dictee"){q=orderQs(8,true);title="Dinle ve kur";}
-  else if(kind==="blind"){q=shuffle(weakQs().filter(x=>x.b&&isDue(x))).slice(0,20).map(blindSim);title="Emin olup yanıldıkların";}
+  else if(kind==="blind"||kind==="isaretsiz"){const c=kind==="blind";q=shuffle(weakQs().filter(x=>x.b&&!!x.c===c&&isDue(x))).slice(0,20).map(blindSim);title=c?"Emin olup yanıldıkların":"İşaretlemeden yanıldıkların";}
   else if(kind.startsWith("top:")){q=pickAll(kind.slice(4),5);title=TOPICS[kind.slice(4)];}
   else if(kind==="trap"){q=shuffle(trapPool(scope())).slice(0,15);title="Tuzak soruları";}
   if(!q.length)return;
@@ -880,7 +920,7 @@ function clockTxt(){const el=Math.round(exMs()/1000);if(!E.rd)return "geçen sü
 function buildExam(final){
   const qs0=final?[["pres",1],["pc",2],["neg",2],["temps",1],["imp",2],["pcimp",2],["yen",1],["enq",2],["adj",1],["rel",3],["comp",3],["poss",2],["fut",3],["si",3],["on",2],["oblig",2],["impe",3],["subj",4],["neque",2],["sup",3],["ment",2]]
     .flatMap(x=>pickAll4(x[0],x[1])).concat([[1,1],[2,1],[3,1],[4,2],[5,1],[6,2]].flatMap(x=>autoVoc(x[0],x[1],4))):null;
-  let qs=qs0||[].concat(pick("pres",3),pick("pc",6),pick("neg",6),pick("temps",4),pick("imp",6),pick("pcimp",6),pick("yen",4),pick("enq",4),pick("adj",4),pick("voc1",4),pick("voc2",4),autoVoc(1,1,4),autoVoc(2,1,4),verbQs(1));
+  let qs=qs0||[].concat(pick("pres",3),pick("pc",6),pick("neg",6),pick("temps",4),pick("imp",6),pick("pcimp",6),pick("yen",4),pick("enq",4),pick("adj",4),...[1,2].map(n=>{const p=pick("voc"+n,4);return p.concat(autoVoc(n,1,4,new Set(p.map(hedef))));}),verbQs(1));
   qs=shuffle(qs);
   shuffle(Object.keys(PASS).filter(p=>(final?/^f\d/:/^p\d/).test(p))).slice(0,2).forEach(p=>{qs=qs.concat(BANK.filter(x=>x.ctx===p));});
   E={q:qs.map(q=>Object.assign({},q,{ord:shuffle(q.o.map((t,i)=>i))})),ans:qs.map(()=>-1),i:0,un:{},cf:!!S.conf,id:Date.now(),el:0,t0:0,arm:false,done:false,fin:!!final};T=null;
@@ -898,10 +938,11 @@ function exSync(raw){if(!E||E.done||raw===lastX)return;const on=exOpen(),n=raw?l
   if(n&&n.id===E.id&&JSON.stringify([n.ans,n.un])===JSON.stringify([E.ans,E.un||{}]))return;
   E=n;lastX=raw;if(E)E.pause=!on;else warn("x","");if(location.hash==="#test"&&!T)vTest();}
 function clearExam(){try{localStorage.removeItem(EKEY);}catch(e){}}
+const exOk=r=>!!r&&Array.isArray(r.q)&&r.q.length>0&&Array.isArray(r.ans)&&r.ans.length===r.q.length&&r.q.every(q=>q&&Array.isArray(q.o)&&Array.isArray(q.ord));
 function loadExam(){try{const r=JSON.parse(localStorage.getItem(EKEY)||"null");
   /* sonucu zaten kaydedilmiş prova ikinci kez sayılmaz */
   if(r&&r.id&&S.exams.some(x=>x.id===r.id)){clearExam();return null;}
-  if(r&&Array.isArray(r.q)&&r.q.length&&Array.isArray(r.ans)&&r.ans.length===r.q.length&&r.q.every(q=>q&&Array.isArray(q.o)&&Array.isArray(q.ord)))
+  if(exOk(r))
     return {id:r.id||Date.now(),fin:!!r.fin,rd:!!r.rd,q:r.q,ans:r.ans,un:r.un&&typeof r.un==="object"?r.un:{},cf:!!r.cf,i:Math.min(r.i||0,r.q.length-1),el:Math.max(0,(+r.el||0)*1000),t0:0,pause:!!r.pause,arm:false,done:false};}catch(e){}return null;}
 function mmss(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 
@@ -912,11 +953,11 @@ function testMenu(){
     wb.onclick=()=>{resumeExam();vTest();view.parentElement.scrollTop=0;};w.appendChild(wb);view.appendChild(w);}
   const start=(b,f)=>{let a=false;b.onclick=()=>{if(wait&&!a){a=true;b.textContent="Yarım prova silinsin mi?";return;}f();vTest();view.parentElement.scrollTop=0;};};
   const last=S.exams.slice(-3).map(x=>"<b>"+x.s+"/"+x.n+"</b>").join(" · ");
-  const wq=weakQs(),nw=wq.filter(isDue).length,ab=wq.filter(q=>q.b),nb=ab.filter(isDue).length,nd=ab.length?Math.min(...ab.map(q=>q.d||0))-today():0;
+  const wq=weakQs(),nw=wq.filter(isDue).length,ab=wq.filter(q=>q.b);
   const put=(g,l)=>l.forEach(o=>{const x=h("button","choice","<strong>"+o[1]+"</strong><small>"+o[2]+"</small>");x.type="button";x.disabled=!!o[3];x.onclick=()=>startQuiz(o[0]);g.appendChild(x);});
   /* çalışma: tek büyük düğme, altında yalnızca o an işe yarayanlar */
   const t=h("section","card","<h2>Soru çöz</h2><p class=\"lead\">20 soru, her cevaptan sonra açıklaması gelir.</p>"),tb=h("button","btn",UN<2?uName(UN)+" soruları":"Bölüm 1–"+UN+" karışık");tb.type="button";tb.onclick=()=>startQuiz(UN<2?"unit":"quick");t.appendChild(tb);
-  {const g=h("div","choices"),l=[];if(UN>1)l.push(["unit","Yalnızca "+uName(UN),"20 soru"]);if(nw)l.push(["weak","Yanlışlarım",nw+" soru"]);if(ab.length)l.push(["blind","Emin olup yanıldıkların",nb?nb+" soru":ab.length+" soru, "+(nd===1?"yarın":nd+" gün sonra"),!nb]);
+  {const g=h("div","choices"),l=[];if(UN>1)l.push(["unit","Yalnızca "+uName(UN),"20 soru"]);if(nw)l.push(["weak","Yanlışlarım",nw+" soru"]);[["blind","Emin olup yanıldıkların",1],["isaretsiz","İşaretlemeden yanıldıkların",0]].forEach(x=>{const g=ab.filter(q=>!!q.c===!!x[2]);if(!g.length)return;const r=g.filter(isDue).length,d=Math.min(...g.map(q=>q.d||0));l.push([x[0],x[1],r?r+" soru":g.length+" soru, sıradaki tekrar "+dayTr(d),!r]);});
     if(l.length){put(g,l);t.appendChild(g);}}
   const c=h("section","card today","<h2>Prova</h2><p class=\"lead\">60 soru, cevaplar sonda. Vize <span class=\"nw\">Bölüm 1–2’den</span>, final altı bölümden sorar."+(last?" Son provalar: "+last:"")+"</p>");
   const rw=h("div","row"),cb=h("button","btn","Vize provası"),cf=h("button","btn","Final provası");
@@ -926,10 +967,10 @@ function testMenu(){
   if(UN){view.append(c,t);tb.classList.add("ghost");}else view.appendChild(t);
   const t2=h("section","card","<h2>Hızlı alıştırmalar</h2>"),g2=h("div","choices"),mx=scope(),cnt=(k,n,w)=>{const c=Math.min(n,poolSize(k,mx));return [k,c?c+" "+w:"bu bölümde yok",!c];};
   /* çalışılmamış bölümden soru gelmesi ancak öğrenci isterse olur */
-  if(UN<UNITS.length){const sg=h("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Soruların kapsamı");
+  {const sg=h("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Soruların kapsamı");
     [[0,UN<2?uName(UN):"Bölüm 1–"+UN],[1,"Bütün defter"]].forEach(o=>{const b=h("button",(S.all||0)===o[0]?"on":"",o[1]);b.type="button";b.setAttribute("aria-pressed",(S.all||0)===o[0]);b.onclick=()=>{S.all=o[0];save();const y=view.parentElement.scrollTop;keepFocus(view,()=>{view.innerHTML="";testMenu();});view.parentElement.scrollTop=y;};sg.appendChild(b);});t2.appendChild(sg);}
   const it=(k,t,n,w)=>{const c=cnt(k,n,w);return [k,t,c[1],c[2]];};
-  put(g2,[it("cloze","Cümleyi tamamla",15,"soru"),it("ordre","Cümle kur",10,"cümle")].concat(canSpeak&&!noFrVoice()?[it("dictee","Dinle ve kur",8,"cümle")]:[],[it("genre","un mü, une mü?",15,"kelime"),it("verbe","Fiil tanıma",15,"soru"),it("trap","Tuzaklar",15,"soru"),["okunus","Nasıl okunur?","10 kelime"]]).filter(x=>!x[3]));t2.appendChild(g2);view.appendChild(t2);
+  put(g2,[it("cloze","Cümleyi tamamla",15,"soru"),it("ordre","Cümle kur",10,"cümle")].concat(canSpeak&&!noFrVoice()?[it("dictee","Dinle ve kur",8,"cümle")]:[],[it("genre","un mü, une mü?",15,"kelime"),it("verbe","Fiil tanıma",15,"soru"),it("trap","Tuzaklar",15,"soru"),["okunus","Nasıl okunur?","10 kelime, her bölümde ortak"]]).filter(x=>!x[3]));t2.appendChild(g2);view.appendChild(t2);
   const o=h("button","litem","<strong>Son gün özeti</strong><span class=\"pill\">aç</span><small>Altı bölümün kuralları tek sayfada</small>");
   o.onclick=()=>{location.hash="ozet";};view.appendChild(o);
   if(!UN)view.appendChild(c);
@@ -947,7 +988,7 @@ function vTest(){
   if(T.at===T.i)T.i++;run();
   if(T.i>=T.q.length){
     const cs=confSplit(T.q,T.ok,T.un,T.cf);
-    if(!T.done){T.done=true;markBlind(cs.blind);save();}
+    if(!T.done){T.done=true;markBlind(cs.blind,T.cf);save();}
     const r=T.s/T.q.length;
     const c=h("section","card");
     c.innerHTML="<h1>"+T.title+"</h1><div class=\"score\">"+T.s+" / "+T.q.length+"</div><p>"+(r>=.85?"Çok iyi. Bu kısım cebinde.":r>=.6?"İyi gidiyor. Yanlışlara bir bak, sonra tekrar dene.":"Bu konulara bir tur daha lazım. Aşağıdaki yanlışları incele.")+"</p>"+
@@ -974,10 +1015,10 @@ function finishExam(){
   /* boş soru puan getirmez ve Yanlışlarım’a girer, ama kelime kutusunu ve karneyi düşürmez: süre yetmemiş olabilir */
   E.q.forEach((q,i)=>{const ok=E.ans[i]===q.a,blank=E.ans[i]<0;if(ok)s++;
     const a=by[q.k]||(by[q.k]=[0,0]);a[1]++;if(ok)a[0]++;if(!blank)bump(q.k,ok);
-    delete S.weak[q.q];const wk=q.q+"\t"+q.o[q.a];if(ok)weakOk(wk);
+    delete S.weak[q.q];const wk=qKey(q);if(ok)weakOk(wk);
     else{wrong.push(i);S.weak[wk]={...blindOf(wk),r:q.o[q.a],o:q.o,t:"m",e:q.e,k:q.k,tr:q.tr,ctx:q.ctx};if(q.card&&!blank)S.cards[q.card]={box:Math.max(0,((S.cards[q.card]||{}).box||0)-2),due:today()};}});
   const sec=Math.round(exMs()/1000);E.el=exMs();E.t0=0;
-  const {used,blind,shaky}=confSplit(E.q,E.q.map((q,i)=>E.ans[i]<0?null:E.ans[i]===q.a),E.un||{},E.cf);markBlind(blind);
+  const {used,blind,shaky}=confSplit(E.q,E.q.map((q,i)=>E.ans[i]<0?null:E.ans[i]===q.a),E.un||{},E.cf);markBlind(blind,E.cf);
   E.done=true;E.res={s,by,wrong,sec,used,blind,shaky};
   S.exams.push({id:E.id,f:E.rd?2:E.fin?1:0,s,n:E.q.length,d:today(),sec,by});
   /* yarım prova ancak sonuç yazıldıktan sonra silinir; yer doluysa önce onun yeri boşaltılıp yeniden denenir */
@@ -1086,7 +1127,7 @@ function leaf(cls){const m=view.parentElement,r=m.getBoundingClientRect(),l=h("d
   l.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;padding:"+getComputedStyle(m).padding+";background-position:0 "+(-m.scrollTop)+"px";c.style.marginTop=-m.scrollTop+"px";l.appendChild(c);return l;}
 function pageTurn(to){
   const i=TORD.indexOf(secNow),j=TORD.indexOf(to);secNow=to;document.querySelectorAll(".leaf").forEach(x=>x.remove());
-  if(i<0||j<0||i===j||calm.matches||!view.animate||view.getElementsByTagName("*").length>1600)return null;
+  if(i<0||j<0||i===j||calm.matches||S.an===0||!view.animate||view.getElementsByTagName("*").length>1600)return null;
   const old=leaf(j>i?"":" dn"),S0="perspective(1700px) rotateY(0deg)",S1="perspective(1700px) rotateY(-93deg)",o={duration:270,easing:"cubic-bezier(.42,.02,.5,1)"};
   return ()=>{document.body.appendChild(old);const end=()=>document.querySelectorAll(".leaf").forEach(x=>x.remove());
     if(j>i){old.style.setProperty("--sh","1");const a=old.animate([{transform:S0},{transform:S1}],o);a.onfinish=a.oncancel=end;}

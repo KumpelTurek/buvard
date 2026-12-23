@@ -382,7 +382,7 @@ const TESTPOOL0=[
  {t:"m",k:"etre",q:"Mes parents ___ à la maison.",o:["sont","ont","est","êtes"],a:0,e:"Annemle babam, yani onlar: sont."},
  {t:"m",k:"etre",q:"Tu ___ content ?",o:["es","est","as","suis"],a:0,e:"tu ile es gelir."},
  {t:"m",k:"avoir",q:"Tu ___ quel âge ?",o:["as","es","a","ai"],a:0,e:"Yaş avoir ile sorulur: tu as."},
- {t:"m",k:"avoir",q:"Dans la rue, ___ un café et une école.",o:["il y a","il est","il a y","y il a"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
+ {t:"m",k:"avoir",q:"Dans la rue, ___ un café et une école.",o:["il y a","il est","il a y"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
  {t:"m",k:"art",q:"___ voiture est rouge.",o:["La","Le","Les","Un"],a:0,e:"voiture dişil ve tek: la voiture."},
  {t:"m",k:"art",q:"C'est ___ école.",o:["une","un","des","la"],a:0,e:"école dişil. la, ünlüden önce l' olurdu."},
  {t:"m",k:"erv",q:"Mes amis ___ à Ankara.",o:["habitent","habite","habitons","habitez"],a:0,e:"Arkadaşlarım, yani onlar: -ent."},

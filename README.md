@@ -34,7 +34,7 @@ Saf HTML, CSS ve JavaScript. Derleme adımı yok: `index.html` dosyasını açma
 4. Kişiler ve yerler `js/data/belle-rive.js` dosyasından gelir. Yön tarifi yazarken haritaya bak.
 5. Her göreve üç ipucu yaz: önce dikkat, sonra dil, en son bağlantı. `b` görevin ölçtüğü okuma becerisidir (`SKILLS`), `no` her yanlış şıkkın neden yanlış olduğunu, `cl` kararı değiştiren satırı söyler. Biri yalan söyledi diye suçlu sayma; kanıtın gösterdiğinden fazlasını sorma.
 6. Gazetedeki haberini `js/data/gazete.js` dosyasına, aynı kimlikle yaz. Aynı dosyadaki `TF` listesine iki yeni olay sorusu ekle: ilki ertesi gün, ikincisi bir hafta sonra sorulur. Kişi başka dosyalarda da geçiyorsa `js/data/belle-rive.js` içindeki `MEM` listesine bu dosyadan ne hatırlanacağını yaz. Haritadaki günlük olaylar `js/data/gunluk.js` dosyasındadır.
-7. `node test/icerik.test.js` çalıştır, `sw.js` içindeki `VERSION` ile `js/outils.js` içindeki `SURUM` değerini artır, `hakkinda.html` sayfasına ne değiştiğini yaz.
+7. `node test/icerik.test.js` çalıştır, `sw.js` içindeki `VERSION` ile `js/outils.js` içindeki `SURUM` değerini artır, `hakkinda.html` sayfasına ne değiştiğini yaz. Davranış denetimi (kayıt, yedek, tekrar takvimi, gazete, arama, 32.100 sınav üretimi): `node test/davranis.test.js`. Yayımlanmış bir sorunun metni değişirse `js/data/bank2.js` içindeki `ESKI` listesine, yeni soru eklenirse `test/soru-anahtarlari.json` dosyasına bir satır yazılır.
 
 ## Haklar
 
