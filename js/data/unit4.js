@@ -116,7 +116,7 @@ const GRAMMAR4=[
  {t:"m",q:"___ pleut, le match sera annulé.",o:["S'il","Si il","S'elle"],a:0,e:"si + il → s'il. Hava için hep il: il pleut."},
  {t:"m",q:"___ elle téléphone, dis-lui que je dors.",o:["Si","S'","Que"],a:0,e:"si yalnızca il / ils önünde kısalır."},
  {t:"w",q:"Si vous (vouloir) ___, on peut manger dehors.",a:["voulez"],e:"si'den sonra présent: vous voulez."},
- {t:"w",q:"Quand tu (arriver) ___ à la gare, envoie-moi un message.",a:["arriveras"],e:"Gelecekteki kesin an: quand + futur."},
+ {t:"w",id:"si:1u5i1rh",q:"Quand tu (arriver, futur) ___ à la gare, envoie-moi un message.",a:["arriveras"],e:"Gelecekteki kesin an: quand + futur."},
  {t:"m",tr:1,q:"« Je ne sais pas si le magasin est ouvert. » ne demek?",o:["Dükkân açık mı bilmiyorum.","Dükkân açıksa bilmiyorum.","Dükkân o kadar açık ki bilmiyorum."],a:0,e:"savoir + si = -ip -mediğini bilmek."},
  {t:"m",q:"— Tu n'as pas compris ? — ___, j'ai tout compris !",o:["Si","Oui","Non"],a:0,e:"Olumsuz soruya olumlu cevap: si."},
  {t:"m",q:"Hangisi doğru?",o:["Si tu perds ta clé, appelle-moi.","Si tu perdras ta clé, appelle-moi.","Si tu perdras ta clé, appelles-moi."],a:0,e:"si + présent, sonra emir."}

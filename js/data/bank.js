@@ -7,7 +7,7 @@ const PASS={
  p3:"Il y a trente ans, mon village était très calme. Il y avait une seule épicerie et personne n'avait de voiture. Les enfants jouaient dans les champs jusqu'au soir. Depuis 2010, tout a changé : on a construit une grande route et beaucoup de familles sont parties. Aujourd'hui, l'école n'existe plus.",
  p4:"L'été dernier, nous sommes partis une semaine en Bretagne. Quelle catastrophe ! Il a plu pendant cinq jours et il y avait du vent tout le temps. Nous ne nous sommes jamais baignés. Les enfants s'ennuyaient à l'hôtel. Le dernier jour, enfin, il faisait beau : nous sommes allés à la plage et nous y sommes restés jusqu'au soir."
 };
-const B=(k,q,o,e,ctx)=>({t:"m",k,q,o:o.split("|"),a:0,e,ctx,tr:/ne demek/.test(q)});
+const B=(k,q,o,e,ctx)=>({t:"m",k,q,o:o.split("|"),a:0,e,ctx,tr:/ne demek|ne diyor/.test(q)});
 const BANK=[
 // --- passé composé
 B("pc","Hier soir, nous ___ au restaurant.","sommes allés|avons allé|sommes allé|avons allés","aller, être alır; nous için participe çoğul: allés."),
@@ -62,12 +62,12 @@ B("imp","Il ___ très beau ce jour-là.","faisait|fesait|faisais|a faisé","Hava
 B("imp","À cette époque, vous ___ à Izmir ?","habitiez|habitez|habitaient|habitions","vous → -iez."),
 B("imp","Mon grand-père ___ toujours des histoires drôles.","racontait|racontais|racontaient|raconté","il → -ait."),
 B("imp","Avant, je ___ beaucoup de romans.","lisais|lirais|lisait|lu","nous lis-ons → je lisais."),
-B("imp","Les enfants ___ peur de l'orage.","avaient|avait|étaient|ont","avoir peur; les enfants → avaient."),
+B("imp","Quand ils étaient petits, mes frères ___ peur de l'orage.","avaient|avait|étaient|ont","avoir peur; mes frères, yani onlar → avaient."),
 B("imp","Quand nous ___ jeunes, nous sortions tous les soirs.","étions|étiez|avions|sommes","être → nous étions."),
 B("imp","Elle ___ le bus tous les matins à sept heures.","prenait|prendait|prenais|prennait","nous pren-ons → elle prenait."),
 B("imp","Tu ___ souvent au tennis quand tu étais étudiant ?","jouais|jouait|as joué|joues","Geçmişte alışkanlık, tu → -ais."),
 B("imp","L'infinitif de « nous buvions » est :","boire|buver|bouger|voir","boire: nous buvons → nous buvions."),
-B("imp","À l'université, je ___ toujours à minuit.","me couchais|me suis couché|me coucherai|me coucher","toujours + geçmiş dönem → imparfait."),
+B("imp","Quand j'étais à l'université, je ___ toujours à minuit.","me couchais|me suis couché|me coucherai|me coucher","toujours + geçmiş dönem → imparfait."),
 B("imp","L'année dernière, nous ___ à neuf heures chaque jour.","commencions|commençions|commencons|commenceions","i'den önce ç gerekmez: commencions."),
 B("imp","Il y ___ beaucoup de monde à la plage.","avait|avais|était|avaient","il y a → il y avait."),
 // --- y / en
@@ -200,7 +200,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  {t:"m",q:"Je n'ai ___ idée.",o:["aucune","aucun","rien"],a:0,e:"idée dişil → aucune."},
  {t:"m",q:"___ de mes cousins n'habite à Lyon.",o:["Aucun","Personne","Rien"],a:0,e:"Aucun de + isim: hiçbiri."},
  {t:"m",q:"J'ai cherché partout, mais je n'ai trouvé mes clés ___.",o:["nulle part","jamais","personne"],a:0,e:"partout ↔ nulle part."},
- {t:"m",q:"— Je ne veux pas y aller. — ___",o:["Moi non plus.","Moi aussi.","Moi oui."],a:0,e:"Olumsuz cümleye katılmak: moi non plus."},
+ {t:"m",id:"neg:18694i7",q:"— Je ne veux pas y aller. — ___ (aynı fikirde)",o:["Moi non plus.","Moi aussi.","Moi oui."],a:0,e:"Olumsuz cümleye katılmak: moi non plus."},
  {t:"m",tr:1,q:"« Je n'aime pas du tout ce film. » ne demek?",o:["Bu filmi hiç sevmiyorum.","Bu filmi henüz sevmedim.","Bu filmi artık sevmiyorum."],a:0,e:"pas du tout = hiç, kesinlikle."},
  {t:"w",q:"Olumsuz yap (aucun ile): Il y a trois chats dans la cour.",a:["il n'y a aucun chat dans la cour"],e:"aucun + tekil isim."},
  {t:"m",q:"Hangisi doğru?",o:["Personne ne m'a rien dit.","Personne m'a rien dit.","Personne ne m'a pas rien dit."],a:0,e:"ne kalır, pas gelmez. İki olumsuzluk birlikte olabilir: kimse bana bir şey söylemedi."}
@@ -249,7 +249,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  {t:"m",q:"D'habitude, elle se lève à 7 heures, mais hier, elle ___ à 9 heures.",o:["s'est levée","se levait","se lève"],a:0,e:"hier: tek seferlik olay → passé composé."},
  {t:"m",q:"Avant, nous ___ le bus. Un jour, nous avons pris le métro.",o:["prenions","avons pris","prendrons"],a:0,e:"avant: eski alışkanlık → imparfait."},
  {t:"m",q:"Quand j'___ petit, je me suis cassé le bras.",o:["étais","ai été","suis"],a:0,e:"Dönem, arka plan → imparfait."},
- {t:"m",q:"Il ___ beau, alors nous sommes sortis.",o:["faisait","a fait","fera"],a:0,e:"Hava tasviri → imparfait."},
+ {t:"m",id:"pcimp:17d8usd",q:"Quand nous sommes sortis, il ___ beau.",o:["faisait","a fait","fera"],a:0,e:"Dışarı çıktığımız andaki hava, yani dekor → imparfait."},
  {t:"m",q:"Hier, il ___ pendant deux heures.",o:["a plu","pleuvait","pleut"],a:0,e:"pendant + süre: bitmiş, süresi belli → passé composé."},
  {t:"m",q:"Soudain, quelqu'un ___ à la porte.",o:["a frappé","frappait","frappe"],a:0,e:"soudain: ani olay → passé composé."},
  {t:"m",q:"Autrefois, je ___ du thé. Maintenant, je bois du café.",o:["buvais","ai bu","bois"],a:0,e:"autrefois → imparfait."},
@@ -283,7 +283,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  {t:"m",q:"— Vous avez des questions ? — Non, je n'___ ai pas.",o:["en","les","y"],a:0,e:"des + isim → en."},
  {t:"m",q:"— Tu as une voiture ? Hangisi doğru cevap?",o:["Oui, j'en ai une.","Oui, j'ai en une.","Oui, j'y ai une."],a:0,e:"en fiilin önünde, une sonda."},
  {t:"m",q:"— Il y a combien de chaises ? — Il y ___ a six.",o:["en","y","les"],a:0,e:"il y en a + sayı."},
- {t:"m",q:"— Tu bois beaucoup de café ? — Oui, j'en bois ___.",o:["beaucoup","beaucoup de","un"],a:0,e:"en zaten “de café”nin yerini tuttu, de tekrar edilmez."},
+ {t:"m",q:"— Tu bois beaucoup de café ? — Oui, j'en bois ___.",o:["beaucoup","beaucoup de","très"],a:0,e:"en zaten “de café”nin yerini tuttu, de tekrar edilmez."},
  {t:"m",q:"— Vous parlez de vos vacances ? — Oui, nous ___ parlons.",o:["en","y","la"],a:0,e:"parler de → en."},
  {t:"m",q:"— Tu as peur de l'orage ? — Non, je n'___ ai pas peur.",o:["en","y","la"],a:0,e:"avoir peur de → en."},
  {t:"m",q:"— Vous avez pris du dessert ? — Oui, j'___ ai pris.",o:["en","y","les"],a:0,e:"du dessert → en, yardımcı fiilin önünde."},
@@ -299,11 +299,11 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
   [
   // passé composé / imparfait
   B("pcimp","Je ___ un film quand la lumière s'est éteinte.","regardais|ai regardé|regarde|regarderai","Süren eylem → imparfait."),
-  B("pcimp","Quand nous sommes arrivés, il ___.","pleuvait|a plu|pleut|pleuvra","Vardığımızda süren durum → imparfait."),
+  B("pcimp","Quand nous sommes arrivés, il ___ déjà.","pleuvait|a plu|pleut|pleuvra","Vardığımızda süren durum → imparfait."),
   B("pcimp","D'habitude, elle prenait le bus, mais hier, elle ___ un taxi.","a pris|prenait|prend|prendra","hier: tek olay → passé composé."),
   B("pcimp","Quand j'étais enfant, je ___ tous les étés chez mes grands-parents.","passais|ai passé|passe|suis passé","tous les étés: alışkanlık → imparfait."),
   B("pcimp","Tout à coup, quelqu'un ___ à la porte.","a frappé|frappait|frappe|frappera","tout à coup: ani olay → passé composé."),
-  B("pcimp","Il ___ très froid ce matin-là, alors j'ai mis mon manteau.","faisait|a fait|fait|fera","Hava tasviri → imparfait."),
+  B("pcimp","Quand je suis sorti ce matin-là, il ___ très froid.","faisait|a fait|fait|fera","Hava tasviri → imparfait."),
   B("pcimp","Hier, nous ___ pendant trois heures.","avons marché|marchions|marchons|marcherons","pendant + süre: bitmiş eylem → passé composé."),
   B("pcimp","Pendant que je ___, mon frère faisait ses devoirs.","cuisinais|ai cuisiné|cuisine|cuisinerai","pendant que + imparfait: iki eylem aynı anda sürüyor."),
   B("pcimp","L'année dernière, il ___ de changer de métier.","a décidé|décidait|décide|décidera","Tek seferlik karar → passé composé."),
@@ -311,7 +311,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
   B("pcimp","Nous ___ dans le parc quand nous avons vu Paul.","marchions|avons marché|marchons|marcherons","Arka planda süren eylem → imparfait."),
   B("pcimp","Quand elle ___ jeune, elle a habité deux ans à Londres.","était|a été|est|sera","Dönem, arka plan → imparfait."),
   B("pcimp","« Quand il est entré, tout le monde parlait. » Cela veut dire :","Les gens parlaient déjà avant son arrivée.|Les gens ont commencé à parler après son arrivée.|Personne ne parlait.|Il parlait à tout le monde.","parlait imparfait: o girdiğinde konuşma zaten sürüyordu."),
-  B("pcimp","Ce jour-là, il ___ beau et les oiseaux ___.","faisait … chantaient|a fait … ont chanté|fait … chantent|fera … chanteront","Tasvir: ikisi de imparfait."),
+  B("pcimp","Quand je me suis réveillé, il ___ beau et les oiseaux ___.","faisait … chantaient|a fait … ont chanté|fait … chantent|fera … chanteront","Uyandığın anda süren sahne: ikisi de imparfait."),
   // en: quantité, de
   B("enq","— Tu as des frères ? — Oui, j'___ ai deux.","en|y|les|le","des + isim → en, sayı sonda."),
   B("enq","— Vous voulez du café ? — Non merci, je n'___ veux pas.","en|y|le|lui","du + isim → en."),
@@ -329,7 +329,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
   B("neg","Je n'ai ___ ami dans cette ville.","aucun|aucune|rien|personne","ami eril → aucun."),
   B("neg","— Tu as déjà fini ? — Non, je n'ai ___ fini.","pas encore|plus|personne|nulle part","déjà → pas encore: henüz değil."),
   B("neg","___ étudiant n'a réussi l'examen.","Aucun|Personne|Rien|Jamais","Aucun + isim + ne: hiçbir öğrenci."),
-  B("neg","— Je n'aime pas le brouillard. — ___","Moi non plus.|Moi aussi.|Moi oui.|Moi pas.","Olumsuz cümleye katılmak: moi non plus."),
+  B("neg","— Je n'aime pas le brouillard. — ___ (aynı fikirde)","Moi non plus.|Moi aussi.|Moi oui.|Moi pas.","Olumsuz cümleye katılmak: moi non plus."),
   B("neg","J'ai cherché mon portefeuille partout, mais je ne l'ai trouvé ___.","nulle part|personne|rien|aucun","partout ↔ nulle part."),
   B("neg","Je ne veux pas ___ sortir ce soir : je suis trop fatigué.","du tout|de tout|rien|aucun","ne … pas du tout = kesinlikle değil."),
   B("pc","— Tu as vu Marie ? — Oui, je l'ai ___ hier.","vue|vu|vus|vues","l' = Marie, fiilden önce → vue."),
@@ -441,7 +441,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
 (function(){
   [
   B("temps","Je travaille dans cette entreprise ___ 2020, et j'aime toujours mon travail.","depuis|il y a|pendant|dans","Hâlâ çalışıyorum → depuis."),
-  B("temps","J'ai travaillé dans cette entreprise ___ cinq ans, puis j'ai changé de métier.","pendant|depuis|il y a|dans","Bitti, süresi belli → pendant."),
+  B("temps","J'ai travaillé dans cette entreprise ___ cinq ans, de 2015 à 2020.","pendant|depuis|il y a|dans","Bitti, süresi belli → pendant."),
   B("temps","J'ai commencé ce travail ___ cinq ans.","il y a|depuis|pendant|dans","Başlama anı, beş yıl önce → il y a."),
   B("temps","Dans « Il est parti il y a un an », « il y a » exprime :","un moment du passé|une chose qui existe|une action qui continue|un projet futur","il y a + süre = … önce. “Var” anlamındaki il y a ile karıştırma."),
   B("neg","Quelle phrase est correcte ?","Je n'ai rien entendu.|Je n'ai entendu rien.|Je n'ai pas rien entendu.|J'ai rien n'entendu.","rien, yardımcı fiil ile participe arasına girer."),
@@ -452,7 +452,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
   B("neg","« Il y a plus de monde aujourd'hui. » Ici, « plus » veut dire :","davantage|ne … plus|jamais|personne","ne yoksa plus = daha fazla. Olumsuzluk değil."),
   B("neg","« Une personne a téléphoné. » Cela veut dire :","Quelqu'un a téléphoné.|Personne n'a téléphoné.|Rien ne s'est passé.|Tout le monde a téléphoné.","une personne = bir kişi. Olumsuz olması için ne gerekir."),
   B("neg","Il n'y a pas ___ lait dans le frigo.","de|du|le|des","Olumsuzda du → de."),
-  B("yen","Je vais à la bibliothèque à 9 h et j'___ reviens à midi.","en|y|la|lui","revenir DE la bibliothèque → en."),
+  B("yen","J'arrive à la bibliothèque à 9 h et j'___ sors à midi.","en|y|la|lui","sortir DE la bibliothèque → en."),
   B("yen","La bibliothèque ? J'___ vais tous les samedis.","y|en|la|lui","aller À la bibliothèque → y."),
   B("enq","— Tu veux des pommes ? — Oui, j'___ veux deux.","en|y|les|des","des + isim → en, sayı sonda."),
   B("yen","— Tu veux aller au cinéma ? — Oui, je veux ___ aller.","y|en|le|lui","au cinéma → y, mastarın önünde."),

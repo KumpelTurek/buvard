@@ -179,7 +179,7 @@ const GRAMMAR0=[
  {t:"m",q:"Elle ___ trente ans.",o:["a","est","as"],a:0,e:"Yaş avoir ile söylenir: elle a trente ans."},
  {t:"m",q:"Nous ___ deux enfants.",o:["avons","avez","sommes"],a:0,e:"nous ile avons gelir."},
  {t:"m",q:"Ils ___ une voiture.",o:["ont","sont","a"],a:0,e:"Arabaları var: ils ont."},
- {t:"m",q:"___ trois chambres dans la maison.",o:["Il y a","Il est","Ils ont"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
+ {t:"m",q:"___ trois chambres dans la maison.",o:["Il y a","Il est","Il a y"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
  {t:"m",q:"J'ai ___ ! On mange ?",o:["faim","froid","soif"],a:0,e:"Yemekten söz ediyor: acıktım, j'ai faim."},
  {t:"w",q:"Tamamla: Vous ___ un stylo ?",a:["avez"],e:"vous ile avez gelir."},
  {t:"w",q:"Fransızca yaz: On sekiz yaşındayım.",a:["J'ai dix-huit ans.","J'ai 18 ans."],e:"Yaş avoir ile: j'ai … ans."}]},
@@ -247,7 +247,7 @@ const GRAMMAR0=[
  ex:[
  {t:"m",q:"Je ___ comprends pas.",o:["ne","n'","non"],a:0,e:"Fiil ünsüzle başlıyor: ne."},
  {t:"m",q:"Il ___ habite pas ici.",o:["n'","ne","pas"],a:0,e:"habite okunmayan h ile başlar: n'."},
- {t:"m",q:"Je n'ai pas ___ voiture.",o:["de","une","la"],a:0,e:"Yok derken une, de olur."},
+ {t:"m",q:"Je n'ai pas ___ voiture.",o:["de","une","des"],a:0,e:"Yok derken une, de olur."},
  {t:"m",q:"Elle n'aime pas ___ fromage.",o:["le","de","du"],a:0,e:"le, la, les olumsuzda değişmez."},
  {t:"m",q:"Ce n'est ___ difficile.",o:["pas","ne","non"],a:0,e:"Cümlenin içinde pas kullanılır. non tek başına hayır demektir."},
  {t:"m",q:"Param yok. Hangisi doğru?",o:["Je n'ai pas d'argent.","Je n'ai pas un argent.","Je ne suis pas d'argent."],a:0,e:"avoir ile kurulur, de ünlüden önce d' olur."},
@@ -280,7 +280,7 @@ const GRAMMAR0=[
  {t:"m",q:"___ tu ne viens pas ? Parce que je suis malade.",o:["Pourquoi","Combien","Qui"],a:0,e:"Cevap parce que ile başlıyor: pourquoi."},
  {t:"w",q:"Tamamla: ___ ça va ? (nasıl)",a:["Comment"],e:"Comment ça va ? Nasılsın?"}]},
 {id:"mon",tt:"Benim, senin, onun",title:"mon, ma, mes",sub:"Kimin olduğunu söylemek: annem, senin çantan, onların evi.",
- html:`<p>Türkçede “annem” derken sona ek geliriz. Fransızcada isimden önce ayrı bir kelime gelir ve <b>sahibine değil, isme</b> uyar.</p>
+ html:`<p>Türkçede “annem” derken sona ek getiririz. Fransızcada isimden önce ayrı bir kelime gelir ve <b>sahibine değil, isme</b> uyar.</p>
  <div class="tw"><table><tr><th></th><th>Eril</th><th>Dişil</th><th>Çoğul</th></tr>
  <tr><td>benim</td><td class="fr"><b>mon</b> père</td><td class="fr"><b>ma</b> mère</td><td class="fr"><b>mes</b> parents</td></tr>
  <tr><td>senin</td><td class="fr"><b>ton</b> père</td><td class="fr"><b>ta</b> mère</td><td class="fr"><b>tes</b> parents</td></tr>
@@ -300,7 +300,7 @@ const GRAMMAR0=[
  {t:"m",q:"C'est ___ amie Léa. (benim)",o:["mon","ma","mes"],a:0,e:"amie dişil ama ünlüyle başlıyor: mon amie."},
  {t:"m",q:"Nous aimons ___ ville. (bizim)",o:["notre","nos","leur"],a:0,e:"Tek şehir ve bizim: notre ville."},
  {t:"w",q:"Tamamla: Ils habitent chez ___ parents. (onların)",a:["leurs"],e:"parents çoğul: leurs parents."},
- {t:"w",q:"Fransızca yaz: Babam burada.",a:["Mon père est ici."],e:"père eril: mon père. Nerede olduğunu être söyler."}]},
+ {t:"w",q:"Fransızca yaz: Babam burada.",a:["Mon père est ici.","Mon père est là."],e:"père eril: mon père. Nerede olduğunu être söyler."}]},
 {id:"num",tt:"Sayılar ve saat",title:"les nombres, l'heure",sub:"Kaç yaşındasın, ne kadar, saat kaç?",
  html:`<p>İlk yirmi sayı ezberdir, gerisi onlardan kurulur.</p>
  <div class="tw"><table><tr><th>0–10</th><th>11–20</th><th>21–1000</th></tr>
@@ -382,7 +382,7 @@ const TESTPOOL0=[
  {t:"m",k:"etre",q:"Mes parents ___ à la maison.",o:["sont","ont","est","êtes"],a:0,e:"Annemle babam, yani onlar: sont."},
  {t:"m",k:"etre",q:"Tu ___ content ?",o:["es","est","as","suis"],a:0,e:"tu ile es gelir."},
  {t:"m",k:"avoir",q:"Tu ___ quel âge ?",o:["as","es","a","ai"],a:0,e:"Yaş avoir ile sorulur: tu as."},
- {t:"m",k:"avoir",q:"Dans la rue, ___ un café et une école.",o:["il y a","il est","ils ont","elle a"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
+ {t:"m",k:"avoir",q:"Dans la rue, ___ un café et une école.",o:["il y a","il est","il a y","y il a"],a:0,e:"Bir yerde bir şeyin bulunması: il y a."},
  {t:"m",k:"art",q:"___ voiture est rouge.",o:["La","Le","Les","Un"],a:0,e:"voiture dişil ve tek: la voiture."},
  {t:"m",k:"art",q:"C'est ___ école.",o:["une","un","des","la"],a:0,e:"école dişil. la, ünlüden önce l' olurdu."},
  {t:"m",k:"erv",q:"Mes amis ___ à Ankara.",o:["habitent","habite","habitons","habitez"],a:0,e:"Arkadaşlarım, yani onlar: -ent."},

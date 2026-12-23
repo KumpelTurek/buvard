@@ -4,7 +4,7 @@ Türkçe konuşanlar için temel Fransızca defteri. Sıfırdan A2’ye: kelime,
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
-- Giriş ve 6 bölüm, 497 kelime kartı; her kartta okunuş, eril ya da dişil rengi, fiilse çekimi. Aralıklı tekrar: 2, 4, 8, 16 ve 32 gün sonra geri gelen aralıklı tekrar; bir kelime ancak farklı günlerde üç kez hatırlanınca öğrenildi sayılır
+- Giriş ve 6 bölüm, 497 kelime kartı; her kartta okunuş, eril ya da dişil rengi, fiilse çekimi. Aralıklı tekrar: bildiğin kart 2, 4, 8, 16 ve 32 gün sonra geri gelir; bir kelime ancak farklı günlerde üç kez hatırlanınca öğrenildi sayılır
 - 29 kısa gramer dersi: Türkçe anlatım, sesli örnekler, fosforlu ekler, araya giren sorular
 - “Fransızca nasıl okunur?”: Türkçe konuşanlar için okunuş kuralları
 - Okuma: dokununca çevirisi çıkan 21 metin, 10 gündelik belge, 7 kısa vaka

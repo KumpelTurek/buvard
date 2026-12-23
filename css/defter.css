@@ -55,13 +55,14 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 .card.flash{border:1px solid var(--line-soft);box-shadow:var(--sheet);background:linear-gradient(var(--margin),var(--margin)) 0 46px/100% 1.5px no-repeat,repeating-linear-gradient(transparent 0 27px,var(--sey3) 27px 28px) 0 47px no-repeat,var(--card);justify-content:flex-start;padding-top:12px}
 .flash>h1{border:none!important}.flash .cat{min-height:24px;margin-bottom:14px}
 @media (prefers-reduced-motion:no-preference){.flash.flip{animation:fis .24s cubic-bezier(.2,.7,.3,1)}}
-@keyframes fis{from{transform:perspective(900px) rotateX(-78deg)}}
+/* uzak bakış noktası: yakın bakışta kart dönerken ekrandan geniş görünüp sayfayı yana kaydırıyordu */
+@keyframes fis{from{transform:perspective(2600px) rotateX(-78deg)}}
 
 /* ---- sayfa çevirme ---- */
 .leaf{position:fixed;z-index:4;overflow:hidden;pointer-events:none;transform-origin:left center;backface-visibility:hidden;will-change:transform;background-color:var(--paper);
   background-image:linear-gradient(var(--sey1) 1px,transparent 1px),linear-gradient(90deg,var(--sey2) 1px,transparent 1px),linear-gradient(var(--sey3) 1px,transparent 1px);background-size:100% 32px,32px 100%,100% 8px}
 .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,var(--dim));opacity:var(--sh,0)}
-.leaf.dn{z-index:3}
+.leaf.dn{z-index:3}.leaf *{animation:none!important}
 
 .hside{display:contents}.plist{display:flex;flex-direction:column;gap:12px}
 /* ---- bilgisayar: solda kapak ve etiket, sağda sayfa, ayraçlar sayfanın solundan çıkar ---- */
@@ -100,6 +101,8 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 .doc.temoin::before{left:auto;right:20px;width:72px;transform:rotate(3deg)}
 @media print{.doc::before{display:none}}
 
+/* sorunun sonundaki Türkçe ipucu */
+.ipc{font-family:var(--ui);font-size:.86em;color:var(--muted)}
 /* ---- okunuş ve cinsiyet ---- */
 :root{--gm:var(--accent);--gf:#b0246c}
 @media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gf:#ff9dcb}}

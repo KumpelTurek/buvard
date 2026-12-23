@@ -163,7 +163,7 @@ const GRAMMAR1=[
  {t:"m",tr:1,q:"« Je travaille ici depuis un an. » ne demek?",o:["Bir yıldır burada çalışıyorum.","Bir yıl önce burada çalıştım.","Burada bir yıl çalışıp ayrıldım."],a:0,e:"depuis + présent: eylem hâlâ sürüyor."},
  {t:"m",q:"Je n'ai pas vu Léa ___ longtemps.",o:["depuis","il y a","pendant que"],a:0,e:"Uzun zamandır görmedim → depuis."},
  {t:"m",q:"Ma sœur m'a appelé ___ dix minutes.",o:["il y a","depuis","pendant"],a:0,e:"On dakika önce aradı → il y a."},
- {t:"m",q:"Le festival dure ___ cinq jours.",o:["pendant","depuis","il y a"],a:0,e:"Süre → pendant."}
+ {t:"m",id:"temps:1gdhf3l",q:"Le concert a duré ___ trois heures.",o:["pendant","depuis","il y a"],a:0,e:"Başı sonu belli bir süre → pendant. durer fiilinde atılabilir de: a duré trois heures."}
  ]}
 ];
 

@@ -1,11 +1,11 @@
 /* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
 
 /* yayın numarası: sw.js içindeki VERSION ile birlikte artar, ayrıntısı hakkinda.html içinde */
-const SURUM={n:7,t:"23 Aralık 2026"};
+const SURUM={n:8,t:"23 Aralık 2026"};
 
 /* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
 const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","-tion, -té, -ette, -ance, -ure, -ie, -ée ile bitenler çoğunlukla dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","-ment, -age, -eau, -oir, -ier, -et ile bitenler çoğunlukla erildir"]];
-const genderPool=mx=>ALLV.filter(v=>v.u<=mx&&v.u>=lo()).map(v=>{const m=/^(une?|l[ae]) ([^\s/(,]+)$/.exec(v.fr);return m?{v,w:m[2],g:/^(une|la)$/.test(m[1])?1:0}:null;}).filter(Boolean);
+const genderPool=mx=>ALLV.filter(v=>v.u<=mx&&v.u>=lo()).map(v=>{const m=/^(une?|l[ae]) ([a-zà-ÿœ][^\s/(,]*)$/.exec(v.fr);return m?{v,w:m[2],g:/^(une|la)$/.test(m[1])?1:0}:null;}).filter(Boolean);
 function genderQs(n){
   const c=genderPool(scope()),f=shuffle(c.filter(x=>x.g)),m=shuffle(c.filter(x=>!x.g)),k=Math.min(f.length,Math.ceil(n/2));
   return shuffle(f.slice(0,k).concat(m.slice(0,n-k))).map(x=>{const a=x.g?"une":"un",r=GEND.find(q=>q[0].test(x.w));
@@ -29,12 +29,14 @@ function vFiil(){
 }
 
 /* ---- arama: kelime, ders, fiil, metin, belge, dosya ---- */
-let qStr="";
+let qStr="",vList=null;
+/* tabloda düğmesi olan 34 fiil ve kelime kartlarındaki öteki fiiller */
+const verbList=()=>vList||(vList=Object.keys(VERBES).map(v=>({fr:v,inf:v,rf:false,tr:VERBES[v][4]})).concat(ALLV.map(c=>({c,q:verbOf(c)})).filter(x=>x.q&&(x.q.rf||!VERBES[x.q.inf])).map(x=>({fr:x.q.rf?refl(2,x.q.inf):x.q.inf,inf:x.q.inf,rf:!!x.q.rf,tr:x.c.tr})).filter((x,i,a)=>a.findIndex(y=>y.fr===x.fr)===i)));
 const fold=s=>bare(s).replace(/ı/g,"i");
 function findAll(q){
   const f=fold(q),has=(...a)=>a.some(x=>x&&fold(x).includes(f)),out=[],add=(g,r)=>{if(r.length)out.push([g,r]);},start=x=>fold(x).replace(/^(une?|les?|la|l'|se|s') ?/,"").startsWith(f)?0:1;
   add("Kelimeler",allCards().filter(v=>has(v.fr,v.tr)).sort((a,b)=>Math.min(start(a.fr),start(a.tr))-Math.min(start(b.fr),start(b.tr))).slice(0,12).map(v=>({fr:v.fr,s:v.tr,ex:v.ex,exTr:v.exTr})));
-  add("Fiil çekimleri",Object.keys(VERBES).filter(v=>has(v,VERBES[v][4])||conj(v).flat().some(x=>fold(x).split(" ").pop()===f)).slice(0,4).map(v=>({fr:v,s:VERBES[v][4],go:()=>{fSel=v;fRef=false;location.hash="fiiller";}})));
+  add("Fiil çekimleri",verbList().filter(v=>has(v.fr,v.tr)||conj(v.inf,v.rf).flat().some(x=>fold(x).split(" ").pop()===f)).slice(0,4).map(v=>({fr:v.fr,s:v.tr,go:()=>{fSel=v.inf;fRef=v.rf;location.hash="fiiller";}})));
   add("Dersler",ALLU.flatMap(u=>u.grammar.map(l=>({u,l,p:has(l.tt,l.title,TOPICS[l.id],...l.ad)?0:has(l.sub)?1:f.length>3&&has(l.html.replace(/<[^>]+>/g,""))?2:3}))).filter(x=>x.p<3).sort((a,b)=>a.p-b.p).slice(0,6).map(x=>({fr:x.l.tt,tr:1,s:uName(x.u.n)+" · "+x.l.sub,go:()=>{goTopic(x.l.id);gTab="konu";if(location.hash==="#gramer")vGrammar();}})));
   const line=t=>{const s=f.length>2&&t.s.find(s=>fold(plainFr(s.fr)).includes(f));return s?plainFr(s.fr):"";};
   add("Metinler",ALLU.flatMap(u=>u.texts.map((t,i)=>({u,t,i}))).filter(x=>has(x.t.title,x.t.sub)||line(x.t)).slice(0,6).map(x=>({fr:x.t.title,s:uName(x.u.n)+" · "+x.t.sub,ex:line(x.t),go:()=>{goUnit(x.u.n);openRead("txt",x.i);}})));
