@@ -1,6 +1,6 @@
 # Buvard
 
-Fransızca öğrenenler için Türkçe açıklamalı çalışma defteri: kelime, okuma, gramer ve dedektif dosyaları. Sıfırdan başlar, A2 konularına kadar gelir.
+Fransızca öğrenenler için Türkçe açıklamalı çalışma defteri: kelime, okuma, gramer ve dedektif vakaları. Sıfırdan başlar, A2 konularına kadar gelir.
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
@@ -8,7 +8,7 @@ Fransızca öğrenenler için Türkçe açıklamalı çalışma defteri: kelime,
 - 29 kısa gramer dersi: Türkçe anlatım, sesli örnekler, fosforlu ekler, araya giren sorular
 - “Fransızca nasıl okunur?”: Türkçe anlatılan okunuş kuralları
 - Okuma: dokununca çevirisi çıkan 21 metin, 10 gündelik belge, 7 kısa vaka
-- Belle-Rive: kurgusal bir kasabada geçen 7 belgeli dosya; haritası, kişileri, kanıt defteri ve üç aşamalı ipuçları var; çözülen dosya kasabanın gazetesinde haber olur, ertesi gün ve bir hafta sonra aynı düşünce yeni bir olayda sorulur; haritadaki 15 yerin her birinde her gün başka bir küçük olay okunur
+- Belle-Rive: kurgusal bir kasabada geçen 7 belgeli vaka; haritası, kişileri, kanıt defteri ve üç aşamalı ipuçları var; çözülen vaka kasabanın gazetesinde haber olur, ertesi gün ve bir hafta sonra aynı düşünce yeni bir olayda sorulur; haritadaki 15 yerin her birinde her gün başka bir küçük olay okunur
 - Kırmızı Kalem: Türkçe düşünürken yapılan 42 hatayı bir öğrencinin defterinde bulup düzeltme, üç zorlukta
 - Zaman kartı, 34 fiilin ve karttaki bütün fiillerin çekimi, arama, cümle kurma, un / une turu, emin olup yanıldıklarının takibi; hızlı alıştırmalar varsayılan olarak yalnızca çalışılan bölümlerden sorar
 - Metni dinlerken okunan cümle işaretlenir
@@ -26,7 +26,7 @@ Saf HTML, CSS ve JavaScript. Derleme adımı yok: `index.html` dosyasını açma
 - `css/buvard.css` renkler ve bileşenler, `css/defter.css` defterin kendisi (kâğıt, kapak, ayraçlar, sayfa çevirme), `css/belle-rive.css` dosyalar
 - `js/data/unit0.js` Giriş, `unit1.js`–`unit6.js` bölümler. Yeni kelime eklenince okunuşu `js/data/okunus.js` dosyasına yazılır, test eksik bırakmaz
 
-## Yeni dosya eklemek
+## Yeni vaka eklemek
 
 1. `js/data/enquetes.js` içindeki `DOSSIERS` listesine yeni bir kayıt ekle. Başka koda dokunmak gerekmez.
 2. `docs` belgeleri, `steps` görevleri tutar. Belge türleri: `sms`, `temoin`, `affiche`, `annonce`, `billet`, `ticket`, `panneau`, `journal`, `mot`, `vocal`. Görev türleri dosyanın başında açıklanır.

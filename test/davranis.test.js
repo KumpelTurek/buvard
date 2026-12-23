@@ -46,7 +46,7 @@ const J=x=>JSON.parse(JSON.stringify(x));
 /* 3) gazete: sanal günler */
 {const p=ac(),G=s=>J(p.run(s));p.run(`S.lv=1;globalThis.bitir=id=>{const d=DOSSIERS.find(x=>x.id===id),t=today();S.dos[id]=Object.assign(dosNew(),{v:d.v||1,st:d.steps.length,done:t,first:{ok:1,h:0,sol:0,d:t,n:d.steps.length}});};globalThis.oku=id=>{S.gaz[id]={s:2,n:2};};globalThis.cevap=(id,n)=>{const r=S.tf[id]||(S.tf[id]=[]);r[n]={d:today(),ok:1};};globalThis.g=id=>GAZ.find(x=>x.id===id);globalThis.dur=id=>[gazState(g(id)),tfNext(g(id))];bitir("cle");oku("cle");bitir("sacs");oku("sacs");`);
   const g0=p.run("today()");ok(G("dur('cle')")[1]===-1,"ilk gün olay yok",G("dur('cle')"));
-  p.gun(1);ok(G("dur('cle')").join()==="olay,0","ertesi gün ilk olay hazır",G("dur('cle')"));ok(G("dosDaily()").slice(0,3).join().startsWith("gaz,0,Dünkü"),"günün önerisi yeni olay");ok(G("plan().some(x=>x.t.startsWith('Dünkü dosyayla'))"),"plan satırı");ok(G("gazDue().length")===2,"iki dosya da bekliyor");
+  p.gun(1);ok(G("dur('cle')").join()==="olay,0","ertesi gün ilk olay hazır",G("dur('cle')"));ok(G("dosDaily()").slice(0,3).join().startsWith("gaz,0,Dünkü"),"günün önerisi yeni olay");ok(G("plan().some(x=>x.t.startsWith('Dünkü vakayla'))"),"plan satırı");ok(G("gazDue().length")===2,"iki dosya da bekliyor");
   p.run("cevap('cle',0)");ok(G("dur('cle')").join()==="read,-1"&&G("gazEv(g('cle')).d")===g0+7,"ikinci olay yedinci gün");ok(G("dosDaily()")[1]===1,"sıradaki bekleyen dosya");
   p.gun(2);ok(G("dur('sacs')").join()==="olay,0","kaçırılan olay kaybolmaz");p.gun(6);ok(G("dur('cle')")[1]===-1,"altıncı gün erken");
   p.gun(7);ok(G("dur('cle')").join()==="week,1","yedinci gün");ok(G("dur('sacs')").join()==="olay,0","yedi gün gelmeyenin ilk olayı durur");p.run("cevap('sacs',0)");ok(G("dur('sacs')")[1]===-1,"aynı gün iki olay yok");
@@ -74,8 +74,12 @@ const J=x=>JSON.parse(JSON.stringify(x));
 
 {const p=ac(),F=q=>p.run("q=>(((findAll(q).find(x=>x[0]==='Fiil çekimleri')||[0,[]])[1])[0]||{}).fr")(q);[["je suis venu","venir"],["je me rappelle","se rappeler"],["je n'ai pas mangé","manger"],["je ne vais pas","aller"],["elle n’est jamais partie","partir"]].forEach(([q,w])=>ok(F(q)===w,"arama "+q,F(q)));
   /* ilk gün sesler, bağlantı, kendi kelimen */
-  ok(p.run("S.lv=1,setUnit(0),plan()[0].short==='okunuş'&&!plan()[0].ok"),"Giriş'in ilk işi okunuş");p.run("vOkunus()");ok(p.run("plan()[0].ok"),"okunuş açılınca tamam");p.gun(1);ok(p.run("plan().every(x=>x.short!=='okunuş')"),"ertesi gün yinelenmez");
+  ok(p.run("S.lv=1,setUnit(0),plan()[0].short==='okunuş'&&!plan()[0].ok"),"Giriş'in ilk işi okunuş");p.run("vOkunus()");ok(p.run("!plan()[0].ok&&!S.os"),"okunuş yalnızca açılınca tamamlanmaz");
+  p.run("(()=>{S.os=today();for(let i=0;i<5;i++)did('')})()");ok(p.run("plan()[0].ok&&day().ex===0&&S.days.length===1"),"okunuş grameri doldurmaz");
+  [["je suis allé au marché","aller"],["Hier j’ai mangé une pomme.","manger"],["je ne suis pas allé au marché","aller"]].forEach(([q,w])=>ok(F(q)===w,"uzun cümle "+q,F(q)));p.gun(1);ok(p.run("plan().every(x=>x.short!=='okunuş')"),"ertesi gün yinelenmez");
   ok(p.run("OZET[0][2]===0&&OZET.every((o,i)=>!i||o[2]>=OZET[i-1][2])"),"özet Giriş'ten başlar, bölüm sırasıyla");}
+
+{const p=ac();ok(p.run("(()=>{S.wk={bozuk:[1,2]};return weekRows()===''})()"),"bozuk hafta kaydı Sınav sayfasını düşürmez");}
 
 /* 6) sınav üretimi */
 {const p=ac(),r=J(p.run(`(()=>{const h=[];for(let u=0;u<7;u++)for(let i=0;i<300;i++){S=def();S.lv=1;setUnit(u);if(i%3)VOCAB.forEach((v,j)=>{if(i%3===2||j%2)S.cards[v.fr]={box:3,due:today()+9};});T=null;startQuiz("unit");const k=new Set(T.q.map(hedef));

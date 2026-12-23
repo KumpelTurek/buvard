@@ -4,7 +4,7 @@ const GAZ0={title:"Bienvenue à Belle-Rive",s:[
  {fr:"Belle-Rive est une petite ville [au bord de|kıyısında] la Rive.",tr:"Belle-Rive, Rive nehrinin kıyısında küçük bir şehir."},
  {fr:"Ici, tout le monde [se connaît|birbirini tanıyor].",tr:"Burada herkes birbirini tanır."},
  {fr:"Mais parfois, une clé [disparaît|kayboluyor], un violon change de place, un voisin fait trop de [bruit|gürültü]…",tr:"Ama bazen bir anahtar kaybolur, bir keman yer değiştirir, bir komşu çok gürültü yapar…"},
- {fr:"[Résolvez|çözün] un dossier, et notre journal raconte l'histoire.",tr:"Siz bir dosyayı çözün, gazetemiz de olayı anlatsın."}]};
+ {fr:"[Résolvez|çözün] un dossier, et notre journal raconte l'histoire.",tr:"Siz bir vakayı çözün, gazetemiz de olayı anlatsın."}]};
 const GAZ=[
 {id:"cle",title:"Le musée ouvre à l'heure… ou presque",sub:"kayıp anahtar",
  s:[
@@ -31,7 +31,7 @@ const GAZ=[
  {fr:"Nora a commencé à jouer à 20 h 45.",tr:"Nora 20.45'te çalmaya başladı."},
  {fr:"« [J'avais peur|Korkuyordum], mais c'était mon plus beau concert », raconte-t-elle.",tr:"“Korkuyordum ama en güzel konserimdi” diye anlatıyor."},
  {fr:"Son ami est très timide : il ne veut pas voir son nom dans le journal.",tr:"Arkadaşı çok çekingen: adını gazetede görmek istemiyor."}],
- q:[DQ("Pourquoi le concert a-t-il commencé en retard ?","Le violon n'était pas là.|Nora était malade.|Le public était en retard.","« Son violon n'était plus dans la loge. »"),DQ("Le journal ne donne pas le nom de l'ami. Mais toi, tu le connais : qui est-ce ?","Hugo|Samir|Monsieur Blanc","Dosyayı sen çözdün: kemanı götüren Hugo'ydu.")],
+ q:[DQ("Pourquoi le concert a-t-il commencé en retard ?","Le violon n'était pas là.|Nora était malade.|Le public était en retard.","« Son violon n'était plus dans la loge. »"),DQ("Le journal ne donne pas le nom de l'ami. Mais toi, tu le connais : qui est-ce ?","Hugo|Samir|Monsieur Blanc","Vakayı sen çözdün: kemanı götüren Hugo'ydu.")],
  ad:["Monsieur Blanc, luthier : je répare aussi les guitares.","Keman ustası Bay Blanc: gitar da tamir ederim."]},
 {id:"voisin",title:"Qui fait notre pain ?",sub:"görünmez komşu",
  s:[

@@ -4,12 +4,13 @@
    match = eşleştir, map = haritada bul, show = birine kanıt göster (re: kim, satır, cevap), fill = boşluk doldur, build = kelimelerden cümle kur
    k = görev bir gramer konusunu ölçüyorsa karnedeki anahtarı; yoksa okuma sayılır
    b = görevin ölçtüğü okuma becerisi (SKILLS), no = yanlış şıkkın neden yanlış olduğu, cl = kararı değiştiren satır ve nedeni
+   soru = listede ve vakanın başında yazan merak sorusu (Türkçe, sonucu ele vermez)
    th = gerçekte ne vardı: 0 yalan, 1 yanlış ya da eski bilgi, 2 karışıklık; day = belgeler tek güne ait, defter saate göre dizilebilir
    v = sürüm: yayındaki bir dosyanın görevleri ya da satırları değişirse artır, yarım kalanlar baştan başlar
    h = üç aşamalı ipucu: dikkat, dil, bağlantı. Aynı kişiler dosyadan dosyaya geri gelir. */
 const SKILLS={bul:"Bilgiyi metinde bulma",zamir:"Kimden, neyden söz edildiğini anlama",karsi:"İki belgeyi karşılaştırma",sira:"Olayları zamana dizme",yeni:"Eski ve yeni bilgiyi ayırma",cikar:"Satır arasını okuma",kanit:"Cümleyi kanıtla destekleme",yol:"Yol tarifini izleme"};
 const DOSSIERS=[
-{id:"cle",th:2,lv:1,min:5,title:"La clé de Camille",tr:"Camille'in anahtarı",topics:["temps","imp"],who:["camille","noe","lise"],loc:["musee","marche","cafe","mairie"],
+{id:"cle",th:2,lv:1,min:5,title:"La clé de Camille",tr:"Camille'in anahtarı",soru:"Müze birazdan açılacak ama kapının anahtarı yok. Camille onu nerede kaybetti?",topics:["temps","imp"],who:["camille","noe","lise"],loc:["musee","marche","cafe","mairie"],
  time:[["samedi, 18 h","Camille ferme le musée avec sa clé."],["dimanche matin","Camille et sa fille vont au marché."],["dimanche midi","La petite fille détache le ruban et joue sous la table."],["dimanche soir","Lise trouve la clé par terre."],["lundi, 9 h 05","Camille récupère sa clé à la mairie."]],
  intro:[
  {fr:"Lundi matin, à Belle-Rive. Camille est [gardienne|görevli] au musée. Elle cherche [partout|her yerde] la clé de la porte.",tr:"Belle-Rive'de pazartesi sabahı. Camille müzede görevli. Kapının anahtarını her yerde arıyor."},
@@ -59,7 +60,7 @@ const DOSSIERS=[
  {fr:"Sa fille [a gardé|kendine sakladı] le ruban.",tr:"Kurdele kızında kaldı."}],
  words:[["un ruban","kurdele","Une petite clé avec un ruban rouge.","Kırmızı kurdeleli küçük bir anahtar."],["une mairie","belediye binası","La mairie ouvre à 9 h.","Belediye 9.00'da açılıyor."],["par terre","yerde","J'ai trouvé une clé par terre.","Yerde bir anahtar buldum."],["partout","her yerde","Elle cherche partout.","Her yerde arıyor."],["une serveuse","kadın garson","La serveuse a trouvé la clé.","Garson anahtarı buldu."]]},
 
-{id:"sacs",th:2,day:1,lv:1,min:6,title:"Les deux sacs rouges",tr:"İki kırmızı çanta",topics:["poss","fut"],who:["lea","noe","lise","ines"],loc:["gare","cafe"],
+{id:"sacs",th:2,day:1,lv:1,min:6,title:"Les deux sacs rouges",tr:"İki kırmızı çanta",soru:"İstasyonda iki kırmızı çanta karıştı. Léa'nın çantası kimde?",topics:["poss","fut"],who:["lea","noe","lise","ines"],loc:["gare","cafe"],
  time:[["16 h 58","Noé envoie la photo du café."],["17 h 05","Inès part avec le sac de Léa."],["17 h 12","Le panneau indique la voie 2."],["17 h 13","L'annonce : le train partira voie 5."],["17 h 18","Léa retrouve Inès sur le quai."]],
  intro:[
  {fr:"Gare de Belle-Rive, 17 h 14. Léa sort du Café des Lilas avec son sac rouge.",tr:"Belle-Rive istasyonu, 17.14. Léa kırmızı çantasıyla Café des Lilas'dan çıkıyor."},
@@ -115,7 +116,7 @@ const DOSSIERS=[
  {fr:"Le train est parti à 17 h 20, voie 5.",tr:"Tren 17.20'de 5. perondan kalktı."}],
  words:[["un quai","peron","Elle est sur le quai.","Peronda."],["une voie","hat, peron numarası","Le train partira voie 5.","Tren 5. perondan kalkacak."],["échanger","değiş tokuş etmek","On a échangé nos sacs.","Çantalarımız karışmış."],["prévu","planlanan","Le train est prévu voie 2.","Trenin 2. perondan kalkması planlanıyor."],["finalement","sonunda, son durumda","Il partira finalement voie 5.","Son durumda 5. perondan kalkacak."],["un appareil photo","fotoğraf makinesi","Voilà votre appareil photo.","İşte fotoğraf makineniz."]]},
 
-{id:"violon",v:2,th:0,day:1,lv:2,min:8,title:"Le violon de Nora",tr:"Nora'nın kemanı",topics:["pcimp","temps"],who:["nora","samir","lise","hugo"],loc:["mairie","marcel","gare"],
+{id:"violon",v:2,th:0,day:1,lv:2,min:8,title:"Le violon de Nora",tr:"Nora'nın kemanı",soru:"Konser başladı, Nora'nın kemanı ortada yok. Üç kişiden hangisi doğruyu söylemiyor?",topics:["pcimp","temps"],who:["nora","samir","lise","hugo"],loc:["mairie","marcel","gare"],
  time:[["19 h 15","Le violon est encore dans la loge."],["19 h 20","Le train de Hugo arrive."],["19 h 30","Hugo voit la corde cassée et prend le violon."],["19 h 50","Samir paie ses crêpes."],["19 h 55","Nora ne trouve plus son violon."],["20 h 25","Hugo laisse un message."],["20 h 45","Nora joue enfin."]],
  intro:[
  {fr:"Samedi soir, [le violon|keman] de Nora a disparu de [la loge|kulis odası] pendant [le concert d'hiver|kış konseri] de Belle-Rive.",tr:"Cumartesi akşamı, Belle-Rive kış konseri sırasında Nora'nın kemanı kulis odasından kayboldu."},
@@ -202,7 +203,7 @@ const DOSSIERS=[
  {fr:"Depuis ce soir-là, Hugo demande toujours [avant de|-meden önce] faire une surprise.",tr:"O akşamdan beri Hugo sürpriz yapmadan önce hep soruyor."}],
  words:[["un violon","keman","Mon violon est dans la loge.","Kemanım kulis odasında."],["une chorale","koro","Elle chante dans une chorale.","Bir koroda şarkı söylüyor."],["mentir","yalan söylemek","Je voulais te faire une surprise, alors j'ai menti.","Sana sürpriz yapmak istiyordum, o yüzden yalan söyledim."],["la vérité","doğru, gerçek","Il ne dit pas la vérité.","Doğruyu söylemiyor."],["pleurer","ağlamak","Nora pleurait.","Nora ağlıyordu."],["applaudir","alkışlamak","Tout le monde a applaudi.","Herkes alkışladı."]]},
 
-{id:"voisin",th:2,lv:2,min:8,title:"Le voisin invisible",tr:"Görünmez komşu",topics:["rel","imp"],who:["claire","emile","karim"],loc:["residence","boulangerie","pont"],
+{id:"voisin",th:2,lv:2,min:8,title:"Le voisin invisible",tr:"Görünmez komşu",soru:"Girişte üç gündür bir koli bekliyor. Kimsenin görmediği bu komşu kim?",topics:["rel","imp"],who:["claire","emile","karim"],loc:["residence","boulangerie","pont"],
  time:[["3 h","Karim sort de la résidence."],["3 h 30","Il commence à faire le pain."],["midi","Il rentre et croise Émile."],["lundi, 14 h 10","Le livreur sonne, mais Karim dort."],["jeudi, 8 h","Claire apporte le paquet à la boulangerie."]],
  intro:[
  {fr:"Un gros [paquet|koli] attend [depuis trois jours|üç gündür] dans l'entrée de la Résidence du Pont. Il est pour K. Diallo.",tr:"Résidence du Pont'un girişinde üç gündür büyük bir koli bekliyor. K. Diallo adına."},
@@ -255,7 +256,7 @@ const DOSSIERS=[
  {fr:"[Depuis|O günden beri], toute la résidence mange du pain chaud.",tr:"O günden beri bütün apartman sıcak ekmek yiyor."}],
  words:[["un paquet","koli, paket","Un gros paquet attend dans l'entrée.","Girişte büyük bir koli bekliyor."],["au-dessus de","-in üstünde","Il habite au-dessus de chez moi.","Üst katımda oturuyor."],["traverser","karşıya geçmek","Traversez le pont.","Köprüyü geçin."],["tout droit","dümdüz","Allez tout droit jusqu'au restaurant.","Restorana kadar dümdüz gidin."],["croiser","karşılaşmak","Je croise souvent un jeune homme.","Sık sık genç bir adamla karşılaşıyorum."],["un tablier","önlük","Le boulanger porte un tablier.","Fırıncı önlük takıyor."]]},
 
-{id:"demain",th:1,lv:2,min:8,title:"Le message de demain",tr:"Yarının mesajı",topics:["fut","si"],who:["sophie","emile","claire"],loc:["biblio","marche","pont"],
+{id:"demain",th:1,lv:2,min:8,title:"Le message de demain",tr:"Yarının mesajı",soru:"Bir kitabın arasından “yarın” diyen tarihsiz bir mesaj çıktı. Bu “yarın” hangi gün?",topics:["fut","si"],who:["sophie","emile","claire"],loc:["biblio","marche","pont"],
  time:[["vendredi 13","Émile écrit le message et rend le livre."],["samedi 14, 9 h 30","Sophie trouve le message."],["10 h","Claire rejoint Émile sur le pont."],["dimanche 15","La bibliothèque est fermée."]],
  intro:[
  {fr:"Samedi 14 novembre, 9 h 30. À la bibliothèque, Sophie ouvre un livre et trouve un message [sans date|tarihsiz].",tr:"14 Kasım Cumartesi, 9.30. Kütüphanede Sophie bir kitabı açıyor ve tarihsiz bir mesaj buluyor."},
@@ -307,7 +308,7 @@ const DOSSIERS=[
  {fr:"Émile [gardait|saklıyordu] cette photo depuis quarante ans.",tr:"Émile bu fotoğrafı kırk yıldır saklıyordu."}],
  words:[["après-demain","öbür gün","Après-demain, la bibliothèque sera fermée.","Öbür gün kütüphane kapalı olacak."],["rendre","geri vermek","Émile a rendu le livre.","Émile kitabı geri verdi."],["réserver","ayırtmak","Claire a réservé le livre.","Claire kitabı ayırttı."],["au-dessus de","-in üstünde","Je serai au-dessus de l'eau.","Suyun üstünde olacağım."],["entre","arasında","Entre le restaurant et le parc.","Restoranla park arasında."],["autrefois","eskiden","Les trains d'autrefois étaient lents.","Eskiden trenler yavaştı."]]},
 
-{id:"chef",v:2,th:2,lv:2,min:8,title:"Le secret du chef",tr:"Şefin sırrı",topics:["neque","impe"],who:["marcel","jules","emile","mathilde"],loc:["marcel"],
+{id:"chef",v:2,th:2,lv:2,min:8,title:"Le secret du chef",tr:"Şefin sırrı",soru:"Elmalı tart tuzlu çıktı, herkes çırak Jules'e bakıyor. Suç gerçekten onun mu?",topics:["neque","impe"],who:["marcel","jules","emile","mathilde"],loc:["marcel"],
  time:[["lundi","Marcel commande 5 kg de sucre."],["mardi, 8 h","Le livreur apporte 5 kg de sel."],["mardi midi","La tarte est encore délicieuse."],["mardi soir","L'ancien sac de sucre est vide."],["mercredi matin","Jules ouvre le nouveau sac."],["mercredi midi","Émile goûte une tarte salée."]],
  intro:[
  {fr:"Mercredi, Chez Marcel. Un client [repousse|itiyor] son assiette : la tarte aux pommes est [salée|tuzlu] !",tr:"Çarşamba, Chez Marcel. Bir müşteri tabağını itiyor: elmalı tart tuzlu!"},
@@ -374,7 +375,7 @@ const DOSSIERS=[
  {fr:"Et le secret du chef ? Il goûte tout [avant de|-meden önce] servir.",tr:"Peki şefin sırrı? Servis etmeden önce her şeyin tadına bakıyor."}],
  words:[["salé","tuzlu","La tarte est salée !","Tart tuzlu!"],["une pincée","bir tutam","N'ajoutez qu'une pincée de sel.","Yalnızca bir tutam tuz ekleyin."],["goûter","tadına bakmak","Émile goûte la tarte.","Émile tartın tadına bakıyor."],["livrer","teslim etmek","On livre du sel.","Tuz teslim ediyorlar."],["une commande","sipariş","Marcel fait une commande.","Marcel sipariş veriyor."],["un apprenti","çırak","Jules est apprenti.","Jules çırak."]]},
 
-{id:"tableau",th:1,day:1,lv:3,min:12,title:"Le tableau de la salle 3",tr:"3 numaralı salondaki tablo",topics:["pcimp","temps"],who:["camille","mathilde","hugo","noe"],loc:["musee","journal"],
+{id:"tableau",th:1,day:1,lv:3,min:12,title:"Le tableau de la salle 3",tr:"3 numaralı salondaki tablo",soru:"Müzedeki küçük tablo yerinde yok. Kapılar açılmadan önce ne olduğunu bulabilir misin?",topics:["pcimp","temps"],who:["camille","mathilde","hugo","noe"],loc:["musee","journal"],
  time:[["3 h → 2 h","On change d'heure."],["9 h","Camille voit le tableau. Sa montre indique 10 h."],["9 h 30","Le transporteur prend le mauvais tableau."],["9 h 45","Mathilde entre par le jardin."],["10 h","Mathilde voit le mur vide."],["13 h 30","Le tableau est de retour."]],
  intro:[
  {fr:"Dimanche 25 octobre, un petit [tableau|tablo] n'est plus dans la salle 3 du musée de Belle-Rive.",tr:"25 Ekim Pazar, Belle-Rive Müzesi'nin 3 numaralı salonundaki küçük bir tablo yerinde yok."},

@@ -152,3 +152,15 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 .gaz0{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--rule)}.gaz0 small{color:var(--muted)}
 .wrap.sinav>h1{justify-self:start}
 .eski>summary{font-weight:600;padding:12px 0;cursor:pointer}
+
+/* vakalar: sıradaki vaka, nasıl çözülür, şimdi ne yapmalı */
+.vnext{border:1.5px solid var(--frame);border-left:4px solid var(--margin);gap:8px}.vnext>small{font-family:var(--display);font-weight:700;color:var(--margin);font-size:.88rem}.vnext h2{font-family:var(--read);font-size:1.5rem;font-weight:600}.vnext .btn{align-self:flex-start;margin-top:4px}
+@media (max-width:720px){.vnext .btn{align-self:stretch}}
+.nasil{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}.nasil li{counter-increment:n;position:relative;padding-left:38px}.nasil li::before{content:counter(n);position:absolute;left:0;top:1px;width:25px;height:25px;border:1.5px solid var(--ctl);border-radius:50%;text-align:center;font:700 .85rem/23px var(--display)}
+details .nasil{padding-bottom:14px}
+.vsay{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}.vsay span{display:flex;gap:5px}.vsay i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ctl)}.vsay i.on{background:var(--ok);border-color:var(--ok)}
+.gorev{margin-top:8px;padding:10px 14px;background:var(--accent-soft);border-radius:4px;max-width:64ch}
+.coach{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted)}.coach .say{margin:0}
+.gazn{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 0}
+.wact{display:flex;flex-wrap:wrap;gap:0 10px;justify-content:flex-end}
+@media (max-width:480px){.wact{flex-direction:column;align-items:flex-end}}

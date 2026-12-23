@@ -1,7 +1,7 @@
 /* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
 
 /* yayın numarası: sw.js içindeki VERSION ile birlikte artar, ayrıntısı hakkinda.html içinde */
-const SURUM={n:11,t:"23 Aralık 2026"};
+const SURUM={n:12,t:"23 Aralık 2026"};
 
 /* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
 const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","erildir"]];
@@ -47,6 +47,9 @@ function verbFind(q){/* “je n'ai pas mangé” de “j'ai mangé” gibi aran�
       if(b.length){m=near(b);p=(a.length?1:2)+(norm(m.x).replace(/\([^)]*\)s?/g,"").split(/[ ']/).pop()===raw.split(/[ ']/).pop()?0:.1);}
       else if(mean(v.tr).some(x=>fold(x)===f))p=3;else if(inf.startsWith(f)||root.startsWith(f)||fold(v.tr).startsWith(f))p=4;else if(has(v.fr)||has(v.tr))p=5;}
     return {v,p,m};}).filter(x=>x.p<9).sort((a,b)=>a.p-b.p);}
+/* uzun cümlede fiil: özneden başlayıp sondan kısaltarak ara ("hier je suis allé au marché") */
+function verbAny(q){let l=verbFind(q);if(l.length)return l;const m=/(?:^|\s)((?:(?:je|tu|il|elle|on|nous|vous|ils|elles)\s|j['’]).*)$/i.exec(q.replace(/[.!?…]/g,"").trim()),w=m?m[1].split(/\s+/):[];
+  while(w.length&&!l.length){l=verbFind(w.join(" ")).filter(x=>x.m&&x.p<2);w.pop();}return l;}
 /* aramadan gelinen çekim tabloda işaretlenir: [zaman, kişi] */
 let fHit=null;
 const fold=s=>bare(s).replace(/ı/g,"i");
@@ -54,11 +57,11 @@ function findAll(q){
   const f=fold(q),has=(...a)=>a.some(x=>x&&fold(x).includes(f)),out=[],add=(g,r)=>{if(r.length)out.push([g,r]);},start=x=>fold(x).replace(/^(une?|les?|la|l'|se|s') ?/,"").startsWith(f)?0:1;
   add("Kelimeler",allCards().filter(v=>has(v.fr,v.tr)).sort((a,b)=>Math.min(start(a.fr),start(a.tr))-Math.min(start(b.fr),start(b.tr))).slice(0,12).map(v=>({fr:v.fr,s:v.tr,ex:v.ex,exTr:v.exTr})));
   /* tam eşleşen her fiil görünür, gerisi “Tümünü göster” altında */
-  {const l=verbFind(q),n=Math.max(4,l.filter(x=>x.p<4).length),row=({v,m})=>({fr:v.fr,s:v.tr,ex:m?jeOf(PERS[m.p],m.x)+m.x:"",exTr:m?"· "+TENSE[m.t]:"",go:()=>{fSel=v.inf;fRef=v.rf;fHit=m?[m.t,m.p]:null;location.hash="fiiller";}});add("Fiil çekimleri",l.slice(0,n).map(row));if(l.length>n)out[out.length-1].push(l.slice(n).map(row));/* yazılan tam bir fiilse kelimelerden önce gelir */if(l.length&&l[0].p<3)out.unshift(out.pop());}
+  {const l=verbAny(q),n=Math.max(4,l.filter(x=>x.p<4).length),row=({v,m})=>({fr:v.fr,s:v.tr,ex:m?jeOf(PERS[m.p],m.x)+m.x:"",exTr:m?"· "+TENSE[m.t]:"",go:()=>{fSel=v.inf;fRef=v.rf;fHit=m?[m.t,m.p]:null;location.hash="fiiller";}});add("Fiil çekimleri",l.slice(0,n).map(row));if(l.length>n)out[out.length-1].push(l.slice(n).map(row));/* yazılan tam bir fiilse kelimelerden önce gelir */if(l.length&&l[0].p<3)out.unshift(out.pop());}
   add("Dersler",ALLU.flatMap(u=>u.grammar.map(l=>({u,l,p:has(l.tt,l.title,TOPICS[l.id],...l.ad)?0:has(l.sub)?1:f.length>3&&has(l.html.replace(/<[^>]+>/g,""))?2:3}))).filter(x=>x.p<3).sort((a,b)=>a.p-b.p).slice(0,6).map(x=>({fr:x.l.tt,tr:1,s:uName(x.u.n)+" · "+x.l.sub,go:()=>{goTopic(x.l.id);gTab="konu";if(location.hash==="#gramer")vGrammar();}})));
   const line=t=>{const s=f.length>2&&t.s.find(s=>fold(plainFr(s.fr)).includes(f));return s?plainFr(s.fr):"";};
   add("Metinler",ALLU.flatMap(u=>u.texts.map((t,i)=>({u,t,i}))).filter(x=>has(x.t.title,x.t.sub)||line(x.t)).slice(0,6).map(x=>({fr:x.t.title,s:uName(x.u.n)+" · "+x.t.sub,ex:line(x.t),go:()=>{goUnit(x.u.n);openRead("txt",x.i);}})));
-  add("Belgeler ve dosyalar",DOCS.map((d,i)=>({t:d,i,m:"doc",s:d.sub})).concat(DOSSIERS.map((d,i)=>({t:d,i,m:"dos",s:d.tr})),CASES.map((d,i)=>({t:d,i,m:"ali",s:d.sub}))).filter(x=>has(x.t.title,x.s)||(x.m==="doc"&&line(x.t))).slice(0,6).map(x=>({fr:x.t.title,s:x.s,go:()=>openRead(x.m,x.i)})));
+  add("Belgeler ve vakalar",DOCS.map((d,i)=>({t:d,i,m:"doc",s:d.sub})).concat(DOSSIERS.map((d,i)=>({t:d,i,m:"dos",s:d.tr})),CASES.map((d,i)=>({t:d,i,m:"ali",s:d.sub}))).filter(x=>has(x.t.title,x.s)||(x.m==="doc"&&line(x.t))).slice(0,6).map(x=>({fr:x.t.title,s:x.s,go:()=>openRead(x.m,x.i)})));
   add("Sayfalar",[["Fransızca nasıl okunur?","okunuş telaffuz ses harf prononciation",()=>{location.hash="okunus";}],["Fiil çekimleri","çekim tablo conjugaison",()=>{location.hash="fiiller";}],["Kırmızı Kalem","hata düzeltme",()=>{location.hash="kalem";}],["Son gün özeti","kural özet tablo yazdır",()=>{location.hash="ozet";}],["Prova","sınav vize final okuma provası",()=>{location.hash="test";}],["Ayarlar","yedek ses yazı aksan okunuş",openSettings]].filter(x=>has(x[0],x[1])).map(x=>({fr:x[0],tr:1,s:"Sayfayı aç",go:x[2]})));
   return out;
 }
@@ -66,7 +69,7 @@ function vAra(){
   view.innerHTML="";view.appendChild(h("h1","","Ara"));
   const i=h("input","fld qbox");i.type="search";i.placeholder="kelime, konu, fiil, metin";i.setAttribute("aria-label","Ara");i.autocomplete="off";i.spellcheck=false;i.value=qStr;const r=h("div","qres");r.setAttribute("aria-live","polite");
   const run=()=>{qStr=i.value.trim();r.innerHTML="";if(qStr.length<2){r.appendChild(h("p","lead","Fransızca ya da Türkçe yaz. Aksan koymasan da bulur."));return;}
-    const a=findAll(qStr);if(!a.length)r.appendChild(h("p","lead","Sonuç bulunamadı. Daha kısa ya da başka bir biçimde yazmayı dene."));
+    const a=findAll(qStr);if(!a.length)r.appendChild(h("p","lead","Sonuç bulunamadı. Tek kelime ya da “je suis allé” gibi kısa bir kalıp yazmayı dene."));
     a.forEach(([g,l,more])=>{r.appendChild(h("h2","lsec",g));const put=x=>{const e=h(x.go?"button":"div","litem","<strong"+(x.tr?"":" class=\"fr\" lang=\"fr\"")+">"+esc(x.fr)+"</strong><small>"+esc(x.s)+(x.ex?"<br><i class=\"fr\" lang=\"fr\">"+esc(x.ex)+"</i>"+(x.exTr?" "+esc(x.exTr):""):"")+"</small>");
       if(x.go){e.type="button";e.onclick=x.go;}else if(canSpeak){const b=h("button","lsay","");b.type="button";b.setAttribute("aria-label",x.fr+" dinle");b.onclick=()=>speak(x.fr);e.insertBefore(b,e.children[1]);}r.appendChild(e);return e;};l.forEach(put);
       if(more){const b=h("button","back","Tümünü göster ("+(l.length+more.length)+")");b.type="button";b.onclick=()=>{const at=b.nextSibling;b.remove();more.map(put).forEach((e,i)=>{r.insertBefore(e,at);if(!i)e.focus({preventScroll:true});});};r.appendChild(b);}});};

@@ -10,12 +10,12 @@ const OKG=[
 const okQ=x=>({t:"m",k:"oku",q:"« "+x[0]+" » nasıl okunur?",o:[x[1],x[2],x[3]],a:0,e:x[4],tr:1});
 function vOkunus(){
   view.innerHTML="";const crd=sess&&!sess.finished,back=h("button","back",crd?"← Karta dön":"← Gramer");back.type="button";back.onclick=()=>{if(!crd)gOpen=-1;location.hash=crd?"kelimeler":"gramer";};
-  view.append(back,h("h1","","Fransızca nasıl okunur?"),h("p","lead","Yazıldığı gibi okunmaz ama kuralları azdır. Okunuşlar Türkçe harflerle yazıldı: ã, õ ve ẽ genizden, n demeden söylenir."+(canSpeak?" Kelimeye dokununca sesini duyarsın.":"")));
-  if(canSpeak&&noFrVoice())view.appendChild(h("p","tiny",VOICE_NOTE));if(!S.os){S.os=today();save();}
+  view.append(back,h("h1","","Fransızca nasıl okunur?"),h("p","lead","Fransızcada bazı harfler yan yana gelince tek bir ses verir. Okunuşlar yaklaşık olarak Türkçe harflerle yazıldı: ã, õ ve ẽ genizden, n demeden söylenir."+(canSpeak?" Kelimeye dokununca sesini duyarsın.":"")));
+  if(canSpeak&&noFrVoice())view.appendChild(h("p","tiny",VOICE_NOTE));
   OKG.forEach(g=>{const c=h("section","card oks","<h2>"+g.t+"</h2><p>"+g.p+"</p>"),l=h("dl","okt");
     g.r.forEach(r=>{l.appendChild(h("dt","","<b>"+r[0]+"</b>"+(r[1]?"<span>"+r[1]+"</span>":"")));const d=h("dd");
       r.slice(2).forEach(w=>{const b=h(canSpeak?"button":"span","okc","<b class=\"fr\" lang=\"fr\">"+esc(w[0])+"</b><span>"+w[1]+"</span>");if(canSpeak){b.type="button";b.onclick=()=>speak(w[0]);}d.appendChild(b);});l.appendChild(d);});
-    c.appendChild(l);const t=h("div","dene");t.append(h("h3","","Dene"),qEl(okQ(OKS[g.q]),()=>{did("ex");save();}));c.appendChild(t);view.appendChild(c);});
+    c.appendChild(l);const t=h("div","dene");t.append(h("h3","","Dene"),qEl(okQ(OKS[g.q]),()=>{if(!S.os)S.os=today();did("");save();}));c.appendChild(t);view.appendChild(c);});
   const b=h("button","btn","10 kelimede kendini dene");b.type="button";b.onclick=()=>startQuiz("okunus");view.appendChild(b);
 }
 /* ismin cinsiyeti: başındaki tanımlıktan ya da (m.), (f.) notundan */

@@ -188,8 +188,6 @@ textarea.dnote{font-family:var(--ui);font-size:.95rem;min-height:72px;max-height
 /* yeni olay */
 .tfc .casep{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 4px 4px 0;padding:10px 14px;line-height:1.75}
 .wd2{grid-template-columns:minmax(0,1fr) minmax(56px,.7fr) auto}
-.hcol>.lst{align-self:flex-end;margin-bottom:-6px}
 @media (min-width:960px){.wrap.two>.gzr{grid-column:2;grid-row:2/span 4}}
-@media (min-width:1200px){.hcol>.lst{display:none}}
 /* metinde kelime kelime gezilirken odak belli olsun */
 .wd:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-radius:3px}
