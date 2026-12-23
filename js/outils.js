@@ -1,15 +1,15 @@
 /* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
 
 /* yayın numarası: sw.js içindeki VERSION ile birlikte artar, ayrıntısı hakkinda.html içinde */
-const SURUM={n:8,t:"23 Aralık 2026"};
+const SURUM={n:9,t:"23 Aralık 2026"};
 
 /* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
-const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","-tion, -té, -ette, -ance, -ure, -ie, -ée ile bitenler çoğunlukla dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","-ment, -age, -eau, -oir, -ier, -et ile bitenler çoğunlukla erildir"]];
+const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","erildir"]];
 const genderPool=mx=>ALLV.filter(v=>v.u<=mx&&v.u>=lo()).map(v=>{const m=/^(une?|l[ae]) ([a-zà-ÿœ][^\s/(,]*)$/.exec(v.fr);return m?{v,w:m[2],g:/^(une|la)$/.test(m[1])?1:0}:null;}).filter(Boolean);
 function genderQs(n){
   const c=genderPool(scope()),f=shuffle(c.filter(x=>x.g)),m=shuffle(c.filter(x=>!x.g)),k=Math.min(f.length,Math.ceil(n/2));
-  return shuffle(f.slice(0,k).concat(m.slice(0,n-k))).map(x=>{const a=x.g?"une":"un",r=GEND.find(q=>q[0].test(x.w));
-    return {t:"m",k:"genre",fix:1,q:"___ "+x.w,hint:x.v.tr,o:["un","une"],a:x.g,e:a+" "+x.w+". "+(r?r[1]===a?r[2]+".":r[2]+", ama bu kelime istisna.":"Bunun kuralı yok, artikeliyle birlikte ezberle.")};});
+  return shuffle(f.slice(0,k).concat(m.slice(0,n-k))).map(x=>{const a=x.g?"une":"un",r=GEND.find(q=>q[0].test(x.w)),k=r&&"-"+r[0].exec(x.w)[1]+" ile bitenler çoğunlukla "+r[2];
+    return {t:"m",k:"genre",fix:1,q:"___ "+x.w,hint:x.v.tr,o:["un","une"],a:x.g,e:a+" "+x.w+". "+(r?r[1]===a?k+".":k+", ama bu kelime istisna.":"Bunun kuralı yok, artikeliyle birlikte ezberle.")};});
 }
 /* örnek cümleleri kelimelerine ayırır; say = önce dinlet, Türkçesini gizle */
 const orderPool=mx=>ALLV.filter(v=>v.ex&&v.u<=mx&&v.u>=lo()&&!/[—–«"…:]/.test(v.ex)).map(v=>({v,w:sentWords(v.ex)})).filter(x=>x.w.length>=4&&x.w.length<=8&&new Set(x.w).size===x.w.length&&!/[.!?] /.test(x.v.ex));
@@ -22,8 +22,8 @@ function orderQs(n,say){
 let fSel="être",fRef=false;
 function vFiil(){
   view.innerHTML="";const crd=sess&&!sess.finished,back=h("button","back",crd?"← Karta dön":"← Gramer");back.onclick=()=>{location.hash=crd?"kelimeler":"gramer";};view.appendChild(back);view.appendChild(h("h1","","Fiil çekimleri"));
-  const l=h("div","fchips");(VERBES[fSel]?[]:[fSel]).concat(Object.keys(VERBES).sort((a,b)=>bare(a)<bare(b)?-1:1)).forEach(v=>{const b=h("button","tk"+(v===fSel?" on":""),v);b.type="button";b.lang="fr";b.setAttribute("aria-pressed",v===fSel);b.onclick=()=>{fSel=v;fRef=false;const y=l.scrollTop;vFiil();view.querySelector(".fchips").scrollTop=y;};l.appendChild(b);});view.appendChild(l);
-  const c=conj(fSel,fRef),v=verbRec(fSel),s=h("section","card","<h2><span class=\"fr\" lang=\"fr\">"+(fRef?refl(2,fSel):fSel)+"</span> <small>"+(v[4]||((ALLV.find(x=>{const q=verbOf(x);return q&&q.inf===fSel;})||{}).tr||""))+"</small></h2>"),T4=[["Présent","‑iyor"],["Passé composé","‑di"],["Imparfait","‑iyordu"],["Futur simple","‑ecek"]],g=h("div","fgrid");
+  const l=h("div","fchips");(VERBES[fSel]?[]:[fSel]).concat(Object.keys(VERBES).sort((a,b)=>bare(a)<bare(b)?-1:1)).forEach(v=>{const b=h("button","tk"+(v===fSel?" on":""),v===fSel&&fRef?refl(2,v):v);b.type="button";b.lang="fr";b.setAttribute("aria-pressed",v===fSel);b.onclick=()=>{fRef=fRef&&v===fSel;fSel=v;const y=l.scrollTop;vFiil();view.querySelector(".fchips").scrollTop=y;};l.appendChild(b);});view.appendChild(l);
+  const c=conj(fSel,fRef),v=verbRec(fSel),s=h("section","card","<h2><span class=\"fr\" lang=\"fr\">"+(fRef?refl(2,fSel):fSel)+"</span> <small>"+((verbList().find(x=>x.inf===fSel&&x.rf===fRef)||{}).tr||v[4]||"")+"</small></h2>"),T4=[["Présent","‑iyor"],["Passé composé","‑di"],["Imparfait","‑iyordu"],["Futur simple","‑ecek"]],g=h("div","fgrid");
   T4.forEach((t,j)=>g.appendChild(h("div","","<h3><span class=\"fr\" lang=\"fr\">"+t[0]+"</span> <small>"+t[1]+"</small></h3><p class=\"fr\" lang=\"fr\">"+c.map((r,i)=>{const en=endOf(verbRec(fSel)[0].split(" "),j),f=r[j],k=en?f.length-en[i]:0;return "<span>"+jeOf(PERS[i],f)+"</span><b>"+(en?f.slice(0,k)+"<mark>"+f.slice(k)+"</mark>":f)+"</b>";}).join("</p><p class=\"fr\" lang=\"fr\">")+"</p>")));
   s.appendChild(g);if(v[5]||fRef)s.appendChild(h("p","tiny","Passé composé’si être ile kurulur: participe özneye uyar."));view.appendChild(s);
 }
@@ -31,12 +31,14 @@ function vFiil(){
 /* ---- arama: kelime, ders, fiil, metin, belge, dosya ---- */
 let qStr="",vList=null;
 /* tabloda düğmesi olan 34 fiil ve kelime kartlarındaki öteki fiiller */
-const verbList=()=>vList||(vList=Object.keys(VERBES).map(v=>({fr:v,inf:v,rf:false,tr:VERBES[v][4]})).concat(ALLV.map(c=>({c,q:verbOf(c)})).filter(x=>x.q&&(x.q.rf||!VERBES[x.q.inf])).map(x=>({fr:x.q.rf?refl(2,x.q.inf):x.q.inf,inf:x.q.inf,rf:!!x.q.rf,tr:x.c.tr})).filter((x,i,a)=>a.findIndex(y=>y.fr===x.fr)===i)));
+const verbList=()=>vList||(vList=Object.keys(VERBES).map(v=>({fr:v,inf:v,rf:false,tr:VERBES[v][4]})).concat(ALLV.map(c=>({c,q:verbOf(c)})).filter(x=>x.q&&(x.q.rf||!VERBES[x.q.inf])).map(x=>({fr:x.q.rf?refl(2,x.q.inf):x.q.inf,inf:x.q.inf,rf:!!x.q.rf,tr:x.c.tr})).reduce((a,x)=>{const y=a.find(z=>z.fr===x.fr);if(y)y.tr+="; "+x.tr;else a.push(x);return a;},[])));
+/* “venu” → suis venu(e), “installe” → m'installe, “nous habitons” → habitons */
+const verbHit=(v,f)=>{const q=f.replace(/^(je|tu|il|elle|on|nous|vous|ils|elles) |^j'/,"");return conj(v.inf,v.rf).flat().some(x=>{const w=fold(x).split(/[ ']/).pop(),b=w.replace(/\([^)]*\)/g,"").replace(/\)s$/,"");return b===q||(w!==b&&(q===b+"e"||q===b+"s"||q===b+"es"));});};
 const fold=s=>bare(s).replace(/ı/g,"i");
 function findAll(q){
   const f=fold(q),has=(...a)=>a.some(x=>x&&fold(x).includes(f)),out=[],add=(g,r)=>{if(r.length)out.push([g,r]);},start=x=>fold(x).replace(/^(une?|les?|la|l'|se|s') ?/,"").startsWith(f)?0:1;
   add("Kelimeler",allCards().filter(v=>has(v.fr,v.tr)).sort((a,b)=>Math.min(start(a.fr),start(a.tr))-Math.min(start(b.fr),start(b.tr))).slice(0,12).map(v=>({fr:v.fr,s:v.tr,ex:v.ex,exTr:v.exTr})));
-  add("Fiil çekimleri",verbList().filter(v=>has(v.fr,v.tr)||conj(v.inf,v.rf).flat().some(x=>fold(x).split(" ").pop()===f)).slice(0,4).map(v=>({fr:v.fr,s:v.tr,go:()=>{fSel=v.inf;fRef=v.rf;location.hash="fiiller";}})));
+  add("Fiil çekimleri",verbList().map(v=>({v,p:fold(v.fr)===f?0:fold(v.fr).replace(/^(se |s')/,"")===f?.5:verbHit(v,f)?1:has(v.fr,v.tr)?2+Math.min(start(v.fr),start(v.tr)):9})).filter(x=>x.p<9).sort((a,b)=>a.p-b.p).slice(0,4).map(x=>x.v).map(v=>({fr:v.fr,s:v.tr,go:()=>{fSel=v.inf;fRef=v.rf;location.hash="fiiller";}})));
   add("Dersler",ALLU.flatMap(u=>u.grammar.map(l=>({u,l,p:has(l.tt,l.title,TOPICS[l.id],...l.ad)?0:has(l.sub)?1:f.length>3&&has(l.html.replace(/<[^>]+>/g,""))?2:3}))).filter(x=>x.p<3).sort((a,b)=>a.p-b.p).slice(0,6).map(x=>({fr:x.l.tt,tr:1,s:uName(x.u.n)+" · "+x.l.sub,go:()=>{goTopic(x.l.id);gTab="konu";if(location.hash==="#gramer")vGrammar();}})));
   const line=t=>{const s=f.length>2&&t.s.find(s=>fold(plainFr(s.fr)).includes(f));return s?plainFr(s.fr):"";};
   add("Metinler",ALLU.flatMap(u=>u.texts.map((t,i)=>({u,t,i}))).filter(x=>has(x.t.title,x.t.sub)||line(x.t)).slice(0,6).map(x=>({fr:x.t.title,s:uName(x.u.n)+" · "+x.t.sub,ex:line(x.t),go:()=>{goUnit(x.u.n);openRead("txt",x.i);}})));
@@ -70,8 +72,8 @@ function dayLine(){
 /* bilgisayarda sol menünün altı: tema, ayarlar, günün durumu */
 function side(){
   const s=$("side");if(!s)return;const ps=plan(),n=ps.filter(p=>p.ok).length,dark=ROOT.getAttribute("data-theme")==="dark"||(!ROOT.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
-  s.innerHTML="<p class=\"goalm\">"+ps.map((p,i)=>"<i class=\""+(i<n?"on":"")+"\"></i>").join("")+" <span>Bugün "+n+" / "+ps.length+"</span></p>";
-  const b=h("button","",dark?"Açık tema":"Koyu tema"),a=h("button","","Ayarlar");a.type=b.type="button";b.onclick=()=>{setTheme(dark?"light":"dark");side();};a.onclick=openSettings;s.append(b,a);
+  keepFocus(s,()=>{s.innerHTML="<p class=\"goalm\">"+ps.map((p,i)=>"<i class=\""+(i<n?"on":"")+"\"></i>").join("")+" <span>Bugün "+n+" / "+ps.length+"</span></p>";
+  const b=h("button","",dark?"Açık tema":"Koyu tema"),a=h("button","","Ayarlar");a.type=b.type="button";b.onclick=()=>setTheme(dark?"light":"dark");a.onclick=openSettings;s.append(b,a);});
 }
 let wantSet=false;
 function openSettings(){const go=()=>{const d=view.querySelector("details.setts");if(d){d.open=true;d.scrollIntoView({block:"start"});d.querySelector("summary").focus({preventScroll:true});}};if((location.hash.slice(1)||"accueil")==="accueil")go();else{wantSet=true;location.hash="accueil";}}

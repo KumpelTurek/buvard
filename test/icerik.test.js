@@ -3,7 +3,7 @@
 const fs=require("fs"),path=require("path"),vm=require("vm"),R=path.join(__dirname,"..");
 const list=[...fs.readFileSync(path.join(R,"index.html"),"utf8").matchAll(/src="(js\/data\/[^"]+)"/g)].map(m=>m[1]);
 const code=list.map(f=>fs.readFileSync(path.join(R,f),"utf8")).join("\n");
-const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,TF,SKILLS,MEM,VERBES,TOPICS,UNITS,conj,ALLU,GIRIS,ALLV,OKU,OKS,DISI,verbOf,VERBES2})",{});
+const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,TF,SKILLS,MEM,VERBES,TOPICS,UNITS,conj,ALLU,GIRIS,ALLV,OKU,OKS,DISI,verbOf,VERBES2,BANK,DOCS})",{});
 let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log("HATA  "+m);}};
 const uniq=(a,m)=>ok(new Set(a).size===a.length,m+": tekrar eden kimlik");
 const P=new Set(D.PLACES.map(p=>p.id)),K=new Set(D.PEOPLE.map(p=>p.id));
@@ -49,4 +49,8 @@ D.ALLU.forEach(u=>{ok(u.vocab.every(v=>v.cat>=0&&v.cat<u.cats.length),u.n+": ba�
  u.texts.forEach(t=>{ok(t.s.length>=5&&t.q.length>=2&&t.s.every(s=>s.fr&&s.tr),"metin "+t.id);t.q.forEach(q=>ok(new Set(q.o).size===q.o.length&&q.e&&q.a<q.o.length,"metin sorusu "+t.id+": "+q.q));});
  u.pool.forEach(q=>ok(new Set(q.o).size===q.o.length&&q.e&&(u.n||D.TOPICS[q.k]),"havuz "+u.n+": "+q.q));});
 ok(D.GIRIS.texts.every(t=>t.s.every(s=>fr(s.fr.replace(/\|[^\]]*\]/g,"]")))),"Giriş metninde yazım");}
+/* soru açıklamaları düz metindir; Türkçe sorular Fransızca sayılmamalı */
+{const A=fs.readFileSync(path.join(R,"js/app.js"),"utf8"),TRQ=vm.runInNewContext(/const TRQ=(.*);/.exec(A)[1]),
+ all=[].concat(D.BANK,...D.ALLU.map(u=>[].concat(u.pool,...u.grammar.map(l=>l.ex),...u.texts.map(t=>t.q))),...D.DOCS.map(d=>d.q),...D.GAZ.map(g=>g.q));
+all.forEach(q=>{ok(!/<\/?[a-z]/i.test(q.q+(q.e||"")+(q.o||[]).join()),"soruda HTML: "+q.q);ok(q.tr||TRQ.test(q.q)||!/(^|[\s(])(yap|ile|kime|cevapla|yaz|kur|hangisi|ne demek|ne diyor|nerede|söyleniyor)([\s).:?]|$)/i.test(q.q),"Türkçe soru Fransızca sayılıyor: "+q.q);ok(q.tr||!/[ığşİĞŞ]/.test((q.o||[]).join()),"Türkçe şık işaretsiz: "+q.q);});}
 console.log(n+" kontrol, "+bad+" hata");process.exit(bad?1:0);

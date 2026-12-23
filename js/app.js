@@ -3,14 +3,15 @@ let CATS,VOCAB,GRAMMAR,TEXTS,UN;
 
 /* ===================== THEME ===================== */
 const TKEY="buvard-theme",ROOT=document.documentElement;
-let hostTheme=ROOT.getAttribute("data-theme"),themePref="sys";
+/* index.html kayıtlı temayı ilk boyamadan önce koyar, sayfanın kendi değerini THEME0 içinde bırakır */
+let hostTheme="THEME0" in window?window.THEME0:ROOT.getAttribute("data-theme"),themePref="sys";
 try{const t=localStorage.getItem(TKEY);if(t==="light"||t==="dark")themePref=t;}catch(e){}
 function applyTheme(){
   const want=themePref==="sys"?hostTheme:themePref;
   if(want){if(ROOT.getAttribute("data-theme")!==want)ROOT.setAttribute("data-theme",want);}
   else if(ROOT.hasAttribute("data-theme"))ROOT.removeAttribute("data-theme");
 }
-function setTheme(v){themePref=v;try{if(v==="sys")localStorage.removeItem(TKEY);else localStorage.setItem(TKEY,v);}catch(e){}applyTheme();}
+function setTheme(v){themePref=v;try{if(v==="sys")localStorage.removeItem(TKEY);else localStorage.setItem(TKEY,v);}catch(e){}applyTheme();sideSoon();view.querySelectorAll("[data-tema]").forEach(b=>{const on=b.dataset.tema===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 try{new MutationObserver(()=>{const cur=ROOT.getAttribute("data-theme");
   if(themePref==="sys"){hostTheme=cur;return;}
   if(cur!==themePref){hostTheme=cur;applyTheme();}
@@ -57,7 +58,9 @@ const WARN={};
 function warn(k,t){if(t)WARN[k]=t;else if(!WARN[k])return;else delete WARN[k];const m=[WARN.s,WARN.x,WARN.b,WARN.v].filter(Boolean)[0]||"",b=$("savebar");b.textContent=m;b.hidden=!m;}
 /* Progress lives only in this browser's localStorage; nothing is sent anywhere.
    rev counts saves and is used when a backup is loaded. */
-function save(){S.rev=(S.rev||0)+1;try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);lastRaw=j;warn("s","");return true;}
+/* sol menüdeki gün sayacı ve tema düğmesi her kayıttan sonra tazelenir */
+let sideT=0;function sideSoon(){clearTimeout(sideT);sideT=setTimeout(side,0);}
+function save(){sideSoon();S.rev=(S.rev||0)+1;try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);lastRaw=j;warn("s","");return true;}
   catch(e){warn("s","İlerlemen kaydedilemiyor: tarayıcı depolamaya izin vermiyor ya da yer dolu. Gizli sekmedeysen normal sekmede aç, Ayarlar’dan yedek indir.");return false;}}
 function syncText(){return "İlerlemen yalnızca bu cihazdaki tarayıcıda saklanıyor. Başka cihaza geçmek için yedeği kullan.";}
 { /* kayıt okunamıyorsa üzerine yazmadan önce bir kopyasını sakla */
@@ -97,7 +100,7 @@ let uid=0;
 
 /* ===================== QUESTION WIDGET ===================== */
 /* aksan anlamı ya da çekimi değiştiriyorsa hata sayılır: arrivés/arrives, à/a, où/ou, dû/du */
-const TRQ=/[ığşĞŞİ]|ne demek|hangi|doğru|cümle|Tamamla|yaz:|Birleştir/;
+const TRQ=/[ığşĞŞİ]|ne demek|[Hh]angi|doğru|cümle|Tamamla|yaz:|Birleştir|\byap\b|cevapla|söyleniyor/;
 /* sondaki Türkçe ipucu: “(benim)”, “(aynı fikirde)” */
 const TRP=/ \((benim|senin|onun|bizim|sizin|onların|nasıl|herhangi biri|peyniri|erkek|hiçbir şey|aynı fikirde)\)$/;
 function qHtml(q,tr){const p=TRP.exec(q);if(p){const r=qHtml(q.slice(0,p.index),tr);return {fr:r.fr,html:r.html+" <span class=\"ipc\" lang=\"tr\">("+p[1]+")</span>"};}
@@ -116,6 +119,15 @@ function draftNow(){clearTimeout(dT);dT=0;const k=Object.keys(DRAFT);k.slice(0,M
   try{if(!k.length&&!o.pk&&!o.t)localStorage.removeItem(DKEY);else localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){}}
 function draftSave(){clearTimeout(dT);dT=setTimeout(draftNow,300);}
 window.addEventListener("pagehide",draftNow);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")draftNow();});
+/* yazılan cevabı ölçer: ok doğru, exact aksanıyla birlikte aynı, near harfler doğru ama aksan yüzünden sayılmadı */
+function checkText(v,as){const exact=as.some(a=>norm(a)===norm(v)),l=as.filter(a=>bare(a)===bare(v)),soft=l.some(a=>!accentMatters(v,a)),ok=exact||(soft&&!S.strict);
+  return {ok,exact,near:ok||!l.length?"":soft?"Harfler doğru, aksan eksik (sıkı mod açık).":"Harfler doğru ama aksan burada kelimeyi değiştiriyor."};}
+/* yazma kutusunun altındaki aksanlı harfler; kutuya "input" olayı gönderir */
+function accBar(inp){const bar=h("div","acc");bar.setAttribute("role","group");bar.setAttribute("aria-label","Aksanlı harfler");
+  "é è ê à â ù ç î ô œ".split(" ").forEach(ch=>{const k=h("button","",ch);k.type="button";k.onmousedown=e=>e.preventDefault();
+    k.onclick=()=>{if(inp.disabled)return;const a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
+      inp.value=inp.value.slice(0,a)+ch+inp.value.slice(b);inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();try{inp.setSelectionRange(a+1,a+1);}catch(e){}};bar.appendChild(k);});
+  return bar;}
 function qEl(q,done,num,retry,drill){
   const el=h("div","q");
   if(q.ctx)el.appendChild(h("p","ctx fr",esc(PASS[q.ctx])));
@@ -125,7 +137,7 @@ function qEl(q,done,num,retry,drill){
   const fb=h("div","fb");fb.setAttribute("role","status");
   function finish(ok,right,note,mine){
     fb.className="fb "+(ok?"ok":"no");if(KBD){fb.tabIndex=-1;requestAnimationFrame(()=>{if(document.activeElement===document.body||el.contains(document.activeElement))fb.focus({preventScroll:true});});}
-    reveal(fb);fb.innerHTML=(ok?"<b>Doğru.</b>":"<b>Yanlış.</b> "+(mine?"Senin cevabın: "+ansT(mine,q.tr,"s")+". ":"")+"Doğrusu: "+ansT(right,q.tr))+(note?" "+note:"")+"<span>"+esc(q.e||"")+"</span>";
+    reveal(fb);fb.innerHTML=(ok?"<b>Doğru.</b>":"<b>Yanlış.</b> "+(mine?"Senin cevabın: "+ansT(mine,q.tr,"s")+". ":"")+"Doğrusu: "+ansT(right,q.tr))+(note?" "+note:"")+"<span>"+esc((q.e||"").replace(/<\/?em>/g,""))+"</span>";
     if(drill){fb.insertAdjacentHTML("beforeend","<span class=\"tiny\">"+(ok?"Az önce cevabı gördün, o yüzden sayılmadı. Hatalarım’da bekliyor.":"")+"</span>");}
     else if(q.t==="b"){bump(q.k,ok);save();if(done)done(ok);}
     else{delete S.weak[q.q];const wk=q.q+"\t"+right;
@@ -147,18 +159,12 @@ function qEl(q,done,num,retry,drill){
     box.innerHTML='<input id="'+id+'" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Cevabın"><button class="btn">Kontrol et</button>';
     const inp=box.firstChild,btn=box.lastChild,dk=q.q+"\t"+q.a[0],keep=()=>{if(inp.value.trim())DRAFT[dk]=inp.value;else delete DRAFT[dk];draftSave();};
     if(DRAFT[dk])inp.value=DRAFT[dk];inp.addEventListener("input",keep);
-    const go=()=>{const v=inp.value;if(!v.trim())return;
-      const exact=q.a.some(a=>norm(a)===norm(v));const loose=exact||q.a.some(a=>bare(a)===bare(v));
-      const hard=loose&&!exact&&(S.strict||q.a.every(a=>bare(a)!==bare(v)||accentMatters(v,a))),good=loose&&!hard;
+    const go=()=>{const v=inp.value;if(!v.trim())return;const r=checkText(v,q.a);
       inp.disabled=true;btn.disabled=true;delete DRAFT[dk];draftSave();
-      finish(good,q.a[0],hard?(q.a.some(a=>bare(a)===bare(v)&&!accentMatters(v,a))?"Harfler doğru, aksan eksik (sıkı mod açık).":"Harfler doğru ama aksan burada kelimeyi değiştiriyor."):loose&&!exact?"Aksanlara dikkat: <b class=\"fr\" lang=\"fr\">"+esc(q.a[0])+"</b>.":"",v.trim());};
+      finish(r.ok,q.a[0],r.near||(r.exact?"":r.ok?"Aksanlara dikkat: <b class=\"fr\" lang=\"fr\">"+esc(q.a[0])+"</b>.":""),v.trim());};
     btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};
     el.appendChild(box);
-    const bar=h("div","acc");bar.setAttribute("aria-label","Aksanlı harfler");
-    "é è ê à â ù ç î ô œ".split(" ").forEach(ch=>{const k=h("button","",ch);k.type="button";k.onmousedown=e=>e.preventDefault();
-      k.onclick=()=>{if(inp.disabled)return;const a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
-        inp.value=inp.value.slice(0,a)+ch+inp.value.slice(b);keep();inp.focus();try{inp.setSelectionRange(a+1,a+1);}catch(e){}};bar.appendChild(k);});
-    el.appendChild(bar);
+    el.appendChild(accBar(inp));
   }else{
     const opts=h("div","opts");
     let list=q.o.map((t,i)=>({t,ok:i===q.a}));if(!q.fix)list=shuffle(list);
@@ -249,7 +255,7 @@ function vHome(){
   if(isNew&&!S.lv&&!view.firstChild){const q=h("ul","plan start");
     [[0,"Sıfırdan başlıyorum","Selamlaşma, temel fiiller, okunuş kuralları"],[1,"Biraz Fransızcam var","Geçmiş zaman, hikâyeler, uzun metinler"]].forEach(o=>{const li=h("li","nx"),b=h("button","","<span><b>"+o[1]+"</b><small>"+o[2]+"</small></span>");b.type="button";
       b.onclick=()=>{S.lv=1;setUnit(o[0]);save();vHome();view.parentElement.scrollTop=0;view.focus({preventScroll:true});};li.appendChild(b);q.appendChild(li);});
-    c.append(h("h2","ask","Nereden başlayalım?"),q,h("p","tiny","Sonra istediğin bölüme geçebilirsin."));view.appendChild(c);return;}
+    c.append(h("h2","ask","Nereden başlayalım?"),q,h("p","tiny","Sonra istediğin bölüme geçebilirsin."));view.appendChild(c);const sd=h("div","");view.appendChild(sd);homeSetts(sd);return;}
   if(ps.length){
     const ol=h("ol","plan");
     ps.forEach((p,pi)=>{const li=h("li",p.ok?"ok":p===nx?"nx":""),b=h("button","","<i aria-hidden=\"true\">"+(p.ok?"":pi+1)+"</i><span>"+(p.ok?"<span class=\"sr\">Tamamlandı: </span>":"")+"<b>"+p.t+"</b><small"+(p.fr?" lang=\"fr\"":"")+">"+esc(p.s)+"</small></span>");
@@ -282,10 +288,14 @@ if(!isNew)sd.appendChild(h("div","tiles",
   {const [m,di,,L]=dosDaily();if(di>=0&&!ps.some(p=>!p.ok&&p.s===L[di].title)){const cs=L[di],hf=m==="dos"&&S.dos[cs.id],k=h("button","alibi","<small>"+(m==="gaz"?"Le Petit Belle-Rive":m==="dos"?"Belle-Rive dosyası"+(hf?" · kaldığın yer":""):"Kısa vaka")+"</small><strong lang=\"fr\">"+esc(cs.title)+"</strong><span>"+(m==="gaz"?gazState(cs)==="week"?"Bir hafta önce çözdüğün dosyadan yeni bir olay.":"Çözdüğün dosya bugünkü gazetede.":hf?dosWhere(cs):m==="dos"&&!UN&&!Object.keys(S.dos).length?"Giriş’i bitirince bu dosyayı çözebileceksin.":m==="dos"?esc(cs.tr)+" · "+cs.docs.length+" belge, yaklaşık "+cs.min+" dk":"Üç ifade, bir yalan. Kim yalan söylüyor?")+"</span>");
     k.type="button";k.onclick=()=>openRead(m,di);sd.appendChild(k);}}
 
+  homeSetts(sd);
+}
+/* ayarlar ve yedek: ilk açılışta da durur, yedeği olan soruyu cevaplamadan yükleyebilsin */
+function homeSetts(sd){
   const a=h("details","card setts");a.innerHTML="<summary>Ayarlar</summary>";
   const opt=(title,list,cur,set)=>{a.appendChild(h("h2","sh",title));const g=h("div","seg");g.setAttribute("role","group");g.setAttribute("aria-label",title);
     const mark=t=>[...g.children].forEach((x,i)=>{const on=t?x===t:list[i][0]===cur;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
-    list.forEach(o=>{const sb=h("button","",o[1]);sb.type="button";sb.onclick=()=>{set(o[0]);save();mark(sb);};g.appendChild(sb);});mark();a.appendChild(g);};
+    list.forEach(o=>{const sb=h("button","",o[1]);sb.type="button";if(title==="Tema")sb.dataset.tema=o[0];sb.onclick=()=>{set(o[0]);save();mark(sb);};g.appendChild(sb);});mark();a.appendChild(g);};
   opt("Kelime kartı yönü",[["fr","FR → TR"],["tr","TR → FR"],["mix","Karışık"]],S.dir||"fr",v=>{S.dir=v;});
   a.appendChild(h("p","tiny","Yeni bir kelime ilk seferinde hep Fransızcadan sorulur."));
   opt("Tema",[["sys","Otomatik"],["light","Açık"],["dark","Koyu"]],themePref,setTheme);
@@ -420,7 +430,7 @@ function grade(ok){
 }
 /* yalnızca fareli cihazda görünen kısayol satırı */
 function keys(a){return h("p","keys",a.map(k=>"<kbd>"+k[0]+"</kbd> "+k[1]).join(" · "));}
-function skipCard(){stopSpeak();undoSnap(sess.q[0].c);const it=sess.q.shift();S.cards[it.c.fr]={box:0,due:today()+1};sess.shown=false;sess.done++;
+function skipCard(){stopSpeak();undoSnap(sess.q[0].c);const it=sess.q.shift();const st=S.cards[it.c.fr]||{box:0};st.due=today()+1;S.cards[it.c.fr]=st;sess.shown=false;sess.done++;
   if(!sess.q.length){if(sess.kind!=="new")did("rev");if(sess.kind!=="rev")did("nw");sess={finished:true,total:sess.total};}save();vVocab();}
 function wordRow(v,del){
   const s=S.cards[v.fr];
@@ -481,8 +491,7 @@ function vVocab(){
     const grp=h("div");l.appendChild(grp);
     si.oninput=()=>{const v=si.value.trim();
       if(!v){res.hidden=true;grp.hidden=false;return;}
-      const a=bare(v),b2=v.toLocaleLowerCase("tr");
-      const hit=allCards().filter(x=>bare(x.fr).includes(a)||x.tr.toLocaleLowerCase("tr").includes(b2)).slice(0,40);
+      const a=fold(v),hit=allCards().filter(x=>fold(x.fr).includes(a)||fold(x.tr).includes(a)).slice(0,40);
       res.innerHTML=hit.length?hit.map(x=>wordRow(x)).join(""):"<li style=\"display:block;color:var(--muted)\">Sonuç yok. Bütün bölümlerin kelimelerinde arıyorum.</li>";
       res.hidden=false;grp.hidden=true;};
     const groups=CATS.map((n,i)=>[n,VOCAB.filter(v=>v.cat===i),0]);

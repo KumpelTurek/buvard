@@ -53,7 +53,7 @@ function vKalem(){
     const good=()=>{const clean=!X.hit&&!X.help,p=S.pk[e.k]||(S.pk[e.k]=[0,0]);p[1]++;if(clean){PK.ok++;p[0]++;weakOk(noteGap(n,i)+"\t"+e.r);}bump("tuzak",clean);did("ex");
       PK.f[i]=clean?1:2;PK.last=i;PK.cur=-1;PK.msg="";if(!L&&Object.keys(PK.f).length===N)penEnd(n);save();kalRe(true,"word");};
     if(L===2&&!X.pick){const w=h("form","inp");w.innerHTML="<input type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" lang=\"fr\" aria-label=\"Doğrusu\"><button class=\"btn\">Düzelt</button>";const inp=w.firstChild;inp.value=X.txt||"";inp.oninput=()=>{X.txt=inp.value;draftSave();};
-      w.onsubmit=ev=>{ev.preventDefault();const v=inp.value;if(!v.trim())return;if([e.r].concat(e.alt||[]).some(a=>bare(a)===bare(v)&&!accentMatters(v,a)))return good();miss();PK.msg="« "+v.trim()+" » olmadı. Bir daha dene.";kalRe(true,"pencil");};c.appendChild(w);
+      w.onsubmit=ev=>{ev.preventDefault();const v=inp.value;if(!v.trim())return;const r=checkText(v,[e.r].concat(e.alt||[]));if(r.ok)return good();if(r.near)PK.msg=r.near+" Bir daha dene.";else{miss();PK.msg="« "+v.trim()+" » olmadı. Bir daha dene.";}kalRe(true,"pencil");};c.append(w,accBar(inp));
       const o=h("button","back","Seçenekleri göster");o.type="button";o.onclick=()=>{X.pick=1;X.help=1;PK.msg="";kalRe(true,"pencil");};c.appendChild(o);
     }else{X.ord=X.ord||shuffle([e.r].concat(e.o));const box=h("div","opts");
     X.ord.forEach(o=>{const b=h("button","opt"+(X.bad[o]?" wrong":""),esc(o));b.type="button";b.lang="fr";b.disabled=!!X.bad[o];
