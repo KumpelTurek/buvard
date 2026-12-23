@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 1 verisi: kategoriler, kelimeler, gramer, metinler, test havuzu */
 /* ===================== CONTENT: Bölüm 1 ===================== */
-const CATS1=["Plan yap, buluş","Merak ettiğin şeyler","Ter dökmek","Sahne, ekran, sergi","Kazanmak ve kaybetmek","Hayatın dönüm noktaları","Kimlik ve yaşadığın yer","Ne zaman?","Ne sıklıkla, hiç mi?"];
+const CATS1=["Buluşma ve planlar","Hobiler ve ilgi alanları","Spor","Kültür ve sanat","Kariyer ve yarışma","Hayat olayları","Medeni hal, yaşanan yer","Zaman ifadeleri","Sıklık ve olumsuzluk"];
 // [fr, tr, örnek, örnek tr, kategori]
 const VOCAB1=[
 ["naître","doğmak","Je suis né à Izmir.","İzmir'de doğdum.",5],
@@ -85,7 +85,7 @@ const VOCAB1=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR1=[
-{id:"pc",title:"Le passé composé",sub:"Geçmişte bitmiş eylem",
+{id:"pc",tt:"Geçmiş zaman: oldu, bitti",title:"le passé composé",sub:"Dün ya da geçen hafta olanları anlatmak: gittim, yedim, gördüm.",
  html:`<p>Geçmişte olup <b>bitmiş</b> olayları anlatır; ne zaman olduğu söylenmese de olur: <em>J'ai perdu mes clés.</em> Biyografilerin, haberlerin ana zamanıdır. Süren durum ve alışkanlıklar içinse imparfait gerekir (Bölüm 2): <em>Hier, il <b>faisait</b> froid et j'<b>ai mis</b> un manteau.</em></p>
  <div class="tw"><table><tr><th>avoir / être (présent)</th><th>+ participe passé</th></tr>
  <tr><td class="fr">Il <b>a</b></td><td class="fr">jou<b>é</b></td></tr><tr><td class="fr">Elle <b>est</b></td><td class="fr">all<b>ée</b></td></tr></table></div>
@@ -114,7 +114,7 @@ const GRAMMAR1=[
  {t:"m",q:"Nous avons ___ dix ans à Ankara.",o:["vécu","vivé","vivu"],a:0,e:"vivre → vécu."},
  {t:"w",q:"Elle (se marier) ___ en 2015.",a:["s'est mariée"],e:"Dönüşlü fiil: être + özneyle uyum (mariée)."}
  ]},
-{id:"neg",title:"La phrase négative",sub:"ne … rien, personne, jamais, plus",
+{id:"neg",tt:"Olumsuz cümle",title:"ne … pas, rien, jamais",sub:"Hiçbir şey, hiç kimse, asla, artık değil diyebilmek.",
  html:`<p><em>ne … pas</em> düz olumsuzluktur. Diğerleri daha kesin bir şey söyler ve <em>pas</em>'nın yerine geçer.</p>
  <div class="tw"><table><tr><th>Olumlu</th><th>Olumsuz</th><th>Anlam</th></tr>
  <tr><td class="fr">quelque chose</td><td class="fr">ne … rien</td><td>hiçbir şey</td></tr>
@@ -142,7 +142,7 @@ const GRAMMAR1=[
  {t:"m",tr:1,q:"« Rien ne l'intéresse. » ne demek?",o:["Hiçbir şey ilgisini çekmiyor.","Hiç kimse onunla ilgilenmiyor.","Artık ilgilenmiyor."],a:0,e:"Rien ne … = Hiçbir şey …"},
  {t:"w",q:"Olumsuz yap (plus ile): Il y a encore du café.",a:["il n'y a plus de café"],e:"encore → ne … plus, du → de."}
  ]},
-{id:"temps",title:"Les indicateurs de temps",sub:"depuis, il y a, pendant",
+{id:"temps",tt:"Ne zamandır, ne kadar önce?",title:"depuis, il y a, pendant",sub:"Üç yıldır, iki gün önce ve iki saat boyunca arasındaki fark.",
  html:`<p>Üçü de süreyle kullanılır ama cümlenin zamanını değiştirir. Okurken hangisini gördüğün, olayın bitip bitmediğini söyler.</p>
  <div class="tw"><table><tr><th></th><th>Ne anlatır?</th><th>Örnek</th></tr>
  <tr><td class="fr"><b>il y a</b></td><td>Bitti. “… önce”</td><td class="fr">Il y a deux ans, j'ai déménagé.</td></tr>

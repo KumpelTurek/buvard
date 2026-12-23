@@ -1,15 +1,16 @@
 # Buvard
 
-Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.
+Türkçe konuşanlar için temel Fransızca defteri. Sıfırdan A2’ye: kelime, okuma, gramer ve dedektif dosyaları.
 
 **Aç:** https://kumpelturek.github.io/buvard/
 
-- 6 bölüm, 375 kelime kartı: 2, 4, 8, 16 ve 32 gün sonra geri gelen aralıklı tekrar; bir kelime ancak farklı günlerde üç kez hatırlanınca öğrenildi sayılır
-- Kısa, Türkçe anlatımlı gramer dersleri ve alıştırmalar
-- Okuma: dokununca çevirisi çıkan 18 metin, 10 gündelik belge, 7 kısa Alibi vakası
-- Belle-Rive: kurgusal bir kasabada geçen 7 belgeli dosya; haritası, kişileri, kanıt defteri ve üç aşamalı ipuçları var; çözülen dosya ertesi gün kasabanın gazetesinde haber olur, ertesi gün ve bir hafta sonra aynı düşünce yeni bir olayda sorulur; haritadaki 15 yerin her birinde her gün başka bir küçük olay okunur
+- Giriş ve 6 bölüm, 497 kelime kartı; her kartta okunuş, eril ya da dişil rengi, fiilse çekimi. Aralıklı tekrar: 2, 4, 8, 16 ve 32 gün sonra geri gelen aralıklı tekrar; bir kelime ancak farklı günlerde üç kez hatırlanınca öğrenildi sayılır
+- 29 kısa gramer dersi: Türkçe anlatım, sesli örnekler, fosforlu ekler, araya giren sorular
+- “Fransızca nasıl okunur?”: Türkçe konuşanlar için okunuş kuralları
+- Okuma: dokununca çevirisi çıkan 21 metin, 10 gündelik belge, 7 kısa vaka
+- Belle-Rive: kurgusal bir kasabada geçen 7 belgeli dosya; haritası, kişileri, kanıt defteri ve üç aşamalı ipuçları var; çözülen dosya kasabanın gazetesinde haber olur, ertesi gün ve bir hafta sonra aynı düşünce yeni bir olayda sorulur; haritadaki 15 yerin her birinde her gün başka bir küçük olay okunur
 - Kırmızı Kalem: Türkçe düşünürken yapılan 42 hatayı bir öğrencinin defterinde bulup düzeltme, üç zorlukta
-- Zaman kartı, 34 fiilin çekimi, arama, cümle kurma, un / une turu, kör nokta takibi; hızlı alıştırmalar varsayılan olarak yalnızca çalışılan bölümlerden sorar
+- Zaman kartı, 34 fiilin ve karttaki bütün fiillerin çekimi, arama, cümle kurma, un / une turu, emin olup yanıldıklarının takibi; hızlı alıştırmalar varsayılan olarak yalnızca çalışılan bölümlerden sorar
 - Metni dinlerken okunan cümle işaretlenir
 - 60 soruluk vize ve final provası, 30 dakikalık okuma provası, konu karnesi, hafta hafta doğru oranı, cümle tamamlama
 - İsteğe bağlı "önce tahmin et": kelimenin anlamını göstermeden sorar
@@ -19,6 +20,11 @@ Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.
 ## Teknik
 
 Saf HTML, CSS ve JavaScript. Derleme adımı yok: `index.html` dosyasını açmak yeterli.
+
+## Yapı
+
+- `css/buvard.css` renkler ve bileşenler, `css/defter.css` defterin kendisi (kâğıt, kapak, ayraçlar, sayfa çevirme), `css/belle-rive.css` dosyalar
+- `js/data/unit0.js` Giriş, `unit1.js`–`unit6.js` bölümler. Yeni kelime eklenince okunuşu `js/data/okunus.js` dosyasına yazılır, test eksik bırakmaz
 
 ## Yeni dosya eklemek
 
@@ -32,4 +38,4 @@ Saf HTML, CSS ve JavaScript. Derleme adımı yok: `index.html` dosyasını açma
 
 ## Haklar
 
-İçerik ve kod için tüm hakları saklıdır. Yazı tipleri (Bricolage Grotesque, Literata) SIL Open Font License 1.1 ile dağıtılır, lisans metinleri `fonts/` klasöründedir. Buvard bağımsız bir öğrenci projesidir, hiçbir yayıneviyle bağlantısı yoktur.
+İçerik ve kod için tüm hakları saklıdır. Yazı tipleri (Bricolage Grotesque, Literata, Playwrite France) SIL Open Font License 1.1 ile dağıtılır, lisans metinleri `fonts/` klasöründedir. Buvard bağımsız bir öğrenci projesidir, hiçbir yayıneviyle bağlantısı yoktur.

@@ -1,14 +1,14 @@
 {
-  "name": "Buvard · Fransızca A2",
+  "name": "Buvard · Fransızca defteri",
   "short_name": "Buvard",
-  "description": "Türkçe konuşanlar için Fransızca A2 okuma ve kelime defteri.",
+  "description": "Türkçe konuşanlar için temel Fransızca defteri: kelime, okuma, gramer ve dedektif dosyaları. Sıfırdan A2’ye.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f5fb",
-  "theme_color": "#f3f5fb",
+  "background_color": "#faf8f2",
+  "theme_color": "#faf8f2",
   "categories": ["education"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

@@ -3,7 +3,7 @@
 const fs=require("fs"),path=require("path"),vm=require("vm"),R=path.join(__dirname,"..");
 const list=[...fs.readFileSync(path.join(R,"index.html"),"utf8").matchAll(/src="(js\/data\/[^"]+)"/g)].map(m=>m[1]);
 const code=list.map(f=>fs.readFileSync(path.join(R,f),"utf8")).join("\n");
-const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,TF,SKILLS,MEM,VERBES,TOPICS,UNITS,conj})",{});
+const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,TF,SKILLS,MEM,VERBES,TOPICS,UNITS,conj,ALLU,GIRIS,ALLV,OKU,OKS,DISI,verbOf,VERBES2})",{});
 let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log("HATA  "+m);}};
 const uniq=(a,m)=>ok(new Set(a).size===a.length,m+": tekrar eden kimlik");
 const P=new Set(D.PLACES.map(p=>p.id)),K=new Set(D.PEOPLE.map(p=>p.id));
@@ -37,4 +37,16 @@ D.NOTES.forEach(x=>{const g=[...x.s.map(s=>s[0]).join(" ").matchAll(/\{([^}]+)\}
 Object.keys(D.VERBES).forEach(v=>{const c=D.conj(v);ok(c.length===6&&c.flat().every(x=>x&&!/undefined/.test(x)),v+": çekim eksik");});
 const sw=fs.readFileSync(path.join(R,"sw.js"),"utf8");[...fs.readFileSync(path.join(R,"index.html"),"utf8").matchAll(/(?:src|href)="((?:js|css|fonts|icons)\/[^"]+)"/g)].forEach(m=>{ok(sw.includes('"'+m[1]+'"'),"çevrimdışı listede yok: "+m[1]);ok(fs.existsSync(path.join(R,m[1])),"dosya yok: "+m[1]);});
 const V=+/buvard-v(\d+)/.exec(sw)[1],O=fs.readFileSync(path.join(R,"js/outils.js"),"utf8"),H=fs.readFileSync(path.join(R,"hakkinda.html"),"utf8");ok(O.includes("SURUM={n:"+V+","),"SURUM ile sw.js tutmuyor");ok(H.includes("Sürüm "+V+" ·"),"hakkinda.html sürümü eski");
+/* bütün bölümler: ders kartı, alıştırma, kelime, okunuş */
+{const frs=D.ALLV.map(v=>v.fr),fr=t=>!/[ığşİĞŞ]/.test(t)&&!/[^\s(«][?!;:»]/.test(t.replace(/\d+ ?h/g,""));
+ok(new Set(frs).size===frs.length,"tekrar eden kelime: "+frs.filter((x,i)=>frs.indexOf(x)!==i));
+D.ALLV.forEach(v=>{ok(D.OKU[v.fr],"okunuşu yok: "+v.fr);ok(v.tr&&v.cn,"eksik kelime: "+v.fr);if(v.u===0)ok(v.ex&&v.exTr&&fr(v.ex),"Giriş örneği: "+v.fr+" | "+v.ex);const q=D.verbOf(v);if(q){const c=D.conj(q.inf,q.rf);ok(c.length===6&&c.flat().every(x=>x&&!/undefined|null/.test(x)),"çekim: "+v.fr);}});
+Object.keys(D.OKU).forEach(k=>{ok(frs.includes(k),"kelimesi olmayan okunuş: "+k);ok(/^[abdefgijklmnoprsşttuüvyzãõöẽ ()/…]+$/.test(D.OKU[k]),"okunuşta yabancı harf: "+k+" → "+D.OKU[k]);});
+Object.keys(D.DISI).forEach(k=>ok(frs.includes(k),"kelimesi olmayan sıfat: "+k));
+D.OKS.forEach(x=>ok(x.length===5&&new Set(x.slice(1,4)).size===3&&x.every(Boolean),"okunuş sorusu: "+x[0]));
+D.ALLU.forEach(u=>{ok(u.vocab.every(v=>v.cat>=0&&v.cat<u.cats.length),u.n+": başlıksız kelime");u.grammar.forEach(l=>{const w="ders "+l.id;ok(l.tt&&l.title&&l.sub&&/[.?]$/.test(l.sub),w+": kart eksik");ok(!/[ığşİĞŞ]/.test(l.title),w+": Fransızca adında Türkçe harf");ok(D.TOPICS[l.id],w+": konu adı yok");ok(l.ad&&l.ad[0]&&l.ad[1],w+": derslerdeki adı yok (DERSADI)");ok(l.ex.length>=8,w+": az alıştırma");
+  l.ex.forEach((x,i)=>{const k=w+" "+(i+1);if(x.t==="m"){ok(x.o.length>=2&&new Set(x.o).size===x.o.length&&x.a>=0&&x.a<x.o.length,k+": şıklar "+x.q);}else ok(Array.isArray(x.a)&&x.a.length&&x.a.every(Boolean),k+": cevap yok");ok(x.e,k+": açıklama yok");});});
+ u.texts.forEach(t=>{ok(t.s.length>=5&&t.q.length>=2&&t.s.every(s=>s.fr&&s.tr),"metin "+t.id);t.q.forEach(q=>ok(new Set(q.o).size===q.o.length&&q.e&&q.a<q.o.length,"metin sorusu "+t.id+": "+q.q));});
+ u.pool.forEach(q=>ok(new Set(q.o).size===q.o.length&&q.e&&(u.n||D.TOPICS[q.k]),"havuz "+u.n+": "+q.q));});
+ok(D.GIRIS.texts.every(t=>t.s.every(s=>fr(s.fr.replace(/\|[^\]]*\]/g,"]")))),"Giriş metninde yazım");}
 console.log(n+" kontrol, "+bad+" hata");process.exit(bad?1:0);

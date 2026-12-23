@@ -1,6 +1,6 @@
 /* Buvard · soru bankası, ek ders içerikleri, présent tekrarı, tuzaklar, son gün özeti */
 /* ===================== SORU BANKASI (Bölüm 1 + 2) ===================== */
-const TOPICS={tuzak:"Türkçe tuzakları",genre:"un / une",ordre:"Cümle kurma",dictee:"Dinleme",pc:"Passé composé",neg:"Olumsuzluk",temps:"depuis / il y a / pendant",imp:"Imparfait",yen:"y ve en",adj:"Sıfatın yeri",voc1:"Kelime · Bölüm 1",voc2:"Kelime · Bölüm 2",rel:"qui, que, où",comp:"Karşılaştırma",poss:"le mien, le tien",voc3:"Kelime · Bölüm 3",lec:"Okuma",verbe:"Fiil tanıma"};
+const TOPICS={tuzak:"Türkçe tuzakları",genre:"un / une",ordre:"Cümle kurma",dictee:"Dinleme",oku:"Okunuş",pc:"Geçmiş zaman (passé composé)",neg:"Olumsuz cümle",temps:"depuis / il y a / pendant",imp:"Geçmişte alışkanlık (imparfait)",yen:"Oraya, oradan (y, en)",adj:"Sıfatın yeri",voc0:"Kelime · Giriş",etre:"Olmak (être)",avoir:"Var ve yaş (avoir)",art:"Eril, dişil (un, une)",erv:"Günlük fiiller (-er)",pas:"Olumsuz (ne … pas)",quest:"Soru sormak",mon:"Benim, senin (mon, ma)",num:"Sayılar ve saat",voc1:"Kelime · Bölüm 1",voc2:"Kelime · Bölüm 2",rel:"Cümle bağlama (qui, que, où)",comp:"Karşılaştırma",poss:"Benimki, seninki (le mien)",voc3:"Kelime · Bölüm 3",lec:"Okuma",verbe:"Fiil tanıma"};
 const PASS={
  p1:"Nadia est née à Lille en 1990. Quand elle était petite, elle passait toutes ses vacances chez son oncle, dans une ferme. Elle y a découvert l'équitation. En 2012, elle s'est installée à Bordeaux pour ses études. Elle n'a jamais arrêté le cheval : elle s'entraîne encore deux fois par semaine.",
  p2:"Salut Emma ! Samedi, je vais au salon du jeu vidéo avec Karim. Ça te dit de venir ? L'entrée coûte dix euros, mais c'est gratuit pour les étudiants. On se retrouve devant la gare à 13 heures. Dimanche, je ne suis pas libre : je joue un match de foot. Réponds-moi vite ! Lucas",
@@ -155,7 +155,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
 (function(){
   const L=id=>UNITS.flatMap(u=>u.grammar).find(l=>l.id===id);
   const add=(id,html,ex)=>{const l=L(id);l.html=l.html.replace('<p class="tip">',html+'<p class="tip">');ex.forEach(x=>l.ex.push(x));};
-  Object.assign(TOPICS,{pcimp:"Passé composé mi, imparfait mi?",enq:"en (miktar, de)"});
+  Object.assign(TOPICS,{pcimp:"-di mi, -iyordu mu?",enq:"Miktar anlatan (en)"});
 
   add("pc",`<h3>Bunlar da sorulur</h3>
  <ul><li><b>-indre fiilleri → -int:</b> <em>peindre → peint, craindre → craint, joindre → joint, éteindre → éteint, atteindre → atteint</em></li>
@@ -228,7 +228,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  {t:"m",q:"Si j'___ riche, j'achèterais une maison.",o:["étais","suis","ai été"],a:0,e:"si + imparfait, ardından conditionnel."}
  ]);
 
-  const pcimp={id:"pcimp",title:"Passé composé ou imparfait ?",sub:"Olay mı, dekor mu?",
+  const pcimp={id:"pcimp",tt:"-di mi, -iyordu mu?",title:"passé composé ou imparfait ?",sub:"Duş alıyordum, telefon çaldı: hangi fiil hangi zamanda?",
  html:`<p>Geçmişi anlatan metinlerde ikisi birlikte kullanılır. <b>Passé composé olayı</b> verir: bir kez oldu, bitti. <b>Imparfait dekoru</b> verir: o sırada durum neydi, ne olmaktaydı, eskiden ne yapılırdı.</p>
  <div class="tw"><table><tr><th>Imparfait</th><th>Passé composé</th></tr>
  <tr><td>Alışkanlık<br><em>Avant, je prenais le bus.</em></td><td>Tek seferlik olay<br><em>Hier, j'ai pris le métro.</em></td></tr>
@@ -260,7 +260,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  {t:"m",tr:1,q:"« Quand il est arrivé, nous dînions. » ne demek?",o:["O geldiğinde yemek yiyorduk.","O gelince yemek yedik.","O gelmeden yemeği bitirmiştik."],a:0,e:"dînions imparfait: o geldiği sırada yemek sürüyordu."}
  ]};
 
-  const enq={id:"enq",title:"Le pronom en : miktar ve de",sub:"J'en ai un, j'en veux, j'en parle",
+  const enq={id:"enq",tt:"Bir tane var, ondan istiyorum",title:"en",sub:"Miktarı ve de ile gelen fiilleri kısaltmak: üç tane var, ondan söz ediyorum.",
  html:`<p><em>en</em> yalnızca “oradan” demek değil. İki kullanımı daha var.</p>
  <h3>1. Miktar</h3>
  <p><em>un, une, des, du, de la, de l'</em> ya da bir miktar sözüyle gelen ismin yerini tutar. Sayı ya da miktar cümlenin sonunda kalır.</p>
@@ -354,11 +354,11 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
 
 /* ===================== PRÉSENT TEKRAR ===================== */
 (function(){
-  TOPICS.pres="Présent";
-  GRAMMAR1.unshift({id:"pres",title:"Rappel : le présent",sub:"Temel tekrar: imparfait de buradan türüyor",
- html:`<p>Passé composé'nin yardımcı fiili de, imparfait'nin kökü de présent'tan gelir. O yüzden buradaki çekimler sağlam olmalı.</p>
+  TOPICS.pres="Şimdiki zaman (présent)";
+  GRAMMAR1.unshift({id:"pres",tt:"Şimdiki zaman",title:"le présent",sub:"Şu an yaptıklarını ve alışkanlıklarını anlatmak: çalışıyorum, her sabah kahve içerim.",
+ html:`<p>Fransızcada “çalışıyorum” ile “çalışırım” aynı biçimdir: <em>je travaille</em>. Bu zamanla şu an yaptığını da, her zaman yaptığını da söylersin.</p>
  <h3>-er fiilleri</h3>
- <p><em>parler</em>: je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></p>
+ <p><em>parler</em> (konuşmak): <em>je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></em></p>
  <div class="tw"><table><tr><th>Tip</th><th>Ne değişir?</th><th>Örnek</th></tr>
  <tr><td>-ger</td><td><em>nous</em>'da e eklenir</td><td class="fr">nous mang<b>e</b>ons</td></tr>
  <tr><td>-cer</td><td><em>nous</em>'da ç olur</td><td class="fr">nous pla<b>ç</b>ons</td></tr>
@@ -366,7 +366,7 @@ const FORMS=[["né","naître"],["eu","avoir"],["été","être"],["fait","faire"]
  <tr><td>appeler, jeter</td><td>ünsüz çiftlenir (nous, vous hariç)</td><td class="fr">j'appe<b>ll</b>e, je je<b>tt</b>e, nous appelons</td></tr>
  <tr><td>acheter, préférer</td><td>e / é → è (nous, vous hariç)</td><td class="fr">j'ach<b>è</b>te, je préf<b>è</b>re, nous achetons</td></tr></table></div>
  <h3>-ir fiilleri (2. grup)</h3>
- <p><em>finir</em>: je fin<b>is</b>, tu fin<b>is</b>, il fin<b>it</b>, nous fin<b>issons</b>, vous fin<b>issez</b>, ils fin<b>issent</b>. Aynı kalıp: <em>choisir, réussir, réfléchir, grandir</em>.</p>
+ <p><em>finir</em> (bitirmek): <em>je fin<b>is</b>, tu fin<b>is</b>, il fin<b>it</b>, nous fin<b>issons</b>, vous fin<b>issez</b>, ils fin<b>issent</b></em>. Aynı kalıp: <em>choisir, réussir, réfléchir, grandir</em>.</p>
  <h3>Düzensizler</h3>
  <div class="tw"><table><tr><th></th><th>je</th><th>nous</th><th>ils</th></tr>
  <tr><td class="fr">être</td><td class="fr">suis</td><td class="fr">sommes</td><td class="fr">sont</td></tr>

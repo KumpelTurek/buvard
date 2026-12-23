@@ -109,7 +109,7 @@ textarea.dnote{font-family:var(--ui);font-size:.95rem;min-height:72px;max-height
 .tk{background:var(--card);border:1.5px solid var(--frame);border-radius:4px;padding:8px 12px;min-height:44px;font-family:var(--read);font-size:1.05rem}
 .tk:disabled{opacity:.25}.tk.on{background:var(--accent-soft);border-color:var(--accent)}
 /* kırmızı kalem */
-.penc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1.5px solid var(--frame);border-left:5px solid var(--margin);border-radius:4px;padding:14px 16px;box-shadow:5px 5px 0 var(--shadow)}
+.penc{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1.5px solid var(--frame);border-left:5px solid var(--margin);border-radius:4px;padding:14px 16px;box-shadow:var(--sheet)}
 .penc small{color:var(--muted)}.penc strong{font-family:var(--display);font-size:1.25rem}.penc s,.cor s,.dq s{text-decoration-color:var(--margin);text-decoration-thickness:2px}.penc b.fr,.cor b{color:var(--pen);font-weight:600}
 .note .txt{margin-top:10px}.note .txt p+p{margin-top:0}
 .wd{background:none;border:none;padding:0;margin:0;font:inherit;line-height:inherit;border-radius:3px}
@@ -134,7 +134,7 @@ textarea.dnote{font-family:var(--ui);font-size:.95rem;min-height:72px;max-height
 /* dosya ekranı: telefonda sekme, bilgisayarda yan yana */
 @media (max-width:959px){
   .dos[data-dt="doc"] .dl-task,.dos:not([data-dt="doc"]) .dl-docs,.dos[data-dt="task"] .book,.dos[data-dt="book"] .task{display:none}
-  .dos>.dseg{position:sticky;top:-18px;z-index:3;background:var(--card)}
+  .dos>.dseg{position:sticky;top:-18px;z-index:3;background:var(--paper)}
 }
 @media (max-width:420px){.fgrid{gap:16px 12px}}
 @media (max-width:359px){.doc.panneau .dl:not(.h){grid-template-columns:4em 1fr}}

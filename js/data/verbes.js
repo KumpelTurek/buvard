@@ -19,10 +19,40 @@ manger:["mange manges mange mangeons mangez mangent","mangé","mange","manger","
 parler:["parle parles parle parlons parlez parlent","parlé","parl","parler","konuşmak"],arriver:["arrive arrives arrive arrivons arrivez arrivent","arrivé","arriv","arriver","varmak, gelmek","e"]
 };
 const PERS=["je","tu","il / elle","nous","vous","ils / elles"];
-/* bir fiilin altı kişiyle dört zamanı */
-function conj(inf){const v=VERBES[inf],e=v[5]==="e",pr=v[0].split(" "),im="ais ais ait ions iez aient".split(" "),fu="ai as a ons ez ont".split(" "),
-  ax=(e?"suis es est sommes êtes sont":"ai as a avons avez ont").split(" "),ag=e?["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"]:["","","","","",""];
+/* kelime kartlarındaki öteki düzensiz fiiller: listede görünmez, karttan açılır */
+const VERBES2={
+naître:["nais nais naît naissons naissez naissent","né","naiss","naîtr","doğmak","e"],mourir:["meurs meurs meurt mourons mourez meurent","mort","mour","mourr","ölmek","e"],
+devenir:["deviens deviens devient devenons devenez deviennent","devenu","deven","deviendr","olmak, haline gelmek","e"],souvenir:["souviens souviens souvient souvenons souvenez souviennent","souvenu","souven","souviendr","hatırlamak"],
+sentir:["sens sens sent sentons sentez sentent","senti","sent","sentir","koklamak, hissetmek"],entendre:["entends entends entend entendons entendez entendent","entendu","entend","entendr","duymak"],
+détendre:["détends détends détend détendons détendez détendent","détendu","détend","détendr","rahatlamak"],éteindre:["éteins éteins éteint éteignons éteignez éteignent","éteint","éteign","éteindr","söndürmek"],
+envoyer:["envoie envoies envoie envoyons envoyez envoient","envoyé","envoy","enverr","göndermek"],disparaître:["disparais disparais disparaît disparaissons disparaissez disparaissent","disparu","disparaiss","disparaîtr","kaybolmak"],
+apparaître:["apparais apparais apparaît apparaissons apparaissez apparaissent","apparu","apparaiss","apparaîtr","ortaya çıkmak","e"],promettre:["promets promets promet promettons promettez promettent","promis","promett","promettr","söz vermek"],
+comprendre:["comprends comprends comprend comprenons comprenez comprennent","compris","compren","comprendr","anlamak"],
+cuire:["cuis cuis cuit cuisons cuisez cuisent","cuit","cuis","cuir","pişirmek"]};
+const VETRE=new Set(["tomber","rester","entrer","rentrer","monter","retourner"]);
+/* düzenli fiil kuraldan çıkar: -er (yazım değişiklikleriyle) ve finir gibi -ir */
+function regVerb(v){
+  const b=v.slice(0,-2);if(/ir$/.test(v))return ["is is it issons issez issent".split(" ").map(x=>b+x).join(" "),b+"i",b+"iss",v,""];
+  if(!/er$/.test(v))return null;
+  let s=b,n=b,fu=v;
+  if(/g$/.test(b))n=b+"e";else if(/c$/.test(b))n=b.slice(0,-1)+"ç";
+  if(/[ou]y$/.test(b)){s=b.slice(0,-1)+"i";fu=s+"er";}
+  else if(/(?:appel|jet)$/.test(b)){s=b+b.slice(-1);fu=s+"er";}
+  else if(/e[^aeiouyé]$/.test(b)){s=b.replace(/e(.)$/,"è$1");fu=s+"er";}
+  else if(/é[^aeiouy]{1,2}$/.test(b))s=b.replace(/é([^aeiouy]{1,2})$/,"è$1");
+  return [[s+"e",s+"es",s+"e",n+"ons",b+"ez",s+"ent"].join(" "),b+"é",n,fu,""].concat(VETRE.has(v)?["e"]:[]);}
+const verbRec=v=>VERBES[v]||VERBES2[v]||regVerb(v);
+/* karttaki fiil: “s'installer” → installer, dönüşlü. Türkçesi -mek, -mak ile bitmeyen kelime fiil değildir */
+function verbOf(c){const m=/^(se |s')?([a-zàâçéèêëîïôûœ]+)(?= |$)/.exec(c.fr.replace(/\s*\([^)]*\)/g,"").trim());
+  if(!m||!/m[ae]k(?:$|[ ,;(])/.test(c.tr)||/ la jambe$/.test(c.fr)||(!VERBES[m[2]]&&!VERBES2[m[2]]&&!/(?:er|ir)$/.test(m[2])))return null;return {inf:m[2],rf:!!m[1]};}
+/* bir fiilin altı kişiyle dört zamanı; rf: se ile kullanılan fiil */
+const REFL=["me","te","se","nous","vous","se"],refl=(i,f)=>(i===3||i===4||!/^[aeiouhéèêâîôûœ]/i.test(f)?REFL[i]+" ":REFL[i][0]+"'")+f;
+function conj(inf,rf){const v=verbRec(inf),e=rf||v[5]==="e",pr=v[0].split(" "),im="ais ais ait ions iez aient".split(" "),fu="ai as a ons ez ont".split(" "),
+  ax=(e?"suis es est sommes êtes sont":"ai as a avons avez ont").split(" "),ag=e&&!(rf&&inf==="rappeler")?["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"]:["","","","","",""];
   /* manger, commencer: yumuşak harf yalnızca a'dan önce */
-  const st=i=>i===3||i===4?v[2].replace(/ge$/,"g").replace(/ç$/,"c"):v[2];
-  return PERS.map((p,i)=>[pr[i],ax[i]+" "+v[1]+ag[i],st(i)+im[i],v[3]+fu[i]]);}
+  const st=i=>i===3||i===4?v[2].replace(/ge$/,"g").replace(/ç$/,"c"):v[2],r=rf?refl:(i,f)=>f;
+  return PERS.map((p,i)=>[r(i,pr[i]),r(i,ax[i]+" "+v[1]+ag[i]),r(i,st(i)+im[i]),r(i,v[3]+fu[i])]);}
+/* çekim eki: şimdiki zamanda ortak kökten sonrası, ötekilerde kişinin eki */
+function endOf(forms,j){if(j===1)return null;if(j===0){let k=0;const a=forms[0];while(k<a.length&&forms.every(f=>f[k]===a[k]))k++;return k>1?forms.map(f=>f.length-k):null;}
+  return (j===2?"ais ais ait ions iez aient":"ai as a ons ez ont").split(" ").map(x=>x.length);}
 const jeOf=(p,f)=>p==="je"&&/^[aeiouhéèêâîôû]/i.test(f)?"j'":p+" ";

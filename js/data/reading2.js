@@ -35,7 +35,7 @@ DOCS.push(
  DQ("Dimanche, jusqu'à quelle heure peut-on acheter un billet ?","17 h|18 h|19 h|16 h","Havuz 18.00'de kapanıyor, gişe bir saat önce."),
  DQ("Que peut-on apporter au bord de l'eau ?","Une bouteille en plastique|Un sandwich|Un verre|Une glace","« une bouteille d'eau en plastique, mais pas de verre »; yemek yasak.")
  ]},
-{id:"notice",kind:"meteo",title:"Notice d'un sirop",sub:"Prospektüs · doz, uyarı (uydurma ilaç)",
+{id:"notice",kind:"meteo",title:"Notice d'un sirop",sub:"Prospektüs · doz, uyarı",
  s:[
  {c:"h",fr:"Toussil, sirop pour [la toux|öksürük]",tr:"Toussil, öksürük şurubu"},
  {c:"s",fr:"[Médicament imaginaire|Hayalî ilaç], pour lire seulement.",tr:"Hayalî ilaç, sadece okuma için."},

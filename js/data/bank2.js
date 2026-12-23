@@ -1,7 +1,7 @@
 /* Buvard · Bölüm 3-6 soru bankası, fiil biçimleri, final parçaları ve özetleri */
 (function(){
-  Object.assign(TOPICS,{fut:"Futur simple",si:"si ve quand",on:"on zamiri",oblig:"Zorunluluk ve yasak",impe:"Emir (impératif)",subj:"Subjonctif",
-    neque:"ne … que",sup:"En üstünlük",ment:"-ment zarfları",voc4:"Kelime · Bölüm 4",voc5:"Kelime · Bölüm 5",voc6:"Kelime · Bölüm 6"});
+  Object.assign(TOPICS,{fut:"Gelecek zaman (futur simple)",si:"Olursa, olduğunda (si, quand)",on:"Biz ve insanlar (on)",oblig:"Gerek, şart, yasak",impe:"Emir ve tavsiye (impératif)",subj:"Gelmen gerek (subjonctif)",
+    neque:"Sadece (ne … que)",sup:"En büyük, en iyi (superlatif)",ment:"Yavaşça, kolayca (-ment)",voc4:"Kelime · Bölüm 4",voc5:"Kelime · Bölüm 5",voc6:"Kelime · Bölüm 6"});
 
   BANK.push(
   // --- qui, que, où
@@ -166,3 +166,15 @@
   ["ne … que, -ment",`<ul><li><b>ne … que</b> = sadece. Artikel değişmez: <em>Je ne bois que <b>du</b> thé.</em></li><li>Dişil + ment: <em>lentement, doucement</em>; sesliyle biten: <em>vraiment, poliment</em></li><li><em>-ent → -emment, -ant → -amment</em></li><li><em>actuellement</em> = şu anda</li></ul>`,6]
   );
 })();
+/* derslerin kitaplarda ve sınıfta geçen adı: Fransızcası | Türkçesi | aramada bulunması için başka adlar */
+const DERSADI={
+ etre:"le verbe être|olmak fiili|",avoir:"le verbe avoir|avoir fiili|",art:"les articles, le genre|tanımlıklar, cinsiyet|article défini indéfini masculin féminin belirli belirsiz",
+ erv:"les verbes du premier groupe|birinci grup fiiller|conjugaison",pas:"la négation|olumsuzluk|",quest:"l'interrogation|soru cümlesi|les questions inversion",
+ mon:"les adjectifs possessifs|iyelik sıfatları|",num:"les nombres, l'heure|sayılar, saat|chiffres",pres:"le présent de l'indicatif|şimdiki ve geniş zaman|",
+ pc:"le passé composé|geçmiş zaman|auxiliaire participe passé accord verbes pronominaux",neg:"la négation|olumsuzluk|",temps:"les expressions de temps|zaman ifadeleri|indicateurs durée",
+ imp:"l'imparfait|geçmişte alışkanlık|",pcimp:"passé composé ou imparfait|iki geçmiş zamanın farkı|",yen:"les pronoms y et en|yer zamirleri|pronom y pronom en compléments",
+ enq:"le pronom en, la quantité|miktar zamiri|partitif quantité",adj:"la place de l'adjectif|sıfatın yeri|adjectif qualificatif",rel:"les pronoms relatifs|ilgi zamirleri|",
+ comp:"le comparatif|karşılaştırma|la comparaison",poss:"les pronoms possessifs|iyelik zamirleri|",fut:"le futur simple|gelecek zaman|",si:"l'hypothèse avec si|koşul cümlesi|la condition",
+ on:"le pronom on|on zamiri|",oblig:"l'obligation, l'interdiction|gereklilik ve yasak|",impe:"l'impératif|emir kipi|",subj:"le subjonctif présent|dilek ve gereklilik kipi|",
+ neque:"la restriction|sınırlama|",sup:"le superlatif|en üstünlük derecesi|",ment:"les adverbes en -ment|-ment zarfları|"};
+ALLU.forEach(u=>u.grammar.forEach(l=>{l.ad=(DERSADI[l.id]||"").split("|");}));

@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 3 verisi */
 /* ===================== CONTENT: Bölüm 3 ===================== */
-const CATS3=["Nerede oturuyorsun?","İçerisi","Eşyalar","İlan diliyle","Sokağa çık","Karşılaştırırken lazım"];
+const CATS3=["Ev, apartman, komşu","Evin bölümleri","Ev eşyaları","Ev ilanı kelimeleri","Mahalle ve sokak","Karşılaştırma kelimeleri"];
 const VOCAB3=[
 ["un appartement","daire","Notre appartement est au troisième étage.","Dairemiz üçüncü katta.",0],
 ["un immeuble","apartman, bina","Il y a dix familles dans cet immeuble.","Bu binada on aile var.",0],
@@ -73,7 +73,7 @@ const VOCAB3=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR3=[
-{id:"rel",title:"Les pronoms qui, que, où",sub:"İki cümleyi bağlamak",
+{id:"rel",tt:"İki cümleyi bağlamak",title:"qui, que, où",sub:"Yanımda oturan adam, aldığım kitap, yaşadığım sokak demek.",
  html:`<p>İki cümleyi tek cümlede birleştirir, aynı ismi iki kez söylemekten kurtarır. Türkçede çoğunlukla <b>-en, -diği</b> ekleriyle karşılanır.</p>
  <div class="tw"><table><tr><th></th><th>Görevi</th><th>Arkasından gelen</th><th>Örnek</th></tr>
  <tr><td class="fr"><b>qui</b></td><td>özne</td><td>fiil</td><td class="fr">la voisine <b>qui</b> chante</td></tr>
@@ -99,7 +99,7 @@ const GRAMMAR3=[
  {t:"m",tr:1,q:"« l'ami qui m'attend » ne demek?",o:["beni bekleyen arkadaş","beklediğim arkadaş","beklediğim yerdeki arkadaş"],a:0,e:"qui: bekleyen kişi arkadaş (özne)."},
  {t:"m",q:"Hangisi doğru?",o:["le livre que je lis","le livre qui je lis","le livre où je lis"],a:0,e:"Kitap nesne, özne je → que."}
  ]},
-{id:"comp",title:"La comparaison",sub:"Daha, daha az, kadar",
+{id:"comp",tt:"Karşılaştırma",title:"plus, moins, aussi … que",sub:"Daha büyük, daha az gürültülü, onun kadar pahalı.",
  html:`<p>İki şeyi karşılaştırırken neyi karşılaştırdığına bak: sıfat mı, isim mi, fiil mi?</p>
  <div class="tw"><table><tr><th></th><th>Sıfat / zarf</th><th>İsim</th><th>Fiil</th></tr>
  <tr><td>+ daha</td><td class="fr"><b>plus</b> calme <b>que</b></td><td class="fr"><b>plus de</b> bruit <b>que</b></td><td class="fr">il dort <b>plus que</b> moi</td></tr>
@@ -125,7 +125,7 @@ const GRAMMAR3=[
  {t:"m",q:"Hangisi doğru?",o:["Il est plus grand que moi.","Il est plus grand que je.","Il est plus grand de moi."],a:0,e:"que'den sonra vurgulu zamir: moi."},
  {t:"m",tr:1,q:"« Il y a moins de bruit qu'avant. » ne demek?",o:["Eskisinden daha az gürültü var.","Eskisi kadar gürültü var.","Eskiden daha az gürültü vardı."],a:0,e:"moins de + isim + qu'avant."}
  ]},
-{id:"poss",title:"Les pronoms possessifs",sub:"Benimki, seninki, onunki",
+{id:"poss",tt:"Benimki, seninki",title:"le mien, le tien",sub:"İsmi tekrar etmeden bir şeyin kimin olduğunu söylemek.",
  html:`<p><em>ma chambre</em> “odam” demek, <em>la mienne</em> “benimki”. İsmi tekrar etmemek için kullanılır ve <b>sahip olunan şeye</b> uyar, sahibine değil.</p>
  <div class="tw dar"><table><tr><th></th><th>eril tekil</th><th>dişil tekil</th><th>eril çoğul</th><th>dişil çoğul</th></tr>
  <tr><td>benim</td><td class="fr">le mien</td><td class="fr">la mienne</td><td class="fr">les miens</td><td class="fr">les miennes</td></tr>

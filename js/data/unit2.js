@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 2 verisi */
 /* ===================== CONTENT: Bölüm 2 ===================== */
-const CATS2=["Hatırlamak ve anlatmak","Küçükken","Bir anıya not ver","Beş duyu","Deniz tatili","Şehirden uzakta","Gökyüzüne bak","Küçük ama sinsi kelimeler"];
+const CATS2=["Hatırlamak ve anlatmak","Çocukluk ve eski günler","Duygular ve yorumlar","Beş duyu","Deniz ve plaj","Dağ ve kır","Hava durumu","Karıştırılan küçük kelimeler"];
 const VOCAB2=[
 ["un souvenir","anı; hatıra eşyası","J'ai un bon souvenir de ce voyage.","Bu yolculuktan güzel bir anım var.",0],
 ["se souvenir de","-i hatırlamak","Je me souviens de mon école.","Okulumu hatırlıyorum.",0],
@@ -87,7 +87,7 @@ const VOCAB2=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR2=[
-{id:"imp",title:"L'imparfait",sub:"Geçmişte alışkanlık ve tasvir",
+{id:"imp",tt:"Geçmişte alışkanlık ve tasvir",title:"l'imparfait",sub:"Küçükken ne yapardın, hava nasıldı: yapardım, vardı, güzeldi.",
  html:`<p>Geçmişteki alışkanlıkları, süren durumları ve tasvirleri (hava, yer, kişi, duygu) anlatır. Türkçede çoğunlukla <b>-rdi</b> ya da <b>-yordu</b> olur. Anı metinlerinin ana zamanıdır.</p>
  <h3>Nasıl yapılır?</h3>
  <p>Présent'taki <em>nous</em> çekiminden <em>-ons</em> atılır, şu ekler gelir:</p>
@@ -118,7 +118,7 @@ const GRAMMAR2=[
  {t:"m",q:"Avant, vous ___ souvent au cinéma ?",o:["alliez","allez","êtes allés"],a:0,e:"avant + souvent: eski alışkanlık → imparfait, vous alliez."},
  {t:"w",q:"Il y (avoir) ___ beaucoup de neige.",a:["avait"],e:"il y a → il y avait: vardı."}
  ]},
-{id:"yen",title:"Les pronoms y et en",sub:"Yer adının yerine: oraya, oradan",
+{id:"yen",tt:"Oraya, oradan",title:"y, en",sub:"Yer adını tekrar etmemek: oraya gidiyorum, oradan geliyorum.",
  html:`<p>Daha önce söylenmiş bir yeri tekrar etmemek için kullanılır.</p>
  <div class="tw"><table><tr><th></th><th>Neyin yerine?</th><th>Soru</th><th>Örnek</th></tr>
  <tr><td class="fr"><b>y</b></td><td><em>à, dans, sur, sous, chez, en</em> + yer</td><td>nereye? nerede?</td><td class="fr">Tu vas à la plage ? Oui, j'<b>y</b> vais.</td></tr>
@@ -143,7 +143,7 @@ const GRAMMAR2=[
  {t:"m",q:"— Tu es resté chez tes parents ? — Oui, j'___ suis resté une semaine.",o:["y","en","les"],a:0,e:"chez + kişi de bir yerdir → y."},
  {t:"m",tr:1,q:"« Il ne veut plus en sortir. » ne demek?",o:["Artık oradan çıkmak istemiyor.","Artık oraya girmek istemiyor.","Oradan hiç çıkmadı."],a:0,e:"en = oradan, ne … plus = artık … değil."}
  ]},
-{id:"adj",title:"La place de l'adjectif",sub:"Sıfat isimden önce mi, sonra mı?",
+{id:"adj",tt:"Sıfatın yeri",title:"la place de l'adjectif",sub:"Küçük ev, kırmızı ev: sıfat isimden önce mi gelir, sonra mı?",
  html:`<p>Türkçenin tersine, Fransızcada sıfat çoğunlukla isimden <b>sonra</b> gelir. Okurken en çok kafa karıştıran şeylerden biri budur.</p>
  <div class="tw"><table><tr><th>Yer</th><th>Hangi sıfatlar?</th><th>Örnek</th></tr>
  <tr><td>Sonra (genel kural)</td><td>renk, milliyet, biçim ve uzun sıfatların çoğu</td><td class="fr">une maison blanche, un film français, une table ronde</td></tr>

@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 6 verisi */
 /* ===================== CONTENT: Bölüm 6 ===================== */
-const CATS6=["Pazar tezgâhı","Mutfak dolabı","Ne kadar?","Ocak başında","Restoranda","Lezzet yorumu"];
+const CATS6=["Meyve ve sebze","Temel yiyecekler","Miktarlar","Yemek yapmak","Restoranda","Yemeğin tadı"];
 const VOCAB6=[
 ["un légume","sebze","Mange tes légumes d'abord.","Önce sebzelerini ye.",0],
 ["un fruit","meyve","Ce fruit n'est pas encore mûr.","Bu meyve henüz olgun değil.",0],
@@ -66,7 +66,7 @@ const VOCAB6=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR6=[
-{id:"neque",title:"Ne … que",sub:"Olumsuz görünür ama değildir: sadece",
+{id:"neque",tt:"Sadece",title:"ne … que",sub:"Olumsuz gibi görünür ama yalnızca demektir.",
  html:`<p><em>ne … que</em> <b>“sadece, yalnızca”</b> demektir, <em>seulement</em> ile aynı anlam. İçinde <em>ne</em> var ama cümle olumsuz <b>değildir</b>.</p>
  <div class="tw"><table><tr><th>Cümle</th><th>Anlamı</th></tr>
  <tr><td class="fr">Je <b>ne</b> bois <b>pas</b> de thé.</td><td>Çay içmem.</td></tr>
@@ -86,7 +86,7 @@ const GRAMMAR6=[
  {t:"w",q:"Tamamla: On ne sert le déjeuner ___ jusqu'à 14 heures.",a:["que"],e:"Sadece saat 14'e kadar: ne … que."},
  {t:"m",tr:1,q:"« Je n'ai plus que cinq minutes. » ne demek?",o:["Sadece beş dakikam kaldı.","Artık hiç vaktim yok.","Beş dakikadan fazla vaktim var."],a:0,e:"ne … plus que: artık sadece, geriye kalan sadece."}
  ]},
-{id:"sup",title:"Le superlatif",sub:"En büyük, en ucuz, en iyi",
+{id:"sup",tt:"En büyük, en iyi",title:"le superlatif",sub:"En ucuz lokanta, şehrin en iyi tatlısı.",
  html:`<p>Bir şeyi bütün gruptan ayırır: <b>en …</b> Karşılaştırmadaki <em>plus / moins</em>'in önüne artikel koyarsın, grubu <em>de</em> ile söylersin.</p>
  <div class="tw"><table><tr><th></th><th>Kalıp</th><th>Örnek</th></tr>
  <tr><td>Sıfat</td><td class="fr">le, la, les + plus / moins + sıfat</td><td class="fr">la rue <b>la plus</b> calme <b>de</b> la ville</td></tr>
@@ -113,7 +113,7 @@ const GRAMMAR6=[
  {t:"m",tr:1,q:"« C'est plus cher. » ile « C'est le plus cher. » farkı ne?",o:["daha pahalı / en pahalı","en pahalı / daha pahalı","artık pahalı değil / en pahalı"],a:0,e:"Artikel varsa en, yoksa daha."},
  {t:"w",q:"Tamamla (bon): Ce sont les ___ pêches du marché.",a:["meilleures"],e:"pêches dişil çoğul → les meilleures."}
  ]},
-{id:"ment",title:"Les adverbes en -ment",sub:"Yavaşça, kolayca, gerçekten",
+{id:"ment",tt:"Yavaşça, kolayca",title:"les adverbes en -ment",sub:"Bir işin nasıl yapıldığını söylemek: yavaşça, sık sık, gerçekten.",
  html:`<p>Sıfattan zarf yapar, Türkçedeki <b>-ce / -ca</b> gibi: <em>facile</em> (kolay) → <em>facilement</em> (kolayca). Zarf <b>hiç değişmez</b>.</p>
  <div class="tw"><table><tr><th>Sıfat</th><th>Ne yap?</th><th>Örnek</th></tr>
  <tr><td>çoğu</td><td>dişil biçim + ment</td><td class="fr">lent → lente → lente<b>ment</b><br>doux → douce → douce<b>ment</b></td></tr>

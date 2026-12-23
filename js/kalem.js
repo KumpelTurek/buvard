@@ -15,7 +15,7 @@ function vKalem(){
     if(wk&&S.pk[wk][0]<S.pk[wk][1])view.appendChild(h("p","tnote","En çok takıldığın tür: <b>"+esc(wk)+"</b>, ilk seferde "+S.pk[wk][0]+" / "+S.pk[wk][1]+"."));
     /* yarım bırakılan defter: sayfadan çıksan da kaldığın yerden sürer */
     const half=n=>{const q=PK||DR0.pk;return !!q&&q.id===n.id&&q.x&&q.lv===lv&&!q.end&&Object.keys(q.f).length<n.e.length&&(Object.keys(q.f).length>0||Object.keys(q.x).length>0);};
-    NOTES.forEach((n,i)=>{if(!lv&&!n.e.length)return;const r=S.pen[n.id],hf=half(n),b=h("button","litem","<strong class=\"fr\" lang=\"fr\">"+esc(n.title)+"</strong><span class=\"pill"+(r?" on":"")+"\">"+(hf?"devam et":r?(lv?"bitti":r.s+" / "+r.n):"yeni")+"</span><small>"+n.who+(lv?" · "+esc(n.tr):" · "+n.e.length+" hata · "+[...new Set(n.e.map(e=>e.k.toLocaleLowerCase("tr-TR")))].join(", "))+"</small>");
+    NOTES.forEach((n,i)=>{if(!lv&&!n.e.length)return;const r=S.pen[n.id],hf=half(n),b=h("button","litem","<strong class=\"fr\" lang=\"fr\">"+esc(n.title)+"</strong><span class=\"pill"+(r?" on":"")+"\">"+(hf?"devam et":r?(lv?"bitti":r.s+" / "+r.n):"yeni")+"</span><small>"+n.who+(lv?" · "+esc(n.tr):" · "+n.e.length+" hata · "+[...new Set(n.e.map(e=>e.k.toLocaleLowerCase("tr-TR").replace("türkçe","Türkçe")))].join(", "))+"</small>");
       b.onclick=()=>{pOpen=i;if(!hf)PK=null;vKalem();view.parentElement.scrollTop=0;};view.appendChild(b);});
     return;}
   /* PK.x[i]: her hatanın kendi geçmişi (hit yanlış denendi, help yardım alındı, bad kapanan şıklar, txt yazılan).

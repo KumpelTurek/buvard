@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 4 verisi */
 /* ===================== CONTENT: Bölüm 4 ===================== */
-const CATS4=["Yarın, bir gün","Ekran başında","Telefon elinde","İnternette","İş hayatı değişirken","Plan yaparken"];
+const CATS4=["Gelecek zaman ifadeleri","Bilgisayar","Telefon","İnternet","İş ve teknoloji","Plan ve karar"];
 const VOCAB4=[
 ["demain","yarın","Demain, je me lève tôt.","Yarın erken kalkıyorum.",0],
 ["après-demain","öbür gün","Le colis arrive après-demain.","Koli öbür gün geliyor.",0],
@@ -63,7 +63,7 @@ const VOCAB4=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR4=[
-{id:"fut",title:"Le futur simple",sub:"-ecek, -acak: tahmin, söz, plan",
+{id:"fut",tt:"Gelecek zaman",title:"le futur simple",sub:"Tahmin, söz ve planlar: yapacağım, gelecek, olacak.",
  html:`<p>Gelecekte olacak şeyi anlatır: tahmin, söz, uzak plan. Türkçede <b>-ecek / -acak</b>.</p>
  <h3>Nasıl yapılır?</h3>
  <p><b>Mastar + ek.</b> Mastar <em>-re</em> ile bitiyorsa sondaki <em>e</em> düşer. Ekler <em>avoir</em> fiilinin présent çekimine benzer.</p>
@@ -99,7 +99,7 @@ const GRAMMAR4=[
  {t:"m",q:"Mes enfants ___ peut-être sur une autre planète.",o:["vivront","viveront","vivrons"],a:0,e:"vivre: e düşer → vivr + ont."},
  {t:"m",q:"Hangisi gelecek zaman?",o:["nous donnerons","nous donnons","nous donnions"],a:0,e:"Ekten önceki r: donner + ons."}
  ]},
-{id:"si",title:"Si et quand",sub:"-ersen, -diğinde",
+{id:"si",tt:"Olursa, olduğunda",title:"si, quand",sub:"Yağmur yağarsa evde kalırım, gelince ararım.",
  html:`<p><em>si</em> bir koşul koyar: olabilir de olmayabilir de. <em>quand</em> ise kesin beklenen bir anı söyler.</p>
  <div class="tw"><table><tr><th></th><th>Kendi tarafı</th><th>Diğer taraf</th><th>Örnek</th></tr>
  <tr><td class="fr"><b>si</b></td><td>présent</td><td>futur, présent ya da emir</td><td class="fr">Si tu <b>viens</b>, je <b>ferai</b> un gâteau.</td></tr>
@@ -121,7 +121,7 @@ const GRAMMAR4=[
  {t:"m",q:"— Tu n'as pas compris ? — ___, j'ai tout compris !",o:["Si","Oui","Non"],a:0,e:"Olumsuz soruya olumlu cevap: si."},
  {t:"m",q:"Hangisi doğru?",o:["Si tu perds ta clé, appelle-moi.","Si tu perdras ta clé, appelle-moi.","Si tu perdras ta clé, appelles-moi."],a:0,e:"si + présent, sonra emir."}
  ]},
-{id:"on",title:"Le pronom on",sub:"Biz mi, insanlar mı, biri mi?",
+{id:"on",tt:"Biz mi, insanlar mı?",title:"on",sub:"Günlük konuşmada biz yerine geçen küçük kelime.",
  html:`<p><em>on</em> konuşmada her yerdedir ve üç ayrı anlama gelir. Fiil <b>hep</b> <em>il / elle</em> gibi çekilir.</p>
  <div class="tw"><table><tr><th>on =</th><th>Ne zaman?</th><th>Örnek</th></tr>
  <tr><td><b>biz</b></td><td>günlük konuşmada nous yerine</td><td class="fr">Ce soir, on dîne chez Léo.</td></tr>

@@ -1,6 +1,6 @@
 /* Buvard · Bölüm 5 verisi */
 /* ===================== CONTENT: Bölüm 5 ===================== */
-const CATS5=["Baştan ayağa","Bir şeyim var","Aman dikkat","Doktorda","Eczanede","Kendine iyi bak"];
+const CATS5=["Vücudun bölümleri","Hastalık ve şikâyetler","Kaza ve yaralanma","Doktorda","Eczanede","Sağlıklı yaşam"];
 const VOCAB5=[
 ["la tête","baş, kafa","J'ai mal à la tête depuis hier.","Dünden beri başım ağrıyor.",0],
 ["le visage","yüz","Elle a un visage rond.","Yuvarlak bir yüzü var.",0],
@@ -63,7 +63,7 @@ const VOCAB5=[
 ].map(a=>({fr:a[0],tr:a[1],ex:a[2],exTr:a[3],cat:a[4]}));
 
 const GRAMMAR5=[
-{id:"oblig",title:"L'obligation et l'interdiction",sub:"Gerek, şart, yasak",
+{id:"oblig",tt:"Gerek, şart, yasak",title:"il faut, devoir, interdit",sub:"Tabelaları, kuralları ve doktorun söylediklerini anlamak.",
  html:`<p>Tabelalar, yönetmelikler ve doktor kâğıtları bu kalıplarla dolu. Hepsinden sonra <b>mastar</b> gelir.</p>
  <div class="tw"><table><tr><th>Gerekli</th><th>Yasak</th></tr>
  <tr><td class="fr"><b>il faut</b> attendre</td><td class="fr"><b>il ne faut pas</b> attendre</td></tr>
@@ -87,7 +87,7 @@ const GRAMMAR5=[
  {t:"m",q:"Tu es malade ? Il vaut ___ rester au lit.",o:["mieux","meilleur","bien"],a:0,e:"il vaut mieux = -sa daha iyi olur."},
  {t:"m",q:"Hangisi bir izin?",o:["Vous avez le droit de sortir.","Vous devez sortir.","Défense de sortir."],a:0,e:"avoir le droit de = hakkı olmak, izinli olmak."}
  ]},
-{id:"impe",title:"L'impératif",sub:"Yap, yapma, yapalım",
+{id:"impe",tt:"Emir ve tavsiye",title:"l'impératif",sub:"Yap, yapma, yapalım: tarifler, uyarılar, öneriler.",
  html:`<p>Emir, tavsiye ve tarif bu biçimle verilir. Özne söylenmez: <em>tu, nous, vous</em> çekimini al, özneyi at.</p>
  <div class="tw"><table><tr><th></th><th>regarder</th><th>prendre</th><th>se reposer</th></tr>
  <tr><td>tu</td><td class="fr">regard<b>e</b></td><td class="fr">prends</td><td class="fr">repose-<b>toi</b></td></tr>
@@ -111,7 +111,7 @@ const GRAMMAR5=[
  {t:"m",q:"___ que le cabinet est fermé lundi. (savoir, vous)",o:["Sachez","Savez","Saurez"],a:0,e:"savoir → sachez: bilginize."},
  {t:"m",tr:1,q:"İlaç kutusunda: « Conserver au frais. » ne demek?",o:["Serin yerde saklayın.","Taze tüketin.","Soğuk suyla için."],a:0,e:"Mastar burada emir yerine geçiyor; au frais = serin yerde."}
  ]},
-{id:"subj",title:"Le subjonctif présent",sub:"Il faut que tu viennes",
+{id:"subj",tt:"Gelmen gerek demek",title:"le subjonctif présent",sub:"Gelmen, yapman, gitmen gerek: il faut que sonrasında fiil değişir.",
  html:`<p>Bir gereklilik ya da istek <b>başka bir kişiye</b> yönelince <em>que</em> ve ardından subjonctif gelir. Türkçede <b>-mesi, -men gerek</b> gibi: <em>Il faut que tu dormes</em> = Uyuman gerek.</p>
  <h3>Ne zaman?</h3>
  <ul><li><em>il faut que, il est important que, il est nécessaire que, il vaut mieux que</em></li>

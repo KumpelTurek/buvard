@@ -1,0 +1,127 @@
+/* Buvard · defter: kapak, sayfa, ayraçlar, el yazısı, sayfa çevirme.
+   Gündüz beyaz kâğıtlı bir okul defteri, gece siyah kâğıtlı defter. Renkler buvard.css başındaki değişkenlerde. */
+@font-face{font-family:"Playwrite FR";src:url("../fonts/PlaywriteFR.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Fransız okul yazısı: yalnızca Fransızca kısa notlarda (tarih, à revoir, damga) */
+.hand{font-family:"Playwrite FR",var(--read);font-weight:400}
+
+/* ---- kâğıt: çizgiler içerikle birlikte kayar ---- */
+main{background-color:var(--paper);background-attachment:local;
+  background-image:linear-gradient(var(--sey1) 1px,transparent 1px),linear-gradient(90deg,var(--sey2) 1px,transparent 1px),linear-gradient(var(--sey3) 1px,transparent 1px);
+  background-size:100% 32px,32px 100%,100% 8px}
+body::before{background:var(--marge);opacity:1;width:1.5px;z-index:2}
+/* başlık, öğrencinin cetvelle çektiği kırmızı çizgiyle */
+:root:not([data-sec="accueil"]) :is(#view,.wrap)>h1,:root[data-sec="kelimeler"] .card>h1{border-bottom:2px solid var(--margin);padding-bottom:5px}
+
+/* ---- kapak ve ayraçlar: sayfanın altından sarkan renkli kartonlar, açık olan sayfanın kendisi ---- */
+.tabs{background:var(--cover);border-top:none;gap:3px;align-items:flex-start;padding:0 5px calc(7px + env(safe-area-inset-bottom));z-index:3}
+.tabs a{min-width:0;min-height:50px;justify-content:center;gap:2px;padding:7px 1px 6px;border-radius:0 0 9px 9px;font-size:.7rem;font-weight:600;letter-spacing:-.005em;
+  color:var(--tink);background:var(--t);box-shadow:inset 0 7px 6px -6px var(--dim)}
+.tabs a:nth-child(1){--t:var(--t1)}.tabs a:nth-child(2){--t:var(--t2)}.tabs a:nth-child(3){--t:var(--t3)}.tabs a:nth-child(4){--t:var(--t4)}.tabs a:nth-child(5){--t:var(--t5)}.tabs a:nth-child(6){--t:var(--t6)}
+.tabs a[aria-current="page"]{background:var(--paper);color:var(--sec);font-weight:700;box-shadow:none;min-height:55px;padding-top:9px}
+.tabs a:focus-visible{outline-color:var(--tink);outline-offset:-4px}.tabs a[aria-current="page"]:focus-visible{outline-color:var(--accent)}
+:root{--sec:var(--ink)}
+:root[data-sec="kelimeler"]{--sec:var(--accent)}:root[data-sec="gramer"]{--sec:var(--gram)}:root[data-sec="okuma"]{--sec:var(--oku)}:root[data-sec="dosyalar"]{--sec:var(--dos)}:root:is([data-sec="test"],[data-sec="ozet"]){--sec:var(--margin)}
+
+/* ---- bugün: ajandanın bugünkü sayfası, kutusuz, kâğıdın üstünde ---- */
+.card.hero{background:none;border:none;box-shadow:none;padding:0;gap:0}
+/* her satır defterin bir satırıdır (32 piksel): yazı çizginin üstüne oturur */
+main{background-position:0 10px,0 0,0 2px}
+.fdate{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+.fdate .hand{font-size:1.06rem;line-height:32px;color:var(--accent);background:linear-gradient(var(--margin),var(--margin)) 0 28px/100% 1.5px no-repeat}
+.fdate small{font-size:.86rem;line-height:32px;color:var(--muted)}
+.hero h1{font-size:44px;line-height:64px}.hero .say-it{line-height:32px;font-size:1.02rem}
+.plan{margin:0}.plan li+li{border-top:none}
+.plan button{min-height:64px;padding:0}.plan b,.plan small{line-height:32px}.plan small{margin-top:-7px;display:block}
+.plan i{background:var(--card)}
+.hero .ask{font-size:1.25rem;line-height:32px;margin-top:32px}.start button{padding-left:2px}
+.hero .btn{margin-top:16px;margin-bottom:0}
+/* biten iş: kırmızı kalemle atılmış tik */
+.plan .ok i{background:none;border-color:transparent}
+.plan .ok i::after{content:"";width:30px;height:26px;border:none;transform:none;background:var(--margin);-webkit-mask:var(--tik) center/contain no-repeat;mask:var(--tik) center/contain no-repeat}
+:root{--tik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath d='M3 14.5c2.2 2 4.300 4.800 6 8C12.500 14 18.500 7 27.500 2.500' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* ---- seçiciler: kutu değil, üstünden fosforlu kalem geçmiş satır ---- */
+.seg{border:none;border-radius:0;overflow:visible;gap:2px;border-bottom:1px solid var(--line-soft)}
+.seg button{background:none;padding:9px 6px 8px;color:var(--muted);font-family:var(--display);font-size:.95rem;font-weight:500}
+.seg button+button{border-left:none}
+.seg button.on{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--sec)}
+mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%/100% 72% no-repeat;border-radius:2px;padding:0 1px}
+
+/* ---- listeler: ayrı kutular değil, satırları çizgiyle ayrılmış tek kâğıt ---- */
+.litem{border-color:var(--line-soft);border-radius:3px}.wrap>.litem+.litem{margin-top:-17px;border-radius:0 0 3px 3px}.wrap>.litem:has(+.litem){border-radius:3px 3px 0 0}.wrap>.litem+.litem:has(+.litem){border-radius:0}
+.litem:hover{filter:none;background:var(--accent-soft)}
+
+/* ---- kelime kartı: kırmızı başlık çizgili fiş, dokununca döner ---- */
+.card.flash{border:1px solid var(--line-soft);box-shadow:var(--sheet);background:linear-gradient(var(--margin),var(--margin)) 0 46px/100% 1.5px no-repeat,repeating-linear-gradient(transparent 0 27px,var(--sey3) 27px 28px) 0 47px no-repeat,var(--card);justify-content:flex-start;padding-top:12px}
+.flash>h1{border:none!important}.flash .cat{min-height:24px;margin-bottom:14px}
+@media (prefers-reduced-motion:no-preference){.flash.flip{animation:fis .24s cubic-bezier(.2,.7,.3,1)}}
+@keyframes fis{from{transform:perspective(900px) rotateX(-78deg)}}
+
+/* ---- sayfa çevirme ---- */
+.leaf{position:fixed;z-index:4;overflow:hidden;pointer-events:none;transform-origin:left center;backface-visibility:hidden;will-change:transform;background-color:var(--paper);
+  background-image:linear-gradient(var(--sey1) 1px,transparent 1px),linear-gradient(90deg,var(--sey2) 1px,transparent 1px),linear-gradient(var(--sey3) 1px,transparent 1px);background-size:100% 32px,32px 100%,100% 8px}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,var(--dim));opacity:var(--sh,0)}
+.leaf.dn{z-index:3}
+
+.hside{display:contents}.plist{display:flex;flex-direction:column;gap:12px}
+/* ---- bilgisayar: solda kapak ve etiket, sağda sayfa, ayraçlar sayfanın solundan çıkar ---- */
+@media (min-width:960px){
+  body::after{content:"";position:fixed;inset:0 auto 0 0;width:232px;z-index:0;background:var(--cover);box-shadow:inset -14px 0 16px -14px var(--dim)}
+  body::before{left:272px}
+  main{padding-left:76px}
+  .top{padding:24px 20px 14px;gap:12px}
+  .top .brand{width:100%;padding:14px 16px 11px;font-size:32px;color:#1a2350;background:var(--label);border-radius:7px;box-shadow:inset 0 0 0 3px var(--label),inset 0 0 0 5px #3650b8,inset 0 0 0 7px var(--label),inset 0 0 0 8px #d9485c}
+  .top .brand span{color:#c4283c}
+  .brand::after{content:"cahier de français";display:block;font:400 .82rem/2 "Playwrite FR",var(--read);letter-spacing:0;color:#4b5072}
+  button.unit,.find{border-color:transparent}
+  .tabs{background:none;padding:8px 0 8px 14px;gap:7px;align-items:stretch}
+  .tabs a{min-height:0;justify-content:flex-start;gap:12px;margin-left:16px;padding:10px 14px;border-radius:9px 0 0 9px;font-size:1.02rem;box-shadow:inset -8px 0 8px -7px var(--dim)}
+  .tabs a:hover{background:var(--t);filter:brightness(1.04)}
+  .tabs a[aria-current="page"]{min-height:0;margin-left:0;padding:10px 14px 10px 20px;background:var(--paper);box-shadow:none}
+  .hero .btn{align-self:flex-start;min-width:280px}
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  main{background-position:0 28px,0 0,0 4px}
+  .side button,.goalm{color:var(--cink)}.side button:hover{color:#fff;background:rgba(255,255,255,.14)}
+}
+/* açık defter: solda bugün, sağda bölüm ve ilerleme */
+@media (min-width:1240px){
+  .wrap.open2{max-width:1200px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:64px;align-items:start}
+  .wrap.open2>*{grid-column:1}.wrap.open2>.hside{grid-column:2;grid-row:1/span 6;display:flex;flex-direction:column;gap:16px}
+  .wrap.home.open2 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:960px) and (max-height:680px){.top{padding:14px 18px 8px;gap:8px}.brand{font-size:26px;padding:10px 14px 8px}.brand::after{display:none}.tabs{padding:4px 0 4px 14px;gap:4px}.tabs a,.tabs a[aria-current="page"]{padding-block:6px;font-size:.96rem}}
+@media (max-width:379px){.tabs{gap:2px;padding-inline:3px}.tabs a{font-size:.64rem}}
+@media print{.leaf{display:none!important}main{background:none}}
+
+/* ---- belgeler deftere bantla yapıştırılmış: afiş, ifade, el yazısı not ---- */
+.doc:is(.affiche,.temoin,.mot){position:relative;margin-top:22px}
+.doc:is(.affiche,.temoin,.mot)::before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:24px;margin-left:-46px;background:var(--bant);transform:rotate(-2deg);pointer-events:none;
+  clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
+.doc.temoin::before{left:auto;right:20px;width:72px;transform:rotate(3deg)}
+@media print{.doc::before{display:none}}
+
+/* ---- okunuş ve cinsiyet ---- */
+:root{--gm:var(--accent);--gf:#b0246c}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gf:#ff9dcb}}
+@media screen{:root[data-theme="dark"]{--gf:#ff9dcb}}
+.ar-m{color:var(--gm)}.ar-f{color:var(--gf)}
+.gen{margin-left:8px;font-weight:600}.gen i{font-style:normal}
+.okn{align-self:center;background:none;border:none;border-bottom:1px dotted var(--ctl);padding:2px 4px;min-height:28px;color:var(--muted);font-size:1rem;letter-spacing:.01em}.okn:hover{color:var(--ink)}
+.flash .okn{margin-top:-6px}
+.okt{display:grid;grid-template-columns:minmax(92px,.55fr) minmax(0,1fr);gap:0;margin:2px 0 0}
+.okt dt,.okt dd{margin:0;padding:9px 0;border-top:1px solid var(--rule)}.okt dt{padding-right:10px;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.okt dt b{font-weight:600}.okt dt span{color:var(--margin);font-weight:700;font-size:1.05rem}
+.okt dd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.okc{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:48px;justify-content:center;text-align:left;background:var(--paper);border:1px solid var(--line-soft);border-radius:4px;padding:5px 12px}
+.okc b{font-weight:600;font-size:1.05rem}.okc span{color:var(--muted);font-size:.9rem}button.okc:hover{border-color:var(--accent);background:var(--accent-soft)}
+.dene{border-top:2px solid var(--line-soft);margin-top:6px;padding-top:12px;display:flex;flex-direction:column;gap:8px}.dene h3{color:var(--sec)}
+.flash .t.fr{color:var(--ink)}
+/* ---- ses simgesi ---- */
+:root{--hop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8v4h3l4 3.500v-11L6 8z' fill='%23000'/%3E%3Cpath d='M13 7.500c1.300 1.400 1.300 3.600 0 5M15.300 5c2.600 2.800 2.600 7.200 0 10'/%3E%3C/svg%3E")}
+.say.sp{display:inline-flex;align-items:center;gap:7px}.say.sp::before,.ses::before{content:"";width:17px;height:17px;flex:none;background:var(--accent);-webkit-mask:var(--hop) center/contain no-repeat;mask:var(--hop) center/contain no-repeat}
+.ses{display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px 0 -6px 2px;vertical-align:middle;background:none;border:none;border-radius:50%;position:relative}.ses:hover{background:var(--accent-soft)}
+.ses::after{content:"";position:absolute;inset:-8px}
+/* ---- gramer: çekim eki ve kalıp fosforlu ---- */
+.lesson :is(em,td.fr,.fr) b{font-weight:700;background:linear-gradient(var(--fluo),var(--fluo)) 0 70%/100% 68% no-repeat;border-radius:2px}
+.lesson td.on{background:var(--accent-soft)}
+.fgrid mark{font-weight:700}
+.lesson .dene{background:var(--paper);border:1px solid var(--line-soft);border-left:3px solid var(--sec);border-radius:0 4px 4px 0;padding:12px 14px 14px;margin:6px 0}
