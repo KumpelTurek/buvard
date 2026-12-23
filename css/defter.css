@@ -141,3 +141,13 @@ mark,.fl{color:inherit;background:linear-gradient(var(--fluo),var(--fluo)) 0 60%
 /* dar ekranda kısayol satırı yer kaplamaz, tuşlar yine çalışır */
 @media (max-width:720px){.keys{display:none!important}}
 .start button small{line-height:1.4}.start li{display:flex}.hero .start+.tiny{margin-top:12px}
+/* sınav: açık defter düzeni */
+.sinav .choices.n1{grid-template-columns:1fr}.sinav .choices.n2{grid-template-columns:1fr 1fr}
+@media (min-width:1240px){.wrap.sinav .choices:not(.n1){grid-template-columns:1fr 1fr}}
+/* kendi kelimeni ekle */
+.own{border:1px solid var(--line-soft);border-radius:4px;padding:0 14px}.own summary{padding:12px 0;font-weight:600}.ownf{display:flex;flex-direction:column;gap:12px;padding-bottom:14px}.ownf label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}.ownf label span{color:var(--muted)}
+/* yana kayan harita: kenarlar solar */
+.mapw.kay{border-inline-color:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.mtools{flex-wrap:wrap}.mtools .tiny{flex-basis:100%}
+.gaz0{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--rule)}.gaz0 small{color:var(--muted)}
+.wrap.sinav>h1{justify-self:start}

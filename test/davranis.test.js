@@ -72,6 +72,11 @@ const J=x=>JSON.parse(JSON.stringify(x));
   const b={voir:"voir",travaillons:"travailler","nous travaillons":"travailler",vais:"aller","je vais":"aller","ai été":"être","j’ai été":"être","J'AI  ÉTÉ":"être","me lève":"se lever","je me lève":"se lever","être":"être",etre:"être","çalışmak":"travailler","né":"naître",venue:"venir","nous nous levons":"se lever",rappeler:"rappeler"};
   Object.keys(b).forEach(k=>ok(r.o[k]===b[k],"arama "+k,r.o[k]));console.log("arama: "+r.t+" çekim denendi, "+r.kac.length+" kaçtı");}
 
+{const p=ac(),F=q=>p.run("q=>(((findAll(q).find(x=>x[0]==='Fiil çekimleri')||[0,[]])[1])[0]||{}).fr")(q);[["je suis venu","venir"],["je me rappelle","se rappeler"],["je n'ai pas mangé","manger"],["je ne vais pas","aller"],["elle n’est jamais partie","partir"]].forEach(([q,w])=>ok(F(q)===w,"arama "+q,F(q)));
+  /* ilk gün sesler, bağlantı, kendi kelimen */
+  ok(p.run("S.lv=1,setUnit(0),plan()[0].short==='okunuş'&&!plan()[0].ok"),"Giriş'in ilk işi okunuş");p.run("vOkunus()");ok(p.run("plan()[0].ok"),"okunuş açılınca tamam");p.gun(1);ok(p.run("plan().every(x=>x.short!=='okunuş')"),"ertesi gün yinelenmez");
+  ok(p.run("OZET[0][2]===0&&OZET.every((o,i)=>!i||o[2]>=OZET[i-1][2])"),"özet Giriş'ten başlar, bölüm sırasıyla");}
+
 /* 6) sınav üretimi */
 {const p=ac(),r=J(p.run(`(()=>{const h=[];for(let u=0;u<7;u++)for(let i=0;i<300;i++){S=def();S.lv=1;setUnit(u);if(i%3)VOCAB.forEach((v,j)=>{if(i%3===2||j%2)S.cards[v.fr]={box:3,due:today()+9};});T=null;startQuiz("unit");const k=new Set(T.q.map(hedef));
       if(T.q.length!==20||k.size!==20)h.push([u,i,T.q.length,k.size]);T.q.forEach(q=>{if(q.o&&(!q.o[q.a]||new Set(q.o).size!==q.o.length))h.push([u,q.q]);if(/^voc/.test(q.k)&&q.k!=="voc"+u)h.push([u,"başka bölüm",q.q]);});}return h;})()`));ok(!r.length,"2.100 bölüm turu",r.slice(0,5));

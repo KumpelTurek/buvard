@@ -1,7 +1,7 @@
 /* Buvard · araçlar: arama, fiil çekimleri, mevcut kelimelerden üretilen hızlı turlar, çalışma takvimi */
 
 /* yayın numarası: sw.js içindeki VERSION ile birlikte artar, ayrıntısı hakkinda.html içinde */
-const SURUM={n:10,t:"23 Aralık 2026"};
+const SURUM={n:11,t:"23 Aralık 2026"};
 
 /* ---- hızlı turlar: yeni içerik yazmadan kelime listesinden ---- */
 const GEND=[[/(tion|sion|té|ette|ance|ence|ure|ie|ée)$/,"une","dişildir"],[/(ment|age|eau|isme|oir|al|eur|ier|et|in)$/,"un","erildir"]];
@@ -40,7 +40,7 @@ let VIX=null;
 function verbIx(){return VIX||(VIX=verbList().map(v=>{const f=[];conj(v.inf,v.rf).forEach((r,p)=>r.forEach((x,t)=>{const b=fold(x.replace(/\([^)]*\)s?/g,"")),e=/\(/.test(x)?["","e","s","es"]:[""];
     e.forEach(z=>f.push({full:b+z,part:(b+z).split(/[ ']/).pop(),t,p,x}));}));return {v,f,inf:fold(v.fr),root:fold(v.fr).replace(/^(se |s')/,"")};}));}
 /* sıra: mastar, tam çekim, tek kelimelik biçim, tam Türkçe karşılık, kelime başı, içinde geçen */
-function verbFind(q){q=q.replace(/\([^)]*\)s?/g,"");const f=fold(q),g=f.replace(PRO,""),raw=norm(q).replace(PRO,"");
+function verbFind(q){/* “je n'ai pas mangé” de “j'ai mangé” gibi aranır */q=q.replace(/\([^)]*\)s?/g,"").replace(/(^|\s)(?:ne\s+|n['’]\s*)(?=.*\s(?:pas|plus|jamais|rien)(?:\s|$))/i,"$1").replace(/(\S\s+)(?:pas|plus|jamais|rien)(?=\s|$)/i,"$1").replace(/\s+/g," ").trim();const f=fold(q),g=f.replace(PRO,""),raw=norm(q).replace(PRO,"");
   return verbIx().map(({v,f:F,inf,root})=>{let p=9,m=null;const has=x=>fold(x).includes(f),near=l=>l.find(z=>norm(z.x).replace(/\([^)]*\)s?/g,"").split(" ").pop()===raw.split(" ").pop())||l[0];
     if(inf===f)p=norm(v.fr)===norm(q)?0:.1;else if(root===f)p=.5;
     else{const a=F.filter(z=>z.full===f||z.full===g),b=a.length?a:F.filter(z=>z.part===g);

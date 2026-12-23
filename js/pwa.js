@@ -1,13 +1,16 @@
 /* Buvard · çevrimdışı kayıt ve güncelleme şeridi (file:// üzerinde hiçbir şey yapmaz) */
 (function(){
   if(!("serviceWorker" in navigator)||!/^https?:$/.test(location.protocol))return;
-  let asked=false,failed=false;
+  let asked=false,failed=false,touched=false;
+  ["pointerdown","keydown","wheel","touchstart"].forEach(k=>window.addEventListener(k,()=>{touched=true;},{capture:true,passive:true}));
   /* tarayıcı destekliyorsa Ayarlar'da "Ana ekrana ekle" düğmesi çıkar */
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.buvardInstall=()=>{window.buvardInstall=null;e.prompt();return e.userChoice;};});
   /* ilerleme yer açmak için silinmesin diye kalıcı saklama iste */
   if(navigator.storage&&navigator.storage.persist)try{if(localStorage.getItem("buvard-v1"))navigator.storage.persist().catch(()=>{});}catch(e){}
   function offer(w){
     if(document.querySelector(".upd"))return;
+    /* sayfa yeni açıldı ve kimse dokunmadıysa sormadan güncelle; çalışmaya başlandıysa şerit bekler */
+    if(w&&!touched&&performance.now()<15000&&document.visibilityState==="visible"){asked=true;w.postMessage("SKIP_WAITING");return;}
     const d=document.createElement("div");d.className="upd";d.setAttribute("role","status");
     d.innerHTML='<span>Yeni sürüm hazır</span><button class="btn" type="button">Yenile</button>';
     /* yeni sürüm bu arada başka sekmeden açıldıysa beklenecek bir şey yok, sayfa hemen yenilenir */

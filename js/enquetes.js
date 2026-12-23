@@ -308,6 +308,8 @@ function gazList(){
   const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new|week|olay/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
   c.appendChild(h("p","lead","Çözdüğün dosyalar kasabanın gazetesinde haber olur: ilk gün çözdüklerin hemen, sonrakiler ertesi gün. Ertesi gün ve bir hafta sonra haberin altına yeni bir olay eklenir."));
   {const n=GAZ.filter(g=>tfNext(g)>=0&&!/lock|wait/.test(gazState(g))).length;if(n)c.appendChild(h("p","tnote",n+" yeni olay seni bekliyor."));}
+  /* tanıtım sayısı: ilk dosyadan önce de gazetenin ne olduğu görülür */
+  if(!GAZ.some(g=>!/lock|wait/.test(gazState(g)))){const a=h("article","gaz0","<small>Tanıtım sayısı</small><h2 class=\"fr\" lang=\"fr\">"+esc(GAZ0.title)+"</h2><p class=\"fr gtx\" lang=\"fr\">"+GAZ0.s.map((x,i)=>gloss(x.fr,i)).join(" ")+"</p>");glossBind(a,GAZ0);a.appendChild(trBlock(GAZ0,"Türkçesi"));c.appendChild(a);}
   GAZ.forEach((g,i)=>{const st=gazState(g),d=DOSSIERS.find(x=>x.id===g.id);if(st==="lock"||st==="wait"){c.appendChild(h("div","gazi off","<strong>"+(st==="wait"?"Yarınki sayıda":"Henüz yazılmadı")+"</strong><small>"+(st==="wait"?"<span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasının haberi yazılıyor":"Önce <span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasını çöz")+"</small>"));return;}
     const r=S.gaz[g.id],b=h("button","gazi","<strong class=\"fr\" lang=\"fr\">"+esc(g.title)+"</strong><small>"+g.sub+" · "+(r?"haber "+r.s+" / "+r.n:"okunmadı")+(tfNext(g)>=0?" · <b>yeni olay hazır</b>":"")+"</small>");b.type="button";b.onclick=()=>{rMode="gaz";rOpen=i;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);});
 }

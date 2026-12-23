@@ -1,5 +1,10 @@
 /* Buvard · Le Petit Belle-Rive: çözülen dosya ertesi gün kasabanın gazetesine haber olur.
    Aynı kelimeler başka bir metinde yeniden karşına çıkar. id = dosyanın kimliği */
+const GAZ0={title:"Bienvenue à Belle-Rive",s:[
+ {fr:"Belle-Rive est une petite ville [au bord de|kıyısında] la Rive.",tr:"Belle-Rive, Rive nehrinin kıyısında küçük bir şehir."},
+ {fr:"Ici, tout le monde [se connaît|birbirini tanıyor].",tr:"Burada herkes birbirini tanır."},
+ {fr:"Mais parfois, une clé [disparaît|kayboluyor], un violon change de place, un voisin fait trop de [bruit|gürültü]…",tr:"Ama bazen bir anahtar kaybolur, bir keman yer değiştirir, bir komşu çok gürültü yapar…"},
+ {fr:"[Résolvez|çözün] un dossier, et notre journal raconte l'histoire.",tr:"Siz bir dosyayı çözün, gazetemiz de olayı anlatsın."}]};
 const GAZ=[
 {id:"cle",title:"Le musée ouvre à l'heure… ou presque",sub:"kayıp anahtar",
  s:[
