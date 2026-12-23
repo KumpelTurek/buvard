@@ -3,19 +3,22 @@
 const fs=require("fs"),path=require("path"),vm=require("vm"),R=path.join(__dirname,"..");
 const list=[...fs.readFileSync(path.join(R,"index.html"),"utf8").matchAll(/src="(js\/data\/[^"]+)"/g)].map(m=>m[1]);
 const code=list.map(f=>fs.readFileSync(path.join(R,f),"utf8")).join("\n");
-const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,VERBES,TOPICS,UNITS,conj})",{});
+const D=vm.runInNewContext(code+"\n;({DOSSIERS,PLACES,PEOPLE,NOTES,GAZ,JOURS,TF,SKILLS,MEM,VERBES,TOPICS,UNITS,conj})",{});
 let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log("HATA  "+m);}};
 const uniq=(a,m)=>ok(new Set(a).size===a.length,m+": tekrar eden kimlik");
 const P=new Set(D.PLACES.map(p=>p.id)),K=new Set(D.PEOPLE.map(p=>p.id));
 uniq(D.DOSSIERS.map(d=>d.id),"dosya");uniq(D.PLACES.map(p=>p.id),"yer");uniq(D.PEOPLE.map(p=>p.id),"kişi");
 D.PEOPLE.forEach(p=>{ok(P.has(p.at),p.id+": yer yok "+p.at);ok(D.DOSSIERS.some(d=>d.who.includes(p.id)),p.id+": hiçbir dosyada geçmiyor");});
+/* her yanlış şıkkın kendi nedeni olmalı */
+const o0=(s,w)=>s.o.split("|").slice(1).forEach(o=>ok((s.no||{})[o],w+": geri bildirimi olmayan şık "+o));
 D.DOSSIERS.forEach(d=>{const t=d.id;
   uniq(d.docs.map(x=>x.id),t+" belge");ok(d.docs.length>=3,t+": en az üç belge");ok(d.words.length>=5,t+": en az beş kelime");ok(new Set(d.steps.map(s=>s.t)).size>=2,t+": tek tür görev");
   d.who.forEach(x=>ok(K.has(x),t+": kişi yok "+x));d.loc.forEach(x=>ok(P.has(x),t+": yer yok "+x));d.topics.forEach(x=>ok(D.TOPICS[x],t+": konu yok "+x));
   [].concat(d.intro,d.end,...d.docs.map(x=>x.s)).forEach(l=>{ok(l.fr&&l.tr,t+": çevirisiz satır "+l.fr);ok((l.fr.match(/\[/g)||[]).length===(l.fr.match(/\[[^|\]]+\|[^\]]+\]/g)||[]).length,t+": bozuk ipucu "+l.fr);ok(!/[ığşİĞŞ]/.test(l.fr.replace(/\|[^\]]+\]/g,"]")),t+": Fransızcada Türkçe harf "+l.fr);});
   const at=k=>{const [a,b]=k.split("."),x=d.docs.find(y=>y.id===a);return x&&x.s[b]?x:null;};
   d.steps.forEach((s,i)=>{const w=t+" görev "+(i+1);ok(s.h&&s.h.length===3,w+": üç ipucu");ok(s.e,w+": açıklama yok");if(s.k)ok(D.TOPICS[s.k],w+": konu yok");
-    if(s.t==="ask"){const o=s.o.split("|");uniq(o,w);ok(o.length>=3,w+": az seçenek");Object.keys(s.no||{}).forEach(k=>ok(o.slice(1).includes(k),w+": geri bildirim seçeneğe uymuyor "+k));}
+    ok(!s.b||D.SKILLS[s.b],w+": beceri yok "+s.b);ok(s.b||s.k,w+": ne beceri ne konu");
+    if(s.t==="ask"){o0(s,w);const o=s.o.split("|");uniq(o,w);ok(o.length>=3,w+": az seçenek");Object.keys(s.no||{}).forEach(k=>ok(o.slice(1).includes(k),w+": geri bildirim seçeneğe uymuyor "+k));}
     if(s.t==="order")uniq(s.o.split("|"),w);
     if(s.t==="mark"){ok(s.pair.length===2,w+": iki satır");s.pair.concat(Object.keys(s.no||{})).forEach(k=>{const x=at(k);ok(x,w+": satır yok "+k);if(x)ok((x.after||0)<=i,w+": belge henüz kapalı "+k);});s.pair.forEach(k=>{const x=at(k);if(x)ok(!/^[hk]$/.test(x.s[k.split(".")[1]].c||""),w+": başlık satırı işaretlenemez "+k);});}
     if(s.t==="map")[s.a,s.from].concat(Object.keys(s.no||{})).forEach(x=>ok(P.has(x),w+": yer yok "+x));
@@ -23,6 +26,11 @@ D.DOSSIERS.forEach(d=>{const t=d.id;
     if(s.t==="match")uniq(s.a.map(p=>p[1]),w);});
   d.docs.forEach(x=>ok((x.after||0)<d.steps.length,t+": "+x.id+" hiç açılmıyor"));});
 D.DOSSIERS.forEach(d=>{ok(d.th>=0&&d.th<=2,d.id+": th yok");const g=D.GAZ.find(x=>x.id===d.id);ok(g,d.id+": gazete haberi yok");if(g){ok(g.s.length>=4&&g.q.length===2&&g.ad.length===2,d.id+": haber eksik");g.s.forEach(l=>ok(l.tr&&!/[ığşİĞŞ]/.test(l.fr.replace(/\|[^\]]+\]/g,"]")),d.id+": haber satırı "+l.fr));}});
+/* kararı değiştiren satır, yeni olaylar, tanıdık yüzler */
+const tr=/[ığşİĞŞ]/,bare=f=>f.replace(/\|[^\]]+\]/g,"]").replace(/[\[\]]/g,""),gl=f=>(f.match(/\[/g)||[]).length===(f.match(/\[[^|\]]+\|[^\]]+\]/g)||[]).length;
+D.DOSSIERS.forEach(d=>{const [a,b]=(d.cl||["",""])[0].split("."),x=d.docs.find(y=>y.id===a);ok(x&&x.s[b]&&d.cl[1],d.id+": kararı değiştiren satır yok");
+  const f=D.TF[d.id]||[];ok(f.length===2,d.id+": iki yeni olay olmalı");f.forEach((q,i)=>{const w=d.id+" yeni olay "+(i+1),o=q.o.split("|");ok(D.SKILLS[q.b]||D.TOPICS[q.k],w+": ne beceri ne konu");ok(q.c&&q.ct&&q.q&&q.e,w+": eksik alan");ok(o.length===3&&new Set(o).size===3,w+": üç şık");ok(gl(q.c),w+": bozuk ipucu");[bare(q.c),q.q,...o].forEach(t=>ok(!tr.test(t)&&!/[^\s\d(«][?!;:»]/.test(t),w+": Fransızca yazım "+t));ok(!/<|>/.test(q.e),w+": açıklama düz metin olmalı");});});
+D.PEOPLE.forEach(p=>{const ds=D.DOSSIERS.filter(d=>d.who.includes(p.id)).map(d=>d.id),m=Object.keys(D.MEM[p.id]||{});ok(ds.length<2||ds.every(x=>m.includes(x)),p.id+": eksik hatıra");ok(m.every(x=>ds.includes(x)),p.id+": geçmediği dosyanın hatırası");});
 D.PLACES.forEach(p=>{const j=D.JOURS[p.id];ok(j&&j.length===4,p.id+": dört günlük olay yok");(j||[]).forEach(([f,t])=>{ok(t&&/[.!?”]$/.test(t)&&/[.!?»]$/.test(f),p.id+": günlük olay noktalaması "+f);ok((f.match(/\[/g)||[]).length===(f.match(/\[[^|\]]+\|[^\]]+\]/g)||[]).length&&/\[/.test(f),p.id+": günlük olay ipucu "+f);ok(!/[ığşİĞŞ]/.test(f.replace(/\|[^\]]+\]/g,"]")),p.id+": günlük olayda Türkçe harf "+f);ok(!/[^\s«(][!?;:»]/.test(f.replace(/\|[^\]]+\]/g,"]").replace(/\]/g,""))||/\d/.test(f),p.id+": noktalama boşluğu "+f);D.PEOPLE.forEach(q=>ok(!f.includes(q.n.split(" ")[0])||(p.id==="journal"&&q.id==="marcel"),p.id+": günlük olay kişiyi ele veriyor "+f));});});
 ok(Object.keys(D.JOURS).length===D.PLACES.length,"olmayan yere günlük olay");uniq(Object.values(D.JOURS).flat().map(x=>x[0]),"günlük olay");
 D.NOTES.forEach(x=>{const g=[...x.s.map(s=>s[0]).join(" ").matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);ok(g.length===x.e.length,x.id+": hata sayısı "+g.length+" / "+x.e.length);x.e.forEach((e,i)=>{ok(e.o.length===2&&!e.o.includes(e.r)&&!e.o.includes(g[i])&&e.r!==g[i],x.id+": seçenek "+e.r);});});

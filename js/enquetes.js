@@ -1,10 +1,14 @@
 /* Buvard · Enquêtes: belgeli dosyaların ekranı.
    Kalıcı durum S.dos[id]: st = biten görev, pins = deftere alınan satırlar, note, ok = kendi başına ve ilk denemede,
    as = ipucuyla ya da sonraki denemede, cur = yarım görev (deneme, ipucu, yazılan cevap, açık belgeler), hy / h0 = şimdiki ve ilk tahmin,
-   sol = çözüme bakarak, h = ipucu, mk = zorlayan konular, sec = etkin süre, done = gün, first = ilk bitirişin sonucu */
+   sol = çözüme bakarak, h = ipucu, mk = zorlayan konular, sec = etkin süre, done = gün, first = ilk bitirişin sonucu,
+   res = görev görev sonuç (0 kendi başına, 1 destekle, 2 çözüme bakarak), up = dosya yenilendiği için baştan başladı.
+   Not denemeye değil dosyaya aittir: baştan çözmek ya da dosyanın yenilenmesi onu silmez */
 let DS=null,dosBox=null;
 const dosNew=()=>({st:0,pins:[],note:"",ok:0,as:0,sol:0,h:0,mk:[],sec:0});
 const dosOf=d=>S.dos[d.id]||dosNew();
+/* "görev 4 / 7 · defterinde 5 satır" */
+const dosWhere=d=>{const s=dosOf(d),n=s.pins.length;return "Görev "+Math.min(d.steps.length,s.st+1)+" / "+d.steps.length+(n?" · defterinde "+n+" satır":"")+(s.note?(n?" ve":" · defterinde")+" notun":"");};
 const dosDone=d=>{const s=S.dos[d.id];return !!s&&!!(s.done||s.first);};
 /* süre: iki dokunuş arası en çok 90 saniye sayılır, masada unutulan telefon süreyi şişirmez */
 let dosT=0;
@@ -13,6 +17,17 @@ const dosDocs=(d,st)=>d.docs.filter(x=>(x.after||0)<=st);
 const dosLine=(d,k)=>{const [a,b]=k.split("."),x=d.docs.find(y=>y.id===a);return x&&x.s[b]?{doc:x,l:x.s[b]}:null;};
 /* biten "işaretle" görevlerinin damgaları */
 function dosMarks(d,st){const m={};d.steps.slice(0,st).forEach(x=>{if(x.t==="mark")x.pair.forEach(k=>{m[k]=x.stamp;});});return m;}
+
+/* dosya başka sekmede değişti: görev ilerlediyse güncel görev açılır, yalnızca not ya da işaret değiştiyse onlar tazelenir */
+function dosSync(){
+  const d=dosBox.d,s=dosOf(d),tab=DS.tab;
+  if(s.st!==DS.at){DS=dosLoad(d);DS.tab=tab;vRead();toast("Bu dosya başka sekmede ilerledi. Güncel görev açıldı.");return true;}
+  if(document.hasFocus()){dosDraw();if(document.activeElement!==dosBox.book.querySelector(".dnote"))dosBook();dosSeg();return false;}
+  if(DS.last==null&&!s.done){const y=DS.y;DS=dosLoad(d);DS.tab=tab;DS.y=y;dosTask0();}
+  dosSeg();dosDraw();dosBook();return false;
+}
+/* ekrandaki görev artık güncel değilse yanıt işlenmez */
+const dosStale=()=>{const a=DS.at;pull();if(dosOf(dosBox.d).st===a)return false;if(DS.at===a)dosSync();return true;};
 
 /* yarım görevi kaydeder: dosyadan çıkıp dönmek ne ipucunu ne yanlış denemeyi ne de yazdığın cevabı siler */
 function dosKeep(){
@@ -24,7 +39,7 @@ function dosKeep(){
   if(s&&JSON.stringify(s.cur)===JSON.stringify(c))return;dosSet(d,q=>{q.cur=c;});
 }
 function dosLoad(d){
-  const s=dosOf(d),D={id:d.id,tab:"doc",open:{},seen:{},sel:[],bad:{},seq:[],map:{},txt:"",place:"",who:"",ord:null,hint:0,tries:0,msg:"",last:null,heard:{},y:{},again:!!s.first&&!s.done},c=s.cur,x=d.steps[s.st];
+  const s=dosOf(d),D={id:d.id,tab:"doc",open:{},seen:{},sel:[],bad:{},seq:[],map:{},txt:"",place:"",who:"",ord:null,hint:0,tries:0,msg:"",last:null,heard:{},y:{},again:!!s.first&&!s.done,at:s.st},c=s.cur,x=d.steps[s.st];
   if(!c)return D;const set=(o,a)=>(Array.isArray(a)?a:[]).forEach(k=>{o[k]=1;});set(D.open,c.d);set(D.seen,c.r);set(D.heard,c.v);
   if(!x||c.i!==s.st)return D;
   D.tries=c.t>0?c.t:0;D.hint=Math.max(0,Math.min(x.h.length,c.h||0));
@@ -42,6 +57,9 @@ function vDossier(d){
   const seg=h("div","seg dseg");seg.setAttribute("role","group");seg.setAttribute("aria-label","Dosya görünümü");
   const left=h("div","dcol dl-docs"),right=h("div","dcol dl-task"),task=h("section","card task"),book=h("section","card book");
   const head=h("header","dhead","<p class=\"eyebrow\">Dosya "+String(DOSSIERS.indexOf(d)+1).padStart(2,"0")+" · <span lang=\"fr\">Belle-Rive</span></p><h1 class=\"fr\">"+esc(d.title)+"</h1><p class=\"dtr\">"+esc(d.tr)+"</p><p class=\"fr casep\">"+d.intro.map(s=>gloss(s.fr,s.i)).join(" ")+"</p>");
+  /* daha önce çözülen dosyalardan tanıdık kişiler */
+  if(!dosOf(d).done){const kn=d.who.map(id=>{const q=DOSSIERS.filter(x=>x!==d&&dosDone(x)&&(MEM[id]||{})[x.id]).pop();return q&&"<li><b class=\"fr\" lang=\"fr\">"+PEOPLE.find(p=>p.id===id).n.split(" ")[0]+"</b> "+MEM[id][q.id]+"</li>";}).filter(Boolean);
+    if(kn.length)head.appendChild(h("div","mem","<p>Tanıdık yüz"+(kn.length>1?"ler":"")+"</p><ul>"+kn.join("")+"</ul>"));}
   glossBind(head,d);const docs=h("div","docs");left.append(head,docs);right.append(h("h1","sr mh",esc(d.title)),task,book);view.append(seg,left,right);
   dosBox={d,seg,docs,task,book};
   dosSeg();dosDraw();dosTask();dosBook();
@@ -55,6 +73,7 @@ function dosSeg(){const {d,seg}=dosBox,s=dosOf(d);seg.innerHTML="";
 /* belgeler ve ifadeler: her satır deftere alınabilir */
 function dosDraw(){
   const {d,docs}=dosBox,s=dosOf(d),mk=dosMarks(d,s.st);docs.innerHTML="";
+  if(s.up&&!s.done)docs.appendChild(h("p","tip","Bu dosyaya yeni görevler eklendi, o yüzden baştan başlıyor. Notun ve ilk belgelerden aldığın satırlar duruyor."));
   if(!s.done&&!s.st&&!Object.keys(DS.seen).length)docs.appendChild(h("p","lead","Araştırmaya istediğin belgeden başla. Nokta, henüz okumadığını gösterir."));
   dosDocs(d,s.st).forEach(x=>{
     const hit=x.s.some((l,j)=>mk[x.id+"."+j]),nw=(x.after||0)===s.st&&s.st>0&&!s.done,c=h("details","dossec"+(hit?" hit":"")+(!s.done&&!DS.seen[x.id]?" new":""));c.dataset.doc=x.id;
@@ -100,9 +119,9 @@ function dosBook(){
     const u=h("ul","pins"+(DS.clk&&d.day?" clk":""));ks.forEach(k=>{const x=dosLine(d,k);if(!x)return;const m=DS.clk&&d.day?dosHour(x.l):null,li=h("li","",(DS.clk&&d.day?"<b class=\"hr\">"+(m==null?"saat yok":Math.floor(m/60)+"."+String(m%60).padStart(2,"0"))+"</b>":"")+"<small>"+x.doc.t+(x.l.sp?" · "+esc(x.l.sp):"")+"</small><button type=\"button\" class=\"fr go\" lang=\"fr\" title=\"Belgede göster\">"+esc(dosTxt(x.l))+"</button>");li.querySelector(".go").onclick=()=>dosShow(x.doc.id);
       if(!s.done){const b=h("button","x","×");b.type="button";b.setAttribute("aria-label","Defterden çıkar: "+dosTxt(x.l));b.onclick=()=>{dosPin(d,k);dosDraw();};li.appendChild(b);}u.appendChild(li);});book.appendChild(u);}
   if(!s.done){const g=h("div","hyp");g.setAttribute("role","group");g.setAttribute("aria-label","Şu anki tahminin");g.appendChild(h("h3","","Sence ne oldu?"));
-    HYP.forEach((t,i)=>{const b=h("button",s.hy===i?"on":"",t);b.type="button";b.setAttribute("aria-pressed",s.hy===i);b.onclick=()=>{dosSet(d,q=>{q.hy=i;if(q.h0==null)q.h0=i;});dosBook();};g.appendChild(b);});
+    HYP.forEach((t,i)=>{const b=h("button",s.hy===i?"on":"",t);b.type="button";b.setAttribute("aria-pressed",s.hy===i);b.onclick=()=>{dosSet(d,q=>{q.hy=i;if(q.h0==null)q.h0=i;});keepFocus(book,dosBook);};g.appendChild(b);});
     book.appendChild(g);}
-  const ta=h("textarea","fld dnote");ta.rows=2;ta.placeholder="Kendi notun";ta.setAttribute("aria-label","Kendi notun");ta.value=s.note||"";ta.oninput=()=>dosSet(d,q=>{q.note=ta.value.slice(0,600);});book.appendChild(ta);
+  const ta=h("textarea","fld dnote");ta.rows=2;ta.placeholder="Kendi notun";ta.setAttribute("aria-label","Kendi notun");ta.value=s.note||"";ta.oninput=()=>dosSet(d,q=>{q.note=ta.value;});book.appendChild(ta);
 }
 
 /* görevler */
@@ -110,10 +129,11 @@ function dosNext(){Object.assign(DS,{sel:[],bad:{},seq:[],map:{},txt:"",place:""
 /* üç sonuç ayrı tutulur: kendi başına, destekli (ipucu ya da ikinci deneme), çözüme bakarak.
    Karneye ilk cevap işlenir; ipucuyla gelen doğru orada destekli sayılır. Dosyayı yeniden çözmek puan yazmaz. */
 function dosRight(d,x,gave){
-  const first=DS.tries===0,alone=first&&!DS.hint&&!gave,i=dosOf(d).st,k=x.k||"lec";
+  if(dosStale())return;const first=DS.tries===0,alone=first&&!DS.hint&&!gave,i=dosOf(d).st,k=x.k||"lec";
   if(!gave&&!DS.again&&x.t!=="show"){if(!first)bump(k,false);else if(DS.hint)S.help[k]=(S.help[k]||0)+1;else bump(k,true);}
-  const s=dosSet(d,q=>{q.st=i+1;delete q.cur;if(alone)q.ok++;else if(gave)q.sol=(q.sol||0)+1;else q.as=(q.as||0)+1;if(!alone&&x.k&&!(q.mk=q.mk||[]).includes(x.k))q.mk.push(x.k);
-    if(q.st===d.steps.length){q.done=today();if(!q.first)q.first={ok:q.ok,h:q.h,sol:q.sol||0,d:q.done};did("read");}});
+  if(!DS.again&&x.t!=="show")skill(x.b,alone);
+  const s=dosSet(d,q=>{q.st=i+1;delete q.cur;delete q.up;(q.res=q.res||[])[i]=x.t==="show"?null:alone?0:gave?2:1;if(alone)q.ok++;else if(gave)q.sol=(q.sol||0)+1;else q.as=(q.as||0)+1;if(!alone&&x.k&&!(q.mk=q.mk||[]).includes(x.k))q.mk.push(x.k);
+    if(q.st===d.steps.length){q.done=today();if(!q.first)q.first={ok:q.ok,h:q.h,sol:q.sol||0,d:q.done};did("read",{m:"dos",id:d.id});}});
   DS.gave=gave;
   DS.last=i;DS.msg="";d.docs.forEach(y=>{if((y.after||0)===s.st&&s.st>0)DS.open[y.id]=1;});
   dosKeep();dosDraw();dosBook();dosSeg();dosTask();
@@ -121,27 +141,30 @@ function dosRight(d,x,gave){
 /* üç ipucundan sonra hâlâ çıkmıyorsa açıklamalı çözüm */
 function dosSol(d,x){const f=t=>"<b class=\"fr\" lang=\"fr\">"+esc(t)+"</b>";
   return x.t==="ask"?f(x.o.split("|")[0]):x.t==="mark"?x.pair.map(k=>{const l=dosLine(d,k);return l.doc.t+": "+f(dosTxt(l.l));}).join("<br>"):x.t==="order"?x.o.split("|").map((o,i)=>(i+1)+". "+f(o)).join("<br>"):x.t==="match"?x.a.map(p=>f(p[0]+" → "+p[1])).join("<br>"):x.t==="show"?f(PEOPLE.find(p=>p.id===x.a[0]).n)+" · "+f(dosTxt(dosLine(d,x.a[1]).l)):x.t==="map"?f(PLACES.find(p=>p.id===x.a).n):f(x.t==="fill"?x.a[0]:x.a);}
-function dosWrong(msg){DS.tries++;DS.msg=msg;dosTask();}
+function dosWrong(msg){if(dosStale())return;DS.tries++;DS.msg=msg;dosTask();}
 /* kanıt gösterilen kişinin cevabı */
 function dosSay(d,x,n){const q=x.re[n],p=PEOPLE.find(y=>y.id===q[0]),b=h("div","says",portrait(p)+"<div><small>"+esc(p.n)+"</small><p class=\"fr\">"+gloss(q[2],x.say[n].i)+"</p></div>");glossBind(b,d);return b;}
 function dosTask(){
-  dosTask0();dosKeep();
+  const {task}=dosBox,inn=KBD&&task.contains(document.activeElement);
+  keepFocus(task,dosTask0);dosKeep();
+  /* görev bitince klavye odağı açıklamadan sonraki düğmeye geçer */
+  if(inn&&DS.last!=null){const b=task.querySelector(".btn");if(b)b.focus({preventScroll:true});}
 }
 function dosTask0(){
-  const {d,task}=dosBox,s=dosOf(d),N=d.steps.length;task.innerHTML="";
+  const {d,task}=dosBox,s=dosOf(d),N=d.steps.length;task.innerHTML="";DS.at=s.st;
   const dots=h("p","dots");d.steps.forEach((x,i)=>dots.appendChild(h("i",i<s.st?"ok":i===s.st?"on":"")));dots.setAttribute("aria-hidden","true");task.appendChild(dots);
   /* az önce çözülen görevin açıklaması */
   if(DS.last!=null){const x=d.steps[DS.last],nd=d.docs.filter(y=>(y.after||0)===DS.last+1);
-    task.appendChild(h("p","dq"+(x.t==="ask"||x.t==="fill"?" fr":""),x.q));
+    task.appendChild(h("p","dq"+(x.t==="ask"||x.t==="fill"?" fr":""),nb(x.q)));
     task.appendChild(h("div","fb ok","<b>"+(x.t==="ask"?"<span class=\"fr\" lang=\"fr\" style=\"display:inline;color:inherit\">"+esc(x.o.split("|")[0])+"</span>":DS.gave?"Çözüm":{mark:"Kanıtladın.",order:"Sıra doğru.",match:"Eşleşti.",map:"Doğru yer.",show:"İşe yaradı."}[x.t]||"<span class=\"fr\" lang=\"fr\" style=\"display:inline;color:inherit\">"+esc(x.t==="fill"?x.q.replace("___",x.a[0]):x.a)+"</span>")+"</b>"+(DS.gave?"<span>"+dosSol(d,x)+"</span>":"")+"<span>"+x.e+"</span>"));
     if(x.t==="show"&&!DS.gave)task.appendChild(dosSay(d,x,0));
     nd.forEach(y=>{const b=h("button","newdoc","<b>Yeni belge</b><span>"+y.t+" · "+y.w+"</span>");b.type="button";b.onclick=()=>dosShow(y.id);task.appendChild(b);});
-    const nx=h("button","btn",s.done?"Raporu aç":"Sonraki görev");nx.onclick=()=>{dosNext();dosSeg();dosTask();if(!wide())view.parentElement.scrollTop=0;};task.appendChild(nx);return;}
+    const nx=h("button","btn stk",s.done?"Raporu aç":"Sonraki görev");nx.onclick=()=>{dosNext();dosSeg();dosTask();if(!wide())view.parentElement.scrollTop=0;};task.appendChild(nx);return;}
   if(s.done)return dosReport(d,s,task);
   const x=d.steps[s.st];
-  task.appendChild(h("p","qh","Görev "+(s.st+1)+" / "+N));task.appendChild(h("p","dq"+(x.t==="ask"||x.t==="fill"?" fr":""),x.q));
+  task.appendChild(h("p","qh","Görev "+(s.st+1)+" / "+N));task.appendChild(h("p","dq"+(x.t==="ask"||x.t==="fill"?" fr":""),nb(x.q)));
   if(x.t==="ask"){const os=x.o.split("|");DS.ord=DS.ord||shuffle(os);const box=h("div","opts");
-    DS.ord.forEach(o=>{const b=h("button","opt"+(DS.bad[o]?" wrong":""),esc(o));b.type="button";b.lang="fr";b.disabled=!!DS.bad[o];
+    DS.ord.forEach(o=>{const b=h("button","opt"+(DS.bad[o]?" wrong":""),nb(esc(o)));b.type="button";b.lang="fr";b.disabled=!!DS.bad[o];
       b.onclick=()=>{if(o===os[0])return dosRight(d,x);DS.bad[o]=1;dosWrong(x.no&&x.no[o]||"Bu değil. Belgelere bir daha bak.");};box.appendChild(b);});task.appendChild(box);
   }else if(x.t==="mark"){
     if(s.pins.length<2){task.appendChild(h("p","lead",(s.pins.length?"Defterinde bir satır var, bir tane daha lazım.":"Defterin boş.")+" Belgelerde satırın yanındaki yuvarlağa dokun."));
@@ -150,7 +173,7 @@ function dosTask0(){
       if(s.pins.length>2)task.appendChild(h("p","tiny","Defterindeki satırlardan ikisini seç."));
       const box=h("div","opts");s.pins.forEach(k=>{const l=dosLine(d,k);if(!l)return;const on=DS.sel.includes(k),b=h("button","opt"+(on?" sel":""),"<small>"+l.doc.t+"</small><span lang=\"fr\">"+esc(dosTxt(l.l))+"</span>");b.type="button";b.setAttribute("aria-pressed",on);
         b.onclick=()=>{DS.sel=on?DS.sel.filter(z=>z!==k):DS.sel.concat(k).slice(-2);DS.msg="";dosTask();};box.appendChild(b);});task.appendChild(box);
-      const b=h("button","btn stampb",(x.stamp==="KANIT"?"KANIT":"ÇELİŞKİ")+" damgasını bas");b.disabled=DS.sel.length!==2;
+      const b=h("button","btn stampb stk",(x.stamp==="KANIT"?"KANIT":"ÇELİŞKİ")+" damgasını bas");b.disabled=DS.sel.length!==2;
       b.onclick=()=>{const good=DS.sel.filter(k=>x.pair.includes(k));if(good.length===2)return dosRight(d,x);
         const w=DS.sel.find(k=>!x.pair.includes(k)&&x.no&&x.no[k]);
         dosWrong((w?x.no[w]:x.stamp==="KANIT"?"Bu iki satır soruyu açıklamıyor.":"Bu iki satır birbiriyle çelişmiyor.")+(good.length===1?" Öteki satır doğru.":""));};task.appendChild(b);}
@@ -175,14 +198,16 @@ function dosTask0(){
   }else if(x.t==="build"){const ws=sentWords(x.a);DS.ord=DS.ord||shuffle(ws.map((q,i)=>i));task.appendChild(tileBox(ws,DS.ord,DS.seq,()=>{DS.msg="";dosTask();}));
     const b=h("button","btn","Kontrol et");b.disabled=DS.seq.length<ws.length;b.onclick=()=>{const v=DS.seq.map(i=>ws[i]);if(v.every((q,i)=>q===ws[i]))return dosRight(d,x);let k=0;while(v[k]===ws[k])k++;DS.seq=DS.seq.slice(0,k);dosWrong(k?"İlk "+k+" kelime yerinde, devamını yeniden kur.":"Cümle başka bir kelimeyle başlıyor.");};task.appendChild(b);
   }else{const os=x.o.split("|");DS.ord=DS.ord||shuffle(os);const box=h("div","opts order");
-    DS.ord.forEach(o=>{const n=DS.seq.indexOf(o),b=h("button","opt"+(n>=0?" sel":""),"<b class=\"let\">"+(n>=0?n+1:"·")+"</b><span lang=\"fr\">"+esc(o)+"</span>");b.type="button";b.setAttribute("aria-label",(n>=0?(n+1)+". sırada: ":"Sırasız: ")+o);
+    DS.ord.forEach(o=>{const n=DS.seq.indexOf(o),b=h("button","opt"+(n>=0?" sel":""),"<b class=\"let\">"+(n>=0?n+1:"·")+"</b><span lang=\"fr\">"+nb(esc(o))+"</span>");b.type="button";b.setAttribute("aria-label",(n>=0?(n+1)+". sırada: ":"Sırasız: ")+o);
       b.onclick=()=>{if(n>=0)DS.seq.splice(n,1);else DS.seq.push(o);DS.msg="";dosTask();};box.appendChild(b);});
     task.appendChild(h("p","tiny","İlk olandan başlayarak sırayla dokun."));task.appendChild(box);
     const b=h("button","btn","Kontrol et");b.disabled=DS.seq.length<os.length;b.onclick=()=>{let k=0;while(k<os.length&&DS.seq[k]===os[k])k++;if(k===os.length)return dosRight(d,x);
       DS.seq=DS.seq.slice(0,k);dosWrong(k?"İlk "+k+" tanesi doğru sırada, gerisine yeniden bak.":"İlk olay bu değil.");};task.appendChild(b);}
-  if(DS.msg){const m=h("p","fb no",DS.msg);m.setAttribute("role","status");task.appendChild(m);}
+  /* telefonda sekme değiştirmeden defterine bakabilsin */
+  if(!/^(mark|show)$/.test(x.t)&&s.pins.length){const g=h("details","dpeek dgo","<summary>Defterindeki satırlar<span>"+s.pins.length+"</span></summary>"),u=h("ul","pins");s.pins.forEach(k=>{const l=dosLine(d,k);if(l)u.appendChild(h("li","","<small>"+l.doc.t+"</small><span class=\"fr\" lang=\"fr\">"+esc(dosTxt(l.l))+"</span>"));});g.open=!!DS.pk;g.ontoggle=()=>{DS.pk=g.open;};g.appendChild(u);task.appendChild(g);}
+  if(DS.msg){const m=h("p","fb no",DS.msg);m.setAttribute("role","alert");task.appendChild(m);reveal(m);}
   if(DS.hint){const u=h("ol","hints");x.h.slice(0,DS.hint).forEach(t=>u.appendChild(h("li","",t)));task.appendChild(u);}
-  if(DS.hint<x.h.length){const b=h("button","back","İpucu"+(DS.hint?" daha":"")+" ("+(DS.hint+1)+" / "+x.h.length+")");b.type="button";b.onclick=()=>{DS.hint++;dosSet(d,q=>{q.h++;});dosTask();};task.appendChild(b);}
+  if(DS.hint<x.h.length){const b=h("button","back","İpucu"+(DS.hint?" daha":"")+" ("+(DS.hint+1)+" / "+x.h.length+")");b.type="button";b.onclick=()=>{if(dosStale())return;DS.hint++;dosSet(d,q=>{q.h++;});dosTask();};task.appendChild(b);}
   else{const b=h("button","back","Çözümü göster");b.type="button";b.onclick=()=>dosRight(d,x,1);task.appendChild(b);}
 }
 /* kapanan dosya: sonuç, son sahne, vakanın kelimeleri, kısa çalışma */
@@ -194,23 +219,27 @@ function dosReport(d,s,c){
   c.appendChild(h("dl","rep",cell("Kendi başına",s.ok+" / "+N)+cell("Destekle",s.as||Math.max(0,N-s.ok-sol))+(sol?cell("Çözüme bakarak",sol):"")+cell("İpucu",s.h)+cell("Süre",mn+" dk")));
   if(s.h0!=null)c.appendChild(h("p","",s.h0===d.th?"İlk tahminin tuttu: “"+HYP[d.th]+"”":"İlk tahminin “"+HYP[s.h0]+"” idi. Gerçek: “"+HYP[d.th]+"”"));
   if(s.first&&s.first.d!=null&&DS.again)c.appendChild(h("p","tiny","İlk çözüşün: "+s.first.ok+" / "+N));
+  {const l=dosLine(d,d.cl[0]);c.appendChild(h("h3","","Kararı değiştiren satır"));c.appendChild(h("div","keyl","<small>"+l.doc.t+"</small><p class=\"fr\" lang=\"fr\">"+esc(dosTxt(l.l))+"</p><p>"+d.cl[1]+"</p>"));}
   c.appendChild(h("h3","","Gerçekte ne oldu?"));c.appendChild(h("ol","tlog",d.time.map(t=>"<li><b>"+esc(t[0])+"</b><span class=\"fr\" lang=\"fr\">"+esc(t[1])+"</span></li>").join("")));
   c.appendChild(h("h3","","Tanıştıkların"));const pw=h("div","faces");d.who.forEach(id=>{const p=PEOPLE.find(q=>q.id===id),b=h("button","face",portrait(p)+"<span>"+esc(p.n.split(" ")[0])+"</span>");b.type="button";b.onclick=()=>{rSub="kisi";pSel=id;rOpen=-1;rMode="ali";DS=null;vRead();view.parentElement.scrollTop=0;};pw.appendChild(b);});c.appendChild(pw);
   c.appendChild(h("h3","","Bu dosyanın kelimeleri"));
   c.appendChild(h("ul","dwords",d.words.map(w=>"<li><span class=\"fr\" lang=\"fr\">"+esc(w[0])+"</span><span>"+esc(w[1])+"</span></li>").join("")));
   const miss=()=>{const k=new Set(allCards().map(v=>v.fr));return d.words.filter(w=>!k.has(w[0]));},ab=h("button","btn",""),set=()=>{const n=miss().length;ab.textContent=n?n+" kelimeyi kartlarıma ekle":"Kelimeler kartlarında";ab.disabled=!n;};
   ab.onclick=()=>{miss().forEach(w=>S.custom.push({fr:w[0],tr:w[1],ex:w[2],exTr:w[3]}));save();set();};set();c.appendChild(ab);
+  /* öneri yalnızca gözlenen zorluğa dayanır; ölçülmeyen konu eksik gibi sunulmaz */
+  {const w={};(s.res||[]).forEach((r,i)=>{const b=(d.steps[i]||{}).b;if(b&&r)w[b]=(w[b]||0)+r;});const b=Object.keys(w).sort((a,z)=>w[z]-w[a])[0];
+    if(b)c.appendChild(h("p","tnote","Bu dosyada en çok burada destek aldın: <b>"+SKILLS[b]+"</b>."));}
   const hard=(s.mk||[]).filter(q=>TOPICS[q]),k=hard[0]||d.topics.slice().sort((a,b)=>(S.top[a]?recent(a):1)-(S.top[b]?recent(b):1))[0],tq=h("button","btn ghost","5 soru: "+TOPICS[k]);
-  c.appendChild(h("p","lead",hard.length?TOPICS[k]+" seni zorladı, beş soruyla üstünden geç.":"Bu dosyanın konusunu pekiştir:"));tq.onclick=()=>startQuiz("top:"+k);c.appendChild(tq);
-  {const g=GAZ.findIndex(x=>x.id===d.id);if(g>=0&&gazState(GAZ[g])==="wait")c.appendChild(h("p","tnote","<span class=\"fr\" lang=\"fr\">Le Petit Belle-Rive</span> bu olayı yarın yazacak. Okuma → Enquêtes → Gazete."));}
+  c.appendChild(h("p","lead",hard.length?"<span"+topLang(k)+">"+TOPICS[k]+"</span> sorusunda takıldın, beş soruyla üstünden geç.":"Bu dosyada en çok <span"+topLang(k)+">"+TOPICS[k]+"</span> geçti. İstersen beş soruyla pekiştir."));tq.onclick=()=>startQuiz("top:"+k);c.appendChild(tq);
+  {const g=GAZ.findIndex(x=>x.id===d.id);if(g>=0&&gazState(GAZ[g])==="wait")c.appendChild(h("p","tnote","<span class=\"fr\" lang=\"fr\">Le Petit Belle-Rive</span> bu olayı yarın yazacak. Haberin altında, aynı düşünceyi başka bir olayda deneyen kısa bir soru da olacak."));}
   c.appendChild(trBlock({s:d.s},"Dosyanın Türkçesi"));
   const i=DOSSIERS.indexOf(d),n=DOSSIERS.findIndex((x,j)=>j!==i&&!dosDone(x));
   if(n>=0){const b=h("button","btn ghost","Sıradaki dosya: ");b.appendChild(h("span","fr",esc(DOSSIERS[n].title)));b.onclick=()=>{DS=null;rOpen=n;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);}
-  const re=h("button","back","Dosyayı baştan çöz");re.onclick=()=>{const f=s.first;S.dos[d.id]=Object.assign(dosNew(),{first:f,v:d.v||1});save();DS=null;vRead();view.parentElement.scrollTop=0;};c.appendChild(re);
+  const re=h("button","back","Dosyayı baştan çöz");re.onclick=()=>{const f=s.first;S.dos[d.id]=Object.assign(dosNew(),{first:f,v:d.v||1,note:s.note||""});save();DS=null;vRead();view.parentElement.scrollTop=0;};c.appendChild(re);
 }
 /* okuma sekmesindeki liste: dosyalar, harita, kişiler */
 let rSub="dos",mSel="",pSel="";
-function dosCard(d){const i=DOSSIERS.indexOf(d),s=S.dos[d.id],dn=dosDone(d),half=s&&!s.done&&(s.st>0||!s.first),b=h("button","dcard"+(dn?" done":""),"<small>Dosya "+String(i+1).padStart(2,"0")+" · "+"★".repeat(d.lv)+"☆".repeat(3-d.lv)+"</small><strong class=\"fr\" lang=\"fr\">"+esc(d.title)+"</strong><span>"+esc(d.tr)+"</span><small>"+d.docs.length+" belge · "+d.steps.length+" görev · yaklaşık "+d.min+" dk</small><em>"+(half?"Devam et · "+s.st+" / "+d.steps.length:dn?"Çözüldü":"Dosyayı aç")+"</em>");
+function dosCard(d){const i=DOSSIERS.indexOf(d),s=S.dos[d.id],dn=dosDone(d),half=s&&!s.done&&(s.st>0||!s.first),b=h("button","dcard"+(dn?" done":""),"<small>Dosya "+String(i+1).padStart(2,"0")+" · "+"★".repeat(d.lv)+"☆".repeat(3-d.lv)+"</small><strong class=\"fr\" lang=\"fr\">"+esc(d.title)+"</strong><span>"+esc(d.tr)+"</span><small>"+(half?dosWhere(d):d.docs.length+" belge · "+d.steps.length+" görev · yaklaşık "+d.min+" dk")+"</small><em>"+(half?"Devam et":dn?"Çözüldü":"Dosyayı aç")+"</em>");
   b.type="button";b.onclick=()=>{rMode="dos";rOpen=i;DS=null;vRead();view.parentElement.scrollTop=0;};return b;}
 function dosList(item){
   const sg=h("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Belle-Rive");
@@ -228,7 +257,7 @@ function vMap(){
   const marks={};PLACES.forEach(p=>{const ds=DOSSIERS.filter(d=>d.loc.includes(p.id));if(!ds.length)return;const n=ds.filter(d=>!dosDone(d)).length;marks[p.id]=n?["yeni",n+" dosya bekliyor",n]:["ok","dosyalar çözüldü"];});
   const half=DOSSIERS.find(d=>S.dos[d.id]&&!dosDone(d)),hot=half?half.loc:[];
   view.appendChild(h("p","lead","Bir yere dokun: bugün orada ne olduğunu oku, hangi dosyaların geçtiğini gör."+(half?" Kesik çerçeveli yerler yarım kalan dosyanda geçiyor.":"")));
-  const w=h("div","mapw");w.innerHTML=townMap({sel:mSel,marks,hot});const L=h("div","hcol"),R=h("div","hcol"),G=h("div","hgrid");G.append(L,R);view.classList.add("har");view.appendChild(G);L.append(w,mapTools(w,()=>mSel||"marche"));const box=h("section","card soft mplace");box.setAttribute("aria-live","polite");
+  const w=h("div","mapw");w.innerHTML=townMap({sel:mSel,marks,hot});const L=h("div","hcol"),R=h("div","hcol"),G=h("div","hgrid");G.append(L,R);view.classList.add("har");view.appendChild(G);const lt=h("button","say lst","Liste olarak gör");lt.type="button";lt.onclick=()=>{const l=view.querySelector("details.plst");l.open=true;l.scrollIntoView({block:"start"});l.querySelector("summary").focus({preventScroll:true});};L.append(lt,w,mapTools(w,()=>mSel||"marche"));const box=h("section","card soft mplace");box.setAttribute("aria-live","polite");
   const show=id=>{mSel=id;w.querySelectorAll(".pl").forEach(g=>{const on=g.dataset.p===id;g.classList.toggle("on",on);g.setAttribute("aria-pressed",on);});
     const p=PLACES.find(q=>q.id===id);box.hidden=!p;if(!p)return;const jr=jourOf(id),ds=DOSSIERS.filter(d=>d.loc.includes(id)),pp=PEOPLE.filter(q=>q.at===id&&met(q));
     box.innerHTML="<h2 class=\"fr\" lang=\"fr\">"+esc(p.n)+"</h2><p class=\"lead\">"+p.tr+"</p><p class=\"fr\" lang=\"fr\">"+esc(p.fr)+"</p><h3>Bugün burada</h3><p class=\"fr jour\" lang=\"fr\">"+gloss(jr[0],0)+"</p><details><summary>Türkçesi</summary><p>"+p.ftr+"</p><p>"+esc(jr[1])+"</p></details>"+(pp.length?"<p class=\"tiny\">Burada bulabilirsin: "+pp.map(q=>esc(q.n)).join(", ")+"</p>":"");
@@ -237,7 +266,7 @@ function vMap(){
   /* telefonda bilgi haritanın altında kalıyor: dokununca adı görünecek kadar yukarı kay */
   const peek=()=>{const m=view.parentElement,d=box.getBoundingClientRect().top-(m.getBoundingClientRect().bottom-170);if(d>0)m.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});};
   mapBind(w,id=>{show(id);peek();});R.appendChild(box);show(mSel);mapFocus(w,mSel||"marche");
-  const l=h("details","card","<summary>Liste olarak gör</summary>"),u=h("ul","plist");PLACES.forEach(p=>{const li=h("li"),b=h("button","back","<span class=\"fr\" lang=\"fr\">"+esc(p.n)+"</span>");b.type="button";b.onclick=()=>{show(p.id);mapFocus(w,p.id);box.scrollIntoView({block:"nearest"});};li.append(b,h("small","",p.tr));u.appendChild(li);});l.appendChild(u);R.appendChild(l);
+  const l=h("details","card plst","<summary>Yerlerin listesi</summary>"),u=h("ul","plist");PLACES.forEach(p=>{const li=h("li"),b=h("button","back","<span class=\"fr\" lang=\"fr\">"+esc(p.n)+"</span>");b.type="button";b.onclick=()=>{show(p.id);mapFocus(w,p.id);box.scrollIntoView({block:"nearest"});};li.append(b,h("small","",p.tr));u.appendChild(li);});l.appendChild(u);R.appendChild(l);
 }
 /* ---- kişiler: dosyaları çözdükçe tanışılır ---- */
 const met=p=>DOSSIERS.some(d=>d.who.includes(p.id)&&dosDone(d));
@@ -250,31 +279,45 @@ function portrait(p,hid){
   return "<svg class='por' viewBox='0 0 64 64' aria-hidden='true'><circle class='bg' cx='32' cy='32' r='31'/><g clip-path='circle(31px at 32px 32px)'>"+back+face+(hr==="barbe"?"<path d='M21 30C22 46 42 46 43 30 40 36 36 35 32 35S24 36 21 30Z' fill='"+c+"'/>":"")+"<path d='"+front+"' fill='"+c+"'/><g class='ln'><path d='M26.5 29V29.500M37.5 29V29.5'/><path d='M29 37.500Q32 39.5 35 37.5'/></g>"+extra+"</g></svg>";}
 function vPeople(){
   const k=PEOPLE.filter(met).length;view.appendChild(h("p","lead",k?PEOPLE.length+" kişiden "+k+" tanesiyle tanıştın.":"Belle-Rive'de "+PEOPLE.length+" kişi yaşıyor. Dosyaları çözdükçe tanışırsın."));
-  PEOPLE.filter(met).forEach(p=>{const ds=DOSSIERS.filter(d=>d.who.includes(p.id)&&dosDone(d)),c=h("details","card perso","<summary>"+portrait(p)+"<b class=\"fr\" lang=\"fr\">"+esc(p.n)+"</b><span>"+p.jt+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(p.a+" ans, "+p.j+". "+p.fr)+"</p><p class=\"lead\">"+p.a+" yaşında, "+p.jt+". "+p.tr+"</p><p class=\"tiny\">"+p.rel+" · "+esc(PLACES.find(q=>q.id===p.at).n)+"</p><p class=\"tiny\">Geçtiği dosyalar: "+ds.map(d=>"<span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span>").join(", ")+"</p>");
+  PEOPLE.filter(met).forEach(p=>{const ds=DOSSIERS.filter(d=>d.who.includes(p.id)&&dosDone(d)),c=h("details","card perso","<summary>"+portrait(p)+"<b class=\"fr\" lang=\"fr\">"+esc(p.n)+"</b><span>"+p.jt+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(p.a+" ans, "+p.j+". "+p.fr)+"</p><p class=\"lead\">"+p.a+" yaşında, "+p.jt+". "+p.tr+"</p><p class=\"tiny\">"+p.rel+" · "+esc(PLACES.find(q=>q.id===p.at).n)+"</p><ul class=\"pmem\">"+ds.map(d=>"<li><span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span>"+((MEM[p.id]||{})[d.id]?"<small>"+MEM[p.id][d.id]+"</small>":"")+"</li>").join("")+"</ul>");
     if(p.id===pSel)c.open=true;view.appendChild(c);if(p.id===pSel)requestAnimationFrame(()=>c.scrollIntoView({block:"center"}));});pSel="";
-  /* tanışılmayanlar: adını söylemeden merak uyandıran küçük bir ipucu */
-  const un=PEOPLE.filter(p=>!met(p));if(!un.length)return;if(k)view.appendChild(h("h2","lsec","Henüz tanışmadıkların"));
-  const g=h("div","dgrid");un.forEach(p=>{const i=DOSSIERS.findIndex(d=>d.who.includes(p.id)),d=DOSSIERS[i],b=h("button","sakin",portrait(null,1)+"<span><b>"+(p.q||p.jt)+"</b><small><span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasını çözünce tanışırsın</small></span>");b.type="button";b.onclick=()=>{rMode="dos";rOpen=i;DS=null;vRead();view.parentElement.scrollTop=0;};g.appendChild(b);});view.appendChild(g);
+  /* tanışılmayanlar: adını söylemeden merak uyandıran küçük bir ipucu, tanışma sırasıyla */
+  const fd=p=>DOSSIERS.findIndex(d=>d.who.includes(p.id)),open=i=>{rMode="dos";rOpen=i;DS=null;vRead();view.parentElement.scrollTop=0;};
+  let un=PEOPLE.filter(p=>!met(p)).sort((a,b)=>fd(a)-fd(b));if(!un.length)return;
+  /* hiç dosya çözülmediyse gölgelerden önce tek bir yüz: ilk dosyada yardım isteyen kişi */
+  if(!k){const p=PEOPLE.find(x=>x.id===DOSSIERS[0].who[0]),c=h("section","card ilk",portrait(p)+"<div><h2 class=\"fr\" lang=\"fr\">"+esc(p.n)+"</h2><p class=\"lead\">"+p.a+" yaşında, "+p.jt+". İlk dosyada senden yardım istiyor.</p></div>"),b=h("button","btn","İlk dosyayı aç");b.type="button";b.onclick=()=>open(0);c.appendChild(b);view.appendChild(c);un=un.filter(x=>x!==p);}
+  view.appendChild(h("h2","lsec","Henüz tanışmadıkların"));
+  const g=h("div","dgrid");un.forEach(p=>{const i=fd(p),d=DOSSIERS[i],b=h("button","sakin",portrait(null,1)+"<span><b>"+(p.q||p.jt)+"</b><small><span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasını çözünce tanışırsın</small></span>");b.type="button";b.onclick=()=>open(i);g.appendChild(b);});view.appendChild(g);
 }
 /* ---- kasaba gazetesi: çözülen dosya ertesi gün haber olur ---- */
-function gazState(g){const s=S.dos[g.id];if(!s||!(s.done||s.first))return "lock";const t=(s.first||{}).d||s.done;return t>=today()?"wait":S.gaz[g.id]?"read":"new";}
+function gazState(g){const s=S.dos[g.id];if(!s||!(s.done||s.first))return "lock";const t=(s.first||{}).d||s.done;return t>=today()?"wait":!S.gaz[g.id]?"new":tfNext(g)===1?"week":"read";}
+/* sıradaki yeni olay sorusu: 0 haberle birlikte, 1 dosya çözüldükten yedi gün sonra (ilkiyle aynı gün değil), -1 yok */
+function tfNext(g){const s=S.dos[g.id]||{},t=(s.first||{}).d||s.done||today(),r=S.tf[g.id]||[];return !r[0]?0:!r[1]&&today()-t>=7&&(r[0].d||0)<today()?1:-1;}
 function gazHead(n){return "<p class=\"mast\" lang=\"fr\">Le Petit Belle-Rive</p><p class=\"mastl\"><span lang=\"fr\">Le journal de la ville</span><span>"+n+"</span></p>";}
 function gazList(){
-  const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
+  const c=h("section","gazf",gazHead(GAZ.filter(g=>/read|new|week/.test(gazState(g))).length+" / "+GAZ.length+" haber"));view.appendChild(c);
   c.appendChild(h("p","lead","Çözdüğün her dosya ertesi gün kasabanın gazetesinde haber olur."));
   GAZ.forEach((g,i)=>{const st=gazState(g),d=DOSSIERS.find(x=>x.id===g.id);if(st==="lock"||st==="wait"){c.appendChild(h("div","gazi off","<strong>"+(st==="wait"?"Yarınki sayıda":"Henüz yazılmadı")+"</strong><small>"+(st==="wait"?"<span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasının haberi yazılıyor":"Önce <span class=\"fr\" lang=\"fr\">"+esc(d.title)+"</span> dosyasını çöz")+"</small>"));return;}
-    const r=S.gaz[g.id],b=h("button","gazi","<strong class=\"fr\" lang=\"fr\">"+esc(g.title)+"</strong><small>"+g.sub+" · "+(r?r.s+" / "+r.n:"okunmadı")+"</small>");b.type="button";b.onclick=()=>{rMode="gaz";rOpen=i;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);});
+    const r=S.gaz[g.id],b=h("button","gazi","<strong class=\"fr\" lang=\"fr\">"+esc(g.title)+"</strong><small>"+g.sub+" · "+(st==="week"?"<b>yeni bir olay var</b>":r?r.s+" / "+r.n:"okunmadı")+"</small>");b.type="button";b.onclick=()=>{rMode="gaz";rOpen=i;vRead();view.parentElement.scrollTop=0;};c.appendChild(b);});
 }
 function vGaz(g){
   const back=h("button","back","← Gazete");back.onclick=()=>{rOpen=-1;rSub="gaz";vRead();};view.appendChild(back);
   const a=h("article","doc journal gazp",gazHead("par Noé Dubois")+"<h1 class=\"fr\" lang=\"fr\">"+esc(g.title)+"</h1>"),p=h("p","fr gtx",g.s.map(x=>gloss(x.fr,x.i)).join(" "));a.appendChild(p);glossBind(a,g);
   if(canSpeak)a.appendChild(sayBtn(g.s.map(x=>plainFr(x.fr)).join(" "),"Haberi dinle"));
   const ad=h("div","gad","<small>Küçük ilan</small><p class=\"fr\" lang=\"fr\">"+esc(g.ad[0])+"</p>"),t=h("button","back","Türkçesi");t.type="button";t.onclick=()=>t.replaceWith(h("p","tiny",g.ad[1]));ad.appendChild(t);a.appendChild(ad);
-  view.appendChild(a);view.appendChild(quizBlock(g,S.gaz));view.appendChild(trBlock(g,"Haberin Türkçesi"));
+  view.appendChild(a);const wk=S.gaz[g.id]&&tfNext(g)===1,R=h("div","dcol gzr");if(wk)R.appendChild(tfCard(g,1));R.appendChild(quizBlock(g,S.gaz));
+  [0,1].forEach(n=>{const r=(S.tf[g.id]||[])[n];if(r)R.appendChild(tfOld(g,n,r));else if(n===0)R.appendChild(tfCard(g,0));});
+  view.appendChild(R);view.appendChild(trBlock(g,"Haberin Türkçesi"));
 }
+/* yeni olay: dosyadaki düşünceyi başka bir durumda sorar */
+function tfCard(g,n){
+  const x=TF[g.id][n],T0={s:[{fr:x.c,tr:x.ct}]},c=h("section","card tfc","<h2>"+(n?"Bir hafta sonra, yeni bir olay":"Yeni bir olay")+"</h2><p class=\"lead\">"+(n?"Geçen haftaki dosyanın düşüncesi duruyor mu?":"Dosyadaki düşünceyi burada dene.")+"</p><p class=\"fr casep\" lang=\"fr\">"+gloss(x.c,0)+"</p>");glossBind(c,T0);
+  c.appendChild(qEl({t:"m",k:x.k||"lec",q:x.q,o:x.o.split("|"),a:0,e:x.e,hint:x.h,from:"v:"+g.id+n},ok=>{const r=(S.tf[g.id]||[]).slice();r[n]={d:today(),ok:ok?1:0};for(let i=0;i<n;i++)if(!r[i])r[i]={d:0,ok:0};S.tf[g.id]=r;skill(x.b,ok);if(n)did("read",{m:"gaz",id:g.id});save();c.appendChild(h("p","tiny",x.ct));}));return c;}
+function tfOld(g,n,r){const x=TF[g.id][n],d=h("details","card");d.innerHTML="<summary>"+(n?"Bir hafta sonraki olay":"Yeni olay")+"<span>"+(r.ok?"doğru bildin":"yanlış bildin")+"</span></summary><p class=\"fr\" lang=\"fr\">"+esc(plainFr(x.c))+"</p><p class=\"tiny\">"+x.ct+"</p><p><span class=\"fr\" lang=\"fr\">"+x.q+"</span><br>→ <b class=\"fr\" lang=\"fr\">"+esc(x.o.split("|")[0])+"</b></p><p class=\"tiny\">"+x.e+"</p>";return d;}
 /* günün vakası: yarım dosya, yoksa kısa vakalarla dönüşümlü yeni dosya */
 function dosDaily(){
-  const gi=GAZ.findIndex(g=>gazState(g)==="new");if(gi>=0)return ["gaz",gi,"Gazeteyi oku",GAZ,2];
+  const gi=GAZ.findIndex(g=>gazState(g)==="new");if(gi>=0)return ["gaz",gi,"Gazeteyi oku",GAZ,3];
+  const gw=GAZ.findIndex(g=>gazState(g)==="week");if(gw>=0)return ["gaz",gw,"Geçen haftanın dosyasından bir soru",GAZ,1];
   const half=DOSSIERS.findIndex(d=>S.dos[d.id]&&!S.dos[d.id].done&&!S.dos[d.id].first);if(half>=0)return ["dos",half,"Dosyaya devam et",DOSSIERS,DOSSIERS[half].min];
   const nd=DOSSIERS.findIndex(d=>!S.dos[d.id]),nc=CASES.findIndex(c=>!S.alibi[c.id]),a=DOSSIERS.filter(d=>S.dos[d.id]).length,b=Object.keys(S.alibi).length;
   return nd>=0&&(nc<0||b>=2*a)?["dos",nd,"Bir dosya çöz",DOSSIERS,DOSSIERS[nd].min]:["ali",nc,"Bir vaka çöz",CASES,4];

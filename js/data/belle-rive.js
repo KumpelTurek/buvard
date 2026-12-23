@@ -37,3 +37,13 @@ const PEOPLE=[
 {id:"marcel",n:"Marcel Petit",a:52,j:"chef et patron",jt:"şef ve restoran sahibi",at:"marcel",fr:"Il parle fort, il rit beaucoup et il goûte tout.",tr:"Yüksek sesle konuşur, çok güler, her şeyin tadına bakar.",rel:"Jules'ün ustası",p:["court","#8d8f99","#f0c3a8","mous"]},
 {id:"jules",n:"Jules Caron",a:19,j:"apprenti cuisinier",jt:"çırak aşçı",at:"marcel",fr:"Il apprend le métier chez Marcel. Il suit les recettes à la lettre.",tr:"Mesleği Marcel'in yanında öğreniyor. Tariflere harfi harfine uyar.",rel:"Marcel'in çırağı",p:["curl","#b5702f","#f7e0d0","toque"]}
 ];
+/* birden çok dosyada geçenler: o dosyada ne yaptığı. Yalnızca çözülmüş dosyalarınki gösterilir */
+const MEM={
+noe:{cle:"Camille'e anahtarını sakince aratan arkadaş",sacs:"kafenin fotoğrafını gönderip kurdeleyi fark eden arkadaş",tableau:"saat değişikliğini gazeteye yazan stajyer"},
+camille:{cle:"müzenin anahtarını kaybeden görevli",tableau:"kol saati bir saat ileride kalan görevli"},
+hugo:{violon:"sürpriz yapmak için yalan söyleyen fotoğrafçı",tableau:"yassı kolili adamı gören fotoğrafçı"},
+mathilde:{chef:"salı günkü tartı çok beğenen müşteri",tableau:"boş duvarı ilk gören restoratör"},
+lise:{cle:"anahtarı masanın yanında bulan garson",sacs:"sarı kurdeleli çantayı hatırlayan garson",violon:"aradan sonra Nora'yı ağlarken bulan koro üyesi"},
+claire:{voisin:"gece 3'te kapı sesi duyan komşu",demain:"Émile'in köprüde beklediği kişi"},
+emile:{voisin:"öğle vakti “iyi geceler” duyan komşu",demain:"kitabın içine tarihsiz mesaj bırakan emekli",chef:"tuzlu tartın ilk kurbanı"}
+};

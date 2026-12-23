@@ -66,3 +66,42 @@ const GAZ=[
  ad:["À vendre : montre, presque à l'heure. Demander Camille, au musée.","Satılık: neredeyse doğru giden kol saati. Müzede Camille'e sorun."]}
 ];
 GAZ.forEach(g=>{g.s.forEach((x,i)=>{x.i=i;});g.q.forEach(x=>{x.k="lec";x.from="g:"+g.id;});});
+/* aynı düşünce, yeni olay: ilk soru haberle birlikte, ikincisi dosya çözüldükten bir hafta sonra açılır.
+   c = kısa metin, ct = Türkçesi, b = ölçtüğü beceri (SKILLS), k = gramer konusu, h = küçük not */
+const TF={
+cle:[
+ {b:"cikar",c:"Vendredi à 17 h, Sophie [ferme|kapatıyor] la bibliothèque, son téléphone à la main. Samedi matin, elle dit : « Je ne trouve plus mon téléphone ! »",ct:"Cuma 17.00'de Sophie, telefonu elinde, kütüphaneyi kapatıyor. Cumartesi sabahı “Telefonumu artık bulamıyorum!” diyor.",
+  q:"Quand Sophie a-t-elle perdu son téléphone ?",o:"Entre vendredi soir et samedi matin|Vendredi, avant 17 h|Samedi, l'après-midi",e:"Cuma 17.00'de elindeydi, cumartesi sabahı “je ne trouve plus” diyor. Aradığın zaman ikisinin arası."},
+ {b:"kanit",c:"Paul a perdu un petit sac bleu avec une [étiquette|etiket]. À la gare, il y a un grand sac bleu avec une étiquette. Au cinéma, il y a un petit sac bleu [sans|-siz] étiquette… et une étiquette [par terre|yerde].",ct:"Paul etiketli, küçük mavi bir çanta kaybetti. İstasyonda etiketli, büyük mavi bir çanta var. Sinemada etiketsiz, küçük mavi bir çanta var… yerde de bir etiket.",
+  q:"Quel sac est probablement celui de Paul ?",o:"Celui du cinéma|Celui de la gare|Aucun des deux",e:"Boyutu tutan tek çanta sinemadaki, etiketi de kopup yere düşmüş. Kurdelesiz anahtarı hatırladın mı?"}],
+sacs:[
+ {b:"zamir",c:"Inès écrit à Léa : « Il y a deux [parapluies|şemsiyeler] dans l'entrée. Le mien est noir, le tien est [à fleurs|çiçekli]. »",ct:"Inès, Léa'ya yazıyor: “Girişte iki şemsiye var. Benimki siyah, seninki çiçekli.”",
+  q:"À qui est le parapluie noir ?",o:"À Inès|À Léa|On ne sait pas",e:"Yazan Inès: “le mien” onunki. “Le tien” ise okuyana, yani Léa'ya ait."},
+ {b:"yeni",c:"Le cours de danse était [prévu|planlanmış] mardi à 18 h. Il [aura finalement lieu|son durumda … yapılacak] jeudi à 18 h 30.",ct:"Dans dersi salı 18.00'e planlanmıştı. Son durumda perşembe 18.30'da yapılacak.",
+  q:"Quand est le cours ?",o:"Jeudi à 18 h 30|Mardi à 18 h|Jeudi à 18 h",e:"“Prévu” ilk planı, “finalement” son kararı söyler. Hem gün hem saat değişmiş."}],
+violon:[
+ {b:"karsi",c:"Paul dit : « Hier soir, j'étais au cinéma, à la [séance|seans] de 20 h. » Mais sur la porte du cinéma, on lit : « La séance de 20 h est [annulée|iptal]. » Et son ticket est pour 22 h.",ct:"Paul “Dün akşam sinemadaydım, 20.00 seansında” diyor. Ama sinemanın kapısında “20.00 seansı iptal” yazıyor. Bileti de 22.00 için.",
+  q:"Est-ce que Paul dit la vérité ?",o:"Non, il n'y avait pas de film à 20 h.|Oui, il a un ticket.|Oui, il a vu le film de 20 h.",e:"Bilet var ama saati tutmuyor, 20.00 seansı da iptal. Hugo'nun treninde olduğu gibi belgedeki saate bak."},
+ {b:"sira",c:"Le concert a commencé à 20 h. Nora est arrivée à 20 h 30, et Samir dix minutes avant elle.",ct:"Konser 20.00'de başladı. Nora 20.30'da geldi, Samir ondan on dakika önce.",
+  q:"Qui a vu le début du concert ?",h:"ni … ni … = ne … ne …",o:"Ni Nora ni Samir|Seulement Samir|Nora et Samir",e:"Samir 20.20'de, Nora 20.30'da geldi. Konser ikisinden de önce başlamıştı."}],
+voisin:[
+ {b:"cikar",c:"Ma voisine part tous les soirs à 21 h avec une [blouse|iş önlüğü] blanche dans son sac. Elle rentre à 7 h, très [fatiguée|yorgun].",ct:"Komşum her akşam 21.00'de çantasında beyaz bir önlükle çıkıyor. Sabah 7.00'de çok yorgun dönüyor.",
+  q:"Que fait-elle probablement ?",o:"Elle travaille la nuit à l'hôpital.|Elle travaille le jour dans un bureau.|Elle est en vacances.",e:"Her akşam 21.00'de çıkış, beyaz önlük, sabah yorgun dönüş: üç ipucu aynı yeri gösteriyor."},
+ {b:"yol",c:"Sortez de la gare et [tournez à droite|sağa dönün]. Allez [tout droit|dümdüz] jusqu'au [feu|trafik ışığı]. La pharmacie est juste après, en face de la banque.",ct:"İstasyondan çıkın ve sağa dönün. Trafik ışığına kadar dümdüz gidin. Eczane hemen sonrasında, bankanın karşısında.",
+  q:"Où est la pharmacie ?",o:"Après le feu, en face de la banque|Avant le feu, en face de la banque|Après le feu, à côté de la banque",e:"“Juste après” hemen sonrası, “en face de” karşısı demek. Yanında olsaydı “à côté de” yazardı."}],
+demain:[
+ {b:"cikar",c:"Samedi, Léa [laisse|bırakıyor] un mot sur la porte de Noé : « Demain, je fais un gâteau. Viens à 16 h ! » Noé lit le mot lundi matin.",ct:"Cumartesi Léa, Noé'nin kapısına bir not bırakıyor: “Yarın kek yapıyorum. 16.00'da gel!” Noé notu pazartesi sabahı okuyor.",
+  q:"Quel jour Léa a-t-elle fait le gâteau ?",o:"Dimanche|Samedi|Mardi",e:"“Yarın” yazıldığı güne göre sayılır: cumartesinin yarını pazar. Noé okuduğunda kek çoktan bitmiş."},
+ {b:"cikar",c:"Nous sommes mercredi. « La [piscine|havuz] est ouverte tous les jours, mais elle sera [fermée|kapalı] demain et après-demain. »",ct:"Bugün çarşamba. “Havuz her gün açık, ama yarın ve öbür gün kapalı olacak.”",
+  q:"Quel jour peut-on aller nager ?",o:"Samedi|Jeudi|Vendredi",e:"“Demain” perşembe, “après-demain” cuma. Cumartesi yeniden açık."}],
+chef:[
+ {k:"neque",c:"Sur la porte de la boulangerie : « Aujourd'hui, nous n'avons que des baguettes. [Désolés|Üzgünüz] ! »",ct:"Fırının kapısında: “Bugün yalnızca bagetimiz var. Üzgünüz!”",
+  q:"Est-ce qu'on peut acheter un croissant ?",o:"Non, il y a seulement des baguettes.|Oui, mais il n'y a pas de baguettes.|Oui, il y a de tout.",e:"“Nous n'avons que des baguettes” = yalnızca baget var. Émile de tartın yalnızca hamurunu yemişti."},
+ {b:"karsi",c:"[Commande|Sipariş] : deux pizzas et trois salades. [Livraison|Teslimat] : trois pizzas et deux salades.",ct:"Sipariş: iki pizza, üç salata. Teslimat: üç pizza, iki salata.",
+  q:"Qu'est-ce qui manque ?",h:"manquer = eksik olmak",o:"Une salade|Une pizza|Deux salades",e:"Üç salata istenmiş, iki gelmiş: bir salata eksik. Pizza ise bir tane fazla."}],
+tableau:[
+ {b:"cikar",c:"Ma [montre|kol saati] [avance|ileri gidiyor] de dix minutes. Elle indique 8 h 30.",ct:"Kol saatim on dakika ileri gidiyor. 8.30'u gösteriyor.",
+  q:"Quelle heure est-il vraiment ?",o:"8 h 20|8 h 30|8 h 40",e:"Saat on dakika ileri, o yüzden 8.30'dan on dakika çıkar. Camille'in saati de bir saat ilerideydi."},
+ {b:"karsi",c:"Sur la liste de l'hôtel : « [Chambre|Oda] 16 : un petit-déjeuner. » Le serveur apporte le petit-déjeuner à la chambre 19. La dame dit : « Mais je n'ai rien commandé ! »",ct:"Otelin listesinde: “16 numaralı oda: bir kahvaltı.” Garson kahvaltıyı 19 numaralı odaya götürüyor. Kadın “Ama ben bir şey sipariş etmedim!” diyor.",
+  q:"Que s'est-il passé ?",h:"se tromper de = yanlış olana gitmek, yanlışını almak",o:"Le serveur s'est trompé de chambre.|La dame a menti.|La cuisine était fermée.",e:"Listede 16, kapıda 19 yazıyor. Kimse yalan söylemiyor, yalnızca bir rakam karışmış."}]
+};
