@@ -14,7 +14,7 @@
   --accent:#2743c4; --accent-soft:#e6eafb; --margin:#c4283c; --margin-soft:#fce8ea; --marge:#e88b9d;
   --ok:#17734d; --ok-soft:#def2e6; --rule:#e2dfee; --ctl:#807d9c;
   --shadow:#d5d1e6; --line-soft:#cfcbe2; --pen:#b82532; --hl:#e3e7fc; --gram:#17734d; --oku:#9a4a08; --dos:#6a3bb5;
-  --sey1:#d3cfec; --sey2:#e4e1f3; --sey3:#efedf7; --frame:#6a6c93; --facts-bg:#1f2f6e; --facts-fg:#ffffff; --scrim:rgba(26,35,80,.22);
+  --sey1:#dedbf0; --sey2:#ebe9f5; --sey3:#f3f1f8; --frame:#6a6c93; --facts-bg:#1f2f6e; --facts-fg:#ffffff; --scrim:rgba(26,35,80,.22);
   --fluo:#ffee94; --cover:#263a80; --cink:#dde3f8; --label:#fffdf6; --dim:rgba(24,18,52,.42); --tink:#1a2350; --bant:rgba(243,214,122,.62);
   --t1:#ffdc80; --t2:#aecaff; --t3:#aae0bd; --t4:#ffc697; --t5:#d6c2f7; --t6:#ffb7be;
   --sheet:0 5px 0 -2px var(--card),0 5px 0 -1px var(--line-soft); --pop:0 14px 34px -8px var(--scrim),0 2px 6px var(--scrim);
@@ -29,8 +29,8 @@
     --accent:#adc0ff; --accent-soft:#313851; --margin:#ff929c; --margin-soft:#472a2e; --marge:#93505b;
     --ok:#83d8a8; --ok-soft:#253d30; --rule:#3a362f; --ctl:#877f72;
     --shadow:#3a362f; --line-soft:#453f37; --pen:#ff9ea7; --hl:#39405c; --gram:#83d8a8; --oku:#ffb981; --dos:#d0b8ff;
-    --sey1:#38342d; --sey2:#2e2b26; --sey3:#24221f; --frame:#7d7568; --facts-bg:#343d63; --facts-fg:#f0ebdf; --scrim:rgba(0,0,0,.6);
-    --fluo:#5c4f1c; --cover:#0f0e0d; --cink:#cfc7b7; --label:#cfc6b0; --dim:rgba(0,0,0,.6); --tink:#f5f0e4; --bant:rgba(222,196,124,.3);
+    --sey1:#322e28; --sey2:#2a2723; --sey3:#22201d; --frame:#7d7568; --facts-bg:#343d63; --facts-fg:#f0ebdf; --scrim:rgba(0,0,0,.6);
+    --fluo:#5c4f1c; --cover:#0f0e0d; --cink:#cfc7b7; --label:#b5ad98; --dim:rgba(0,0,0,.6); --tink:#f5f0e4; --bant:rgba(222,196,124,.3);
     --t1:#6b5721; --t2:#33497e; --t3:#2b5d43; --t4:#77492a; --t5:#533f7b; --t6:#763441;
   }
 }
@@ -40,8 +40,8 @@
   --accent:#adc0ff; --accent-soft:#313851; --margin:#ff929c; --margin-soft:#472a2e; --marge:#93505b;
   --ok:#83d8a8; --ok-soft:#253d30; --rule:#3a362f; --ctl:#877f72;
   --shadow:#3a362f; --line-soft:#453f37; --pen:#ff9ea7; --hl:#39405c; --gram:#83d8a8; --oku:#ffb981; --dos:#d0b8ff;
-  --sey1:#38342d; --sey2:#2e2b26; --sey3:#24221f; --frame:#7d7568; --facts-bg:#343d63; --facts-fg:#f0ebdf; --scrim:rgba(0,0,0,.6);
-  --fluo:#5c4f1c; --cover:#0f0e0d; --cink:#cfc7b7; --label:#cfc6b0; --dim:rgba(0,0,0,.6); --tink:#f5f0e4; --bant:rgba(222,196,124,.3);
+  --sey1:#322e28; --sey2:#2a2723; --sey3:#22201d; --frame:#7d7568; --facts-bg:#343d63; --facts-fg:#f0ebdf; --scrim:rgba(0,0,0,.6);
+  --fluo:#5c4f1c; --cover:#0f0e0d; --cink:#cfc7b7; --label:#b5ad98; --dim:rgba(0,0,0,.6); --tink:#f5f0e4; --bant:rgba(222,196,124,.3);
   --t1:#6b5721; --t2:#33497e; --t3:#2b5d43; --t4:#77492a; --t5:#533f7b; --t6:#763441;
 }
 *{box-sizing:border-box}
@@ -361,7 +361,7 @@ details.card,details.card:first-of-type{border-top:1.5px solid var(--frame)}
 .plan .ok i::after{content:"";width:6px;height:11px;border:solid var(--card);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .plan b{display:block;font-family:var(--display);font-size:1.05rem}
 .plan small{color:var(--muted);font-size:.88rem}
-.plan .ok b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.plan .ok b{color:var(--muted);font-weight:500}
 .say-it.done span{color:var(--pen);font-style:italic}
 .goal{font-family:var(--read)}
 .alibi{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--facts-bg);color:var(--facts-fg);border:none;border-radius:4px;box-shadow:var(--sheet);padding:16px 18px}
@@ -485,10 +485,11 @@ details.card,details.card:first-of-type{border-top:1px solid var(--line-soft)}
 .top{justify-content:flex-start}.brand{margin-right:auto}
 .find{display:grid;place-items:center;width:44px;height:44px;margin:-4px -6px -4px 0;color:var(--ink);text-decoration:none;border-radius:4px}
 .find span{display:none}
-:root:is([data-sec="accueil"],[data-sec="dosyalar"]) .unit{display:none}
+/* geniş ekranda her sayfada durur: menü sayfadan sayfaya aşağı yukarı oynamaz */
+@media (max-width:959px){:root:is([data-sec="accueil"],[data-sec="dosyalar"]) .unit{display:none}}
 .side{display:none}
-.unsure{align-self:flex-start;background:none;border:1px dashed var(--ctl);border-radius:4px;padding:8px 12px;min-height:40px;font-size:.88rem;color:var(--muted)}
-.unsure.on{border-style:solid;border-color:var(--ink);color:var(--ink);font-weight:600}.unsure.on::before{content:"✓ "}
+.unsure{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;background:none;border:none;padding:8px 0;min-height:40px;font-size:.88rem;color:var(--muted)}
+.unsure::before{content:"";width:18px;height:18px;border:1.5px solid var(--ctl);border-radius:3px;font:700 13px/16px var(--display);text-align:center;color:var(--card)}.unsure.on{color:var(--ink);font-weight:600}.unsure.on::before{content:"✓";background:var(--ink);border-color:var(--ink)}
 .qmap button.u{border-style:dashed;border-width:2px}
 .weak.shaky li{border-left-style:dashed;border-left-color:var(--muted)}
 .keys{display:none}

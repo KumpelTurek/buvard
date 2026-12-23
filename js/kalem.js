@@ -60,7 +60,7 @@ function vKalem(){
       b.onclick=()=>{if(o===e.r)return good();X.bad[o]=1;miss();PK.msg="Bu da değil. Bir daha dene.";kalRe(true,"pencil");};box.appendChild(b);});
     c.appendChild(box);}
   }else if(!over){c.appendChild(h("p","lead",F?"Sıradaki hatayı bul, üstüne dokun.":"Her kelimeye dokunabilirsin. Yanlış olduğunu düşündüğünü seç."));
-    if(L){const b=h("button","btn",F?"Bitti, başka hata yok":"Bu notta hata yok");b.onclick=()=>{if(F<N){PK.early=1;PK.msg="Bulmadığın hata var. Metni bir kez daha oku.";}else{PK.end=1;PK.msg="";penEnd(n);save();}kalRe(true,"pencil");};c.appendChild(b);}
+    if(L){const b=h("button","btn ghost",F?"Bitti, başka hata yok":"Bu notta hata yok");b.onclick=()=>{if(F<N){PK.early=1;PK.msg="Bulmadığın hata var. Metni bir kez daha oku.";}else{PK.end=1;PK.msg="";penEnd(n);save();}kalRe(true,"pencil");};c.appendChild(b);}
     const b=h("button","back","Bulamadım, birini göster");b.type="button";b.onclick=()=>{const j=n.e.findIndex((x,q)=>PK.f[q]==null);if(j<0){PK.msg="Gösterecek hata kalmadı.";kalRe(true,"pencil");return;}
       PK.cur=j;PK.msg="";(PK.x[j]||(PK.x[j]={bad:{}})).help=1;weak(j,n.e[j]);kalRe(true,"pencil");};c.appendChild(b);}
   if(PK.msg){const m=h("p",PK.cur>=0?"fb no":"fb note",esc(PK.msg));m.setAttribute("role","alert");c.appendChild(m);}
